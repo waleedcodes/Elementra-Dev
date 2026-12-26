@@ -1,127 +1,101 @@
 "use client";
-import React from "react";
-import { Copy, CopyIcon, ChevronDown, User, Settings, LogOut } from "lucide-react";
-import { Button } from "@/components/ui/button";
+
+import React, { useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { toast } from "sonner";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { motion, AnimatePresence } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import {
+  DocPage,
+  DocHeader,
+  DocSection,
+  InstallCommand,
+  ComponentPreview,
+  PropsTable,
+} from "@/components/docs";
 
-const DropdownMenuDocPage = () => {
-  const handleCopy = (text) => {
-    if (text) {
-      navigator.clipboard.writeText(text);
-      toast("Copied to clipboard", { type: "success" });
-    }
-  };
-
-  const codeExample = `import {
+const defaultCode = `import {
   DropdownMenu,
   DropdownMenuTrigger,
   DropdownMenuContent,
-  DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuItem,
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
-import { User, Settings, LogOut } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export default function DropdownMenuDemo() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button className="px-4 py-2 bg-primary text-primary-foreground rounded-md flex items-center gap-2">
-          My Account
-        </button>
+        <Button variant="outline">Open menu</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent>
-        <DropdownMenuLabel>My Account</DropdownMenuLabel>
+        <DropdownMenuLabel>Account</DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuItem><User className="w-4 h-4 mr-2" /> Profile</DropdownMenuItem>
-        <DropdownMenuItem><Settings className="w-4 h-4 mr-2" /> Settings</DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem><LogOut className="w-4 h-4 mr-2" /> Log out</DropdownMenuItem>
+        <DropdownMenuItem>Profile</DropdownMenuItem>
+        <DropdownMenuItem>Billing</DropdownMenuItem>
+        <DropdownMenuItem>Settings</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
 }`;
 
+const partsRows = [
+  { prop: "DropdownMenu", type: "component", default: "—", description: "Root controller for menu open state." },
+  { prop: "DropdownMenuTrigger", type: "component", default: "—", description: "Button or element that toggles the menu." },
+  { prop: "DropdownMenuContent", type: "component", default: "—", description: "Floating container for items and separators." },
+  { prop: "DropdownMenuItem", type: "component", default: "—", description: "Individual clickable action." },
+  { prop: "DropdownMenuLabel", type: "component", default: "—", description: "Non-interactive heading for a group of items." },
+];
+
+export default function DropdownMenuDocPage() {
+  const [open, setOpen] = useState(false);
+
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="mb-8 sm:mb-12">
-        <h1 className="text-3xl sm:text-4xl font-bold mb-3 sm:mb-4 text-foreground">Dropdown Menu</h1>
-        <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-          Displays a menu to the user—such as a set of actions or functions—triggered by a button.
-        </p>
-      </div>
+    <DocPage>
+      <DocHeader
+        category="Navigation"
+        title="Dropdown Menu"
+        description="Displays a list of actions or options revealed by clicking a trigger button."
+      />
 
-      <div className="space-y-8 sm:space-y-12">
-        <section className="space-y-4">
-          <h2 className="text-xl sm:text-2xl font-semibold flex items-center gap-3 text-foreground">
-            <span className="flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-primary text-primary-foreground text-sm font-bold">1</span>
-            Installation
-          </h2>
-          <div className="relative">
-            <div className="bg-card border border-border rounded-lg p-4 font-mono text-sm overflow-x-auto">
-              <code className="text-foreground">npm i elementra-ui</code>
+      <ComponentPreview code={defaultCode} className="[&>div]:overflow-visible">
+        <div className="relative inline-block">
+          <Button variant="outline" size="sm" onClick={() => setOpen((o) => !o)}>
+            Account menu
+            <ChevronDown className="ml-1.5 h-3.5 w-3.5" />
+          </Button>
+          {open && (
+            <div className="absolute left-0 top-full z-20 mt-1.5 w-44 rounded-md border border-border bg-background p-1 text-xs shadow-md">
+              <div className="px-2.5 py-1.5 text-[11px] font-medium text-muted-foreground">
+                Account
+              </div>
+              <div className="my-1 h-px bg-border" />
+              {["Profile", "Billing", "Settings"].map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => {
+                    toast(item);
+                    setOpen(false);
+                  }}
+                  className="block w-full rounded px-2.5 py-1.5 text-left text-foreground hover:bg-muted"
+                >
+                  {item}
+                </button>
+              ))}
             </div>
-          </div>
-        </section>
+          )}
+        </div>
+      </ComponentPreview>
 
-        <section className="space-y-4">
-          <h2 className="text-xl sm:text-2xl font-semibold flex items-center gap-3 text-foreground">
-            <span className="flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-primary text-primary-foreground text-sm font-bold">2</span>
-            Add Component CLI
-          </h2>
-          <div className="relative">
-            <div className="bg-card border border-border rounded-lg p-4 font-mono text-sm overflow-x-auto">
-              <code className="text-foreground">npx elementra-ui add</code>
-            </div>
-          </div>
-        </section>
+      <DocSection title="Installation">
+        <InstallCommand command="npx elementra-ui add dropdown-menu" />
+      </DocSection>
 
-        <section className="space-y-4">
-          <h2 className="text-xl sm:text-2xl font-semibold flex items-center gap-3 text-foreground">
-            <span className="flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-primary text-primary-foreground text-sm font-bold">3</span>
-            Component Preview
-          </h2>
-          <div className="w-full">
-            <Tabs defaultValue="preview" className="w-full">
-              <TabsList className="grid w-[240px] grid-cols-2 bg-muted mb-6">
-                <TabsTrigger value="preview" className="font-medium">Preview</TabsTrigger>
-                <TabsTrigger value="code" className="font-medium">Code</TabsTrigger>
-              </TabsList>
-              <AnimatePresence mode="wait">
-                <TabsContent value="preview">
-                  <div className="rounded-lg border border-border bg-background p-6 flex flex-col items-center justify-center min-h-[220px]">
-                    <div className="bg-card border border-border rounded-md p-2 w-48 shadow-lg space-y-1">
-                      <div className="text-xs font-semibold px-2 py-1 text-muted-foreground">My Account</div>
-                      <div className="h-px bg-border my-1" />
-                      <div className="flex items-center px-2 py-1.5 text-sm hover:bg-accent rounded cursor-pointer gap-2">
-                        <User className="w-4 h-4 text-muted-foreground" /> Profile
-                      </div>
-                      <div className="flex items-center px-2 py-1.5 text-sm hover:bg-accent rounded cursor-pointer gap-2">
-                        <Settings className="w-4 h-4 text-muted-foreground" /> Settings
-                      </div>
-                      <div className="h-px bg-border my-1" />
-                      <div className="flex items-center px-2 py-1.5 text-sm hover:bg-accent rounded cursor-pointer gap-2 text-destructive">
-                        <LogOut className="w-4 h-4" /> Log out
-                      </div>
-                    </div>
-                  </div>
-                </TabsContent>
-                <TabsContent value="code">
-                  <div className="relative rounded-lg border border-border bg-card p-4 overflow-x-auto">
-                    <pre className="text-xs sm:text-sm text-foreground font-mono">
-                      <code>{codeExample}</code>
-                    </pre>
-                  </div>
-                </TabsContent>
-              </AnimatePresence>
-            </Tabs>
-          </div>
-        </section>
-      </div>
-    </div>
+      <DocSection title="API Reference">
+        <PropsTable title="Subcomponents" rows={partsRows} />
+      </DocSection>
+    </DocPage>
   );
-};
-
-export default DropdownMenuDocPage;
+}

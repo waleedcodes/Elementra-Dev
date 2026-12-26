@@ -1,101 +1,112 @@
 "use client";
-import React from "react";
-import { Copy, CopyIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { motion, AnimatePresence } from "framer-motion";
 
-const ContextMenuDocPage = () => {
-  const codeExample = `import {
+import React, { useState } from "react";
+import { toast } from "sonner";
+import {
+  DocPage,
+  DocHeader,
+  DocSection,
+  InstallCommand,
+  ComponentPreview,
+  PropsTable,
+} from "@/components/docs";
+
+const defaultCode = `import {
   ContextMenu,
   ContextMenuTrigger,
   ContextMenuContent,
   ContextMenuItem,
+  ContextMenuSeparator,
 } from "@/components/ui/context-menu";
 
 export default function ContextMenuDemo() {
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="flex h-[150px] w-[300px] items-center justify-center rounded-md border border-dashed text-sm">
-        Right click here
+      <ContextMenuTrigger className="flex h-36 w-72 items-center justify-center rounded-lg border border-dashed border-border text-sm text-muted-foreground">
+        Right-click here
       </ContextMenuTrigger>
       <ContextMenuContent>
         <ContextMenuItem>Back</ContextMenuItem>
+        <ContextMenuItem>Forward</ContextMenuItem>
         <ContextMenuItem>Reload</ContextMenuItem>
+        <ContextMenuSeparator />
         <ContextMenuItem>Inspect</ContextMenuItem>
       </ContextMenuContent>
     </ContextMenu>
   );
 }`;
 
+const partsRows = [
+  { prop: "ContextMenu", type: "component", default: "—", description: "Root provider coordinating menu position and state." },
+  { prop: "ContextMenuTrigger", type: "component", default: "—", description: "Target region that listens for contextmenu events." },
+  { prop: "ContextMenuContent", type: "component", default: "—", description: "Menu surface rendered at pointer coordinates." },
+  { prop: "ContextMenuItem", type: "component", default: "—", description: "Selectable menu action." },
+  { prop: "ContextMenuSeparator", type: "component", default: "—", description: "Horizontal divider between item groups." },
+];
+
+export default function ContextMenuDocPage() {
+  const [pos, setPos] = useState(null);
+
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="mb-8 sm:mb-12">
-        <h1 className="text-3xl sm:text-4xl font-bold mb-3 sm:mb-4 text-foreground">Context Menu</h1>
-        <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-          Displays a menu at the pointer location, triggered by a right-click action.
-        </p>
-      </div>
+    <DocPage>
+      <DocHeader
+        category="Navigation"
+        title="Context Menu"
+        description="Displays a contextual menu anchored to the pointer on right-click."
+      />
 
-      <div className="space-y-8 sm:space-y-12">
-        <section className="space-y-4">
-          <h2 className="text-xl sm:text-2xl font-semibold flex items-center gap-3 text-foreground">
-            <span className="flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-primary text-primary-foreground text-sm font-bold">1</span>
-            Installation
-          </h2>
-          <div className="relative">
-            <div className="bg-card border border-border rounded-lg p-4 font-mono text-sm overflow-x-auto">
-              <code className="text-foreground">npm i elementra-ui</code>
+      <ComponentPreview code={defaultCode}>
+        <div
+          onContextMenu={(e) => {
+            e.preventDefault();
+            const rect = e.currentTarget.getBoundingClientRect();
+            setPos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+          }}
+          onClick={() => setPos(null)}
+          className="relative flex h-40 w-full max-w-sm select-none items-center justify-center rounded-lg border border-dashed border-border text-sm text-muted-foreground"
+        >
+          Right-click inside this area
+          {pos && (
+            <div
+              style={{ left: pos.x, top: pos.y }}
+              className="absolute z-20 w-44 rounded-md border border-border bg-background p-1 text-left text-xs shadow-md"
+            >
+              {["Back", "Forward", "Reload"].map((label) => (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => {
+                    toast(label);
+                    setPos(null);
+                  }}
+                  className="block w-full rounded px-2.5 py-1.5 text-left text-foreground hover:bg-muted"
+                >
+                  {label}
+                </button>
+              ))}
+              <div className="my-1 h-px bg-border" />
+              <button
+                type="button"
+                onClick={() => {
+                  toast("Inspect");
+                  setPos(null);
+                }}
+                className="block w-full rounded px-2.5 py-1.5 text-left text-foreground hover:bg-muted"
+              >
+                Inspect
+              </button>
             </div>
-          </div>
-        </section>
+          )}
+        </div>
+      </ComponentPreview>
 
-        <section className="space-y-4">
-          <h2 className="text-xl sm:text-2xl font-semibold flex items-center gap-3 text-foreground">
-            <span className="flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-primary text-primary-foreground text-sm font-bold">2</span>
-            Add Component CLI
-          </h2>
-          <div className="relative">
-            <div className="bg-card border border-border rounded-lg p-4 font-mono text-sm overflow-x-auto">
-              <code className="text-foreground">npx elementra-ui add</code>
-            </div>
-          </div>
-        </section>
+      <DocSection title="Installation">
+        <InstallCommand command="npx elementra-ui add context-menu" />
+      </DocSection>
 
-        <section className="space-y-4">
-          <h2 className="text-xl sm:text-2xl font-semibold flex items-center gap-3 text-foreground">
-            <span className="flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-primary text-primary-foreground text-sm font-bold">3</span>
-            Component Preview
-          </h2>
-          <div className="w-full">
-            <Tabs defaultValue="preview" className="w-full">
-              <TabsList className="grid w-[240px] grid-cols-2 bg-muted mb-6">
-                <TabsTrigger value="preview" className="font-medium">Preview</TabsTrigger>
-                <TabsTrigger value="code" className="font-medium">Code</TabsTrigger>
-              </TabsList>
-              <AnimatePresence mode="wait">
-                <TabsContent value="preview">
-                  <div className="rounded-lg border border-border bg-background p-6 flex flex-col items-center justify-center min-h-[220px]">
-                    <div className="flex h-32 w-64 items-center justify-center rounded-md border-2 border-dashed border-border text-xs text-muted-foreground font-medium">
-                      Right-click context zone
-                    </div>
-                  </div>
-                </TabsContent>
-                <TabsContent value="code">
-                  <div className="relative rounded-lg border border-border bg-card p-4 overflow-x-auto">
-                    <pre className="text-xs sm:text-sm text-foreground font-mono">
-                      <code>{codeExample}</code>
-                    </pre>
-                  </div>
-                </TabsContent>
-              </AnimatePresence>
-            </Tabs>
-          </div>
-        </section>
-      </div>
-    </div>
+      <DocSection title="API Reference">
+        <PropsTable title="Subcomponents" rows={partsRows} />
+      </DocSection>
+    </DocPage>
   );
-};
-
-export default ContextMenuDocPage;
+}

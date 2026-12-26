@@ -104,6 +104,55 @@
     --sidebar-width-laptop: 18rem;
     --sidebar-width-desktop: 20rem;
   }
+
+  /* Quiet Editorial Docs Scope */
+  [data-docs] {
+    --background: 0 0% 100%;
+    --foreground: 24 10% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 24 10% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 10% 10%;
+    --primary: 21 90% 48%;
+    --primary-foreground: 0 0% 100%;
+    --muted: 30 8% 96%;
+    --muted-foreground: 24 5% 42%;
+    --border: 30 8% 89%;
+    --input: 30 8% 86%;
+    --ring: 21 90% 48%;
+    --sidebar-background: 30 12% 98.5%;
+    --sidebar-foreground: 24 6% 26%;
+    --sidebar-primary: 21 90% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 30 8% 94%;
+    --sidebar-accent-foreground: 24 10% 10%;
+    --sidebar-border: 30 8% 90%;
+    --sidebar-ring: 21 90% 48%;
+  }
+
+  .dark [data-docs] {
+    --background: 24 7% 6%;
+    --foreground: 30 8% 95%;
+    --card: 24 7% 8%;
+    --card-foreground: 30 8% 95%;
+    --popover: 24 7% 8%;
+    --popover-foreground: 30 8% 95%;
+    --primary: 24 90% 56%;
+    --primary-foreground: 24 10% 8%;
+    --muted: 24 5% 13%;
+    --muted-foreground: 24 5% 60%;
+    --border: 24 5% 16%;
+    --input: 24 5% 18%;
+    --ring: 24 90% 56%;
+    --sidebar-background: 24 7% 7%;
+    --sidebar-foreground: 24 5% 70%;
+    --sidebar-primary: 24 90% 56%;
+    --sidebar-primary-foreground: 24 10% 8%;
+    --sidebar-accent: 24 5% 13%;
+    --sidebar-accent-foreground: 30 8% 96%;
+    --sidebar-border: 24 5% 14%;
+    --sidebar-ring: 24 90% 56%;
+  }
 }
 
 @layer base {

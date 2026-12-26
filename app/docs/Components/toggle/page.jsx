@@ -1,97 +1,89 @@
 "use client";
+
 import React, { useState } from "react";
-import { Copy, CopyIcon, Bold, Italic } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { motion, AnimatePresence } from "framer-motion";
+import { Bold, Italic, Underline } from "lucide-react";
+import { cn } from "@/lib/utils";
+import {
+  DocPage,
+  DocHeader,
+  DocSection,
+  InstallCommand,
+  ComponentPreview,
+  PropsTable,
+} from "@/components/docs";
 
-const ToggleDocPage = () => {
-  const [pressed, setPressed] = useState(false);
-
-  const codeExample = `import { Toggle } from "@/components/ui/toggle";
-import { Bold } from "lucide-react";
+const defaultCode = `import { Bold, Italic, Underline } from "lucide-react";
+import { Toggle } from "@/components/ui/toggle";
 
 export default function ToggleDemo() {
   return (
-    <Toggle aria-label="Toggle bold">
-      <Bold className="h-4 w-4" />
-    </Toggle>
+    <div className="flex items-center gap-1">
+      <Toggle aria-label="Toggle bold">
+        <Bold className="h-4 w-4" />
+      </Toggle>
+      <Toggle aria-label="Toggle italic">
+        <Italic className="h-4 w-4" />
+      </Toggle>
+      <Toggle aria-label="Toggle underline">
+        <Underline className="h-4 w-4" />
+      </Toggle>
+    </div>
   );
 }`;
 
+const propsRows = [
+  { prop: "pressed", type: "boolean", default: "undefined", description: "Controlled pressed state." },
+  { prop: "defaultPressed", type: "boolean", default: "false", description: "Initial pressed state when uncontrolled." },
+  { prop: "onPressedChange", type: "(pressed: boolean) => void", default: "undefined", description: "Called when the toggle state changes." },
+  { prop: "disabled", type: "boolean", default: "false", description: "Disables toggling when true." },
+];
+
+export default function ToggleDocPage() {
+  const [active, setActive] = useState({ bold: true, italic: false, underline: false });
+
+  const items = [
+    { key: "bold", label: "Toggle bold", Icon: Bold },
+    { key: "italic", label: "Toggle italic", Icon: Italic },
+    { key: "underline", label: "Toggle underline", Icon: Underline },
+  ];
+
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="mb-8 sm:mb-12">
-        <h1 className="text-3xl sm:text-4xl font-bold mb-3 sm:mb-4 text-foreground">Toggle</h1>
-        <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-          A two-state button that can be toggled on or off.
-        </p>
-      </div>
+    <DocPage>
+      <DocHeader
+        category="Inputs & Forms"
+        title="Toggle"
+        description="A two-state button that can be either on or off, ideal for formatting toolbars."
+      />
 
-      <div className="space-y-8 sm:space-y-12">
-        <section className="space-y-4">
-          <h2 className="text-xl sm:text-2xl font-semibold flex items-center gap-3 text-foreground">
-            <span className="flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-primary text-primary-foreground text-sm font-bold">1</span>
-            Installation
-          </h2>
-          <div className="relative">
-            <div className="bg-card border border-border rounded-lg p-4 font-mono text-sm overflow-x-auto">
-              <code className="text-foreground">npm i elementra-ui</code>
-            </div>
-          </div>
-        </section>
+      <ComponentPreview code={defaultCode}>
+        <div className="flex items-center gap-1">
+          {items.map(({ key, label, Icon }) => (
+            <button
+              key={key}
+              type="button"
+              aria-label={label}
+              aria-pressed={active[key]}
+              onClick={() => setActive((prev) => ({ ...prev, [key]: !prev[key] }))}
+              className={cn(
+                "inline-flex h-9 w-9 items-center justify-center rounded-md border text-sm transition-colors",
+                active[key]
+                  ? "border-border bg-muted text-foreground"
+                  : "border-transparent text-muted-foreground hover:bg-muted/60 hover:text-foreground"
+              )}
+            >
+              <Icon className="h-4 w-4" />
+            </button>
+          ))}
+        </div>
+      </ComponentPreview>
 
-        <section className="space-y-4">
-          <h2 className="text-xl sm:text-2xl font-semibold flex items-center gap-3 text-foreground">
-            <span className="flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-primary text-primary-foreground text-sm font-bold">2</span>
-            Add Component CLI
-          </h2>
-          <div className="relative">
-            <div className="bg-card border border-border rounded-lg p-4 font-mono text-sm overflow-x-auto">
-              <code className="text-foreground">npx elementra-ui add</code>
-            </div>
-          </div>
-        </section>
+      <DocSection title="Installation">
+        <InstallCommand command="npx elementra-ui add toggle" />
+      </DocSection>
 
-        <section className="space-y-4">
-          <h2 className="text-xl sm:text-2xl font-semibold flex items-center gap-3 text-foreground">
-            <span className="flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-primary text-primary-foreground text-sm font-bold">3</span>
-            Component Preview
-          </h2>
-          <div className="w-full">
-            <Tabs defaultValue="preview" className="w-full">
-              <TabsList className="grid w-[240px] grid-cols-2 bg-muted mb-6">
-                <TabsTrigger value="preview" className="font-medium">Preview</TabsTrigger>
-                <TabsTrigger value="code" className="font-medium">Code</TabsTrigger>
-              </TabsList>
-              <AnimatePresence mode="wait">
-                <TabsContent value="preview">
-                  <div className="rounded-lg border border-border bg-background p-6 flex flex-col items-center justify-center min-h-[200px]">
-                    <Button
-                      variant={pressed ? "default" : "outline"}
-                      onClick={() => setPressed(!pressed)}
-                      className="gap-2"
-                    >
-                      <Bold className="w-4 h-4" />
-                      {pressed ? "Bold On" : "Bold Off"}
-                    </Button>
-                  </div>
-                </TabsContent>
-                <TabsContent value="code">
-                  <div className="relative rounded-lg border border-border bg-card p-4 overflow-x-auto">
-                    <pre className="text-xs sm:text-sm text-foreground font-mono">
-                      <code>{codeExample}</code>
-                    </pre>
-                  </div>
-                </TabsContent>
-              </AnimatePresence>
-            </Tabs>
-          </div>
-        </section>
-      </div>
-    </div>
+      <DocSection title="API Reference">
+        <PropsTable rows={propsRows} />
+      </DocSection>
+    </DocPage>
   );
-};
-
-export default ToggleDocPage;
+}
