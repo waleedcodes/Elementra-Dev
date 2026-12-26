@@ -1,6 +1,10 @@
 "use client";
+
 import React from "react";
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Github } from "lucide-react";
+import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 import {
   Breadcrumb,
@@ -10,56 +14,89 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { usePathname } from "next/navigation";
-import { SidebarTrigger } from "@/components/ui/sidebar";
-import { Sparkles } from "lucide-react";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { CommandSearch, DocPager } from "@/components/docs";
+import { getDocMeta, GITHUB_URL, normalizeDocPath } from "@/lib/docs-nav";
 
-const DashboardLayout = ({ children }) => { 
+const DashboardLayout = ({ children }) => {
   const path = usePathname();
-  const trimmedPath = path.replace(/^\/docs\/?/, ""); // Better regex to handle trailing slash
+  const normalized = normalizeDocPath(path);
+  const meta = getDocMeta(normalized);
+  const isDocsIndex = normalized === "/docs";
 
   return (
-    <SidebarProvider>
+    <SidebarProvider
+      data-docs=""
+      style={{
+        "--sidebar-width": "15.5rem",
+        "--sidebar-width-laptop": "15.5rem",
+        "--sidebar-width-tablet": "14.5rem",
+        "--sidebar-width-mobile": "17rem",
+      }}
+      className="bg-background text-foreground"
+    >
       <AppSidebar />
-      <SidebarInset className="relative overflow-hidden bg-background">
-        {/* Ambient 3D Mesh Lighting in Background */}
-        <div className="pointer-events-none absolute -top-40 right-0 h-96 w-96 rounded-full bg-primary/10 blur-[120px]" />
-        <div className="pointer-events-none absolute top-1/2 -left-40 h-96 w-96 rounded-full bg-indigo-500/10 blur-[140px]" />
+      <SidebarInset className="min-w-0 bg-background text-foreground">
+        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-4 border-b border-border bg-background/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/80 sm:px-6">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <SidebarTrigger className="h-8 w-8 text-muted-foreground hover:bg-muted hover:text-foreground" />
+            <div className="h-4 w-px bg-border" aria-hidden="true" />
+            <Breadcrumb className="min-w-0">
+              <BreadcrumbList className="flex-nowrap text-[13px]">
+                <BreadcrumbItem className="hidden sm:block">
+                  <BreadcrumbLink
+                    asChild
+                    className="text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    <Link href="/docs">Docs</Link>
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                {meta && !isDocsIndex && (
+                  <>
+                    <BreadcrumbSeparator className="hidden sm:block text-muted-foreground/60" />
+                    <BreadcrumbItem className="hidden md:block text-muted-foreground">
+                      <span>{meta.group}</span>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator className="hidden md:block text-muted-foreground/60" />
+                    <BreadcrumbItem className="min-w-0">
+                      <BreadcrumbPage className="truncate font-medium text-foreground">
+                        {meta.title}
+                      </BreadcrumbPage>
+                    </BreadcrumbItem>
+                  </>
+                )}
+                {isDocsIndex && (
+                  <>
+                    <BreadcrumbSeparator className="hidden sm:block text-muted-foreground/60" />
+                    <BreadcrumbItem>
+                      <BreadcrumbPage className="font-medium text-foreground">
+                        Introduction
+                      </BreadcrumbPage>
+                    </BreadcrumbItem>
+                  </>
+                )}
+              </BreadcrumbList>
+            </Breadcrumb>
+          </div>
 
-        {/* Ambient Subtle Grid Pattern */}
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:32px_32px]" />
+          <div className="flex items-center gap-2">
+            <CommandSearch compact />
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Elementra UI on GitHub"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            >
+              <Github className="h-4 w-4" />
+            </a>
+            <ThemeToggle />
+          </div>
+        </header>
 
-        {path !== "/docs" && (
-          <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-2 border-b border-border/80 bg-background/80 px-6 backdrop-blur-md transition-all">
-            <div className="flex items-center gap-3">
-              <SidebarTrigger className="text-muted-foreground hover:text-foreground" />
-              <Breadcrumb>
-                <BreadcrumbList>
-                  <BreadcrumbItem className="hidden md:block">
-                    <BreadcrumbLink href="/docs" className="text-muted-foreground hover:text-foreground">
-                      Docs
-                    </BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator className="hidden md:block text-muted-foreground" />
-                  <BreadcrumbItem>
-                    <BreadcrumbPage className="text-foreground font-medium capitalize">
-                      {trimmedPath.replace(/^Components\//, "") || "Documentation"}
-                    </BreadcrumbPage>
-                  </BreadcrumbItem>
-                </BreadcrumbList>
-              </Breadcrumb>
-            </div>
-
-            {/* Quick 50+ Component Badge */}
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-xs font-semibold text-primary">
-              <Sparkles className="h-3 w-3" />
-              <span>50 Interactive Components</span>
-            </div>
-          </header>
-        )}
-
-        <main className="relative z-10 py-10 md:w-[90%] lg:w-[85%] max-w-6xl mx-auto min-h-screen px-4 sm:px-6">
+        <main className="mx-auto w-full max-w-4xl px-5 py-10 sm:px-8 lg:px-10">
           {children}
+          <DocPager />
         </main>
       </SidebarInset>
     </SidebarProvider>
