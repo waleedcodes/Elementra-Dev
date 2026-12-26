@@ -1,110 +1,85 @@
 "use client";
-import React from "react";
-import { Copy, CopyIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { motion, AnimatePresence } from "framer-motion";
 
-const DataTableDocPage = () => {
-  const codeExample = `import { DataTable } from "@/components/ui/data-table";
+import React from "react";
+import {
+  DocPage,
+  DocHeader,
+  DocSection,
+  InstallCommand,
+  ComponentPreview,
+  PropsTable,
+} from "@/components/docs";
+
+const rows = [
+  { name: "Alice Johnson", role: "Maintainer", status: "Active" },
+  { name: "Bob Smith", role: "Contributor", status: "Pending" },
+  { name: "Maya Patel", role: "Reviewer", status: "Active" },
+];
+
+const defaultCode = `import { DataTable } from "@/components/ui/data-table";
 
 const columns = [
-  { accessorKey: "id", header: "ID" },
   { accessorKey: "name", header: "Name" },
+  { accessorKey: "role", header: "Role" },
   { accessorKey: "status", header: "Status" },
 ];
 
 const data = [
-  { id: "1", name: "Alice Johnson", status: "Active" },
-  { id: "2", name: "Bob Smith", status: "Pending" },
+  { name: "Alice Johnson", role: "Maintainer", status: "Active" },
+  { name: "Bob Smith", role: "Contributor", status: "Pending" },
+  { name: "Maya Patel", role: "Reviewer", status: "Active" },
 ];
 
 export default function DataTableDemo() {
   return <DataTable columns={columns} data={data} />;
 }`;
 
+const propsRows = [
+  { prop: "columns", type: "ColumnDef[]", default: "[]", description: "Column definitions specifying headers and accessors." },
+  { prop: "data", type: "Record<string, any>[]", default: "[]", description: "Array of row objects displayed in the table." },
+  { prop: "searchable", type: "boolean", default: "true", description: "Enables inline text filtering across rows." },
+  { prop: "pageSize", type: "number", default: "10", description: "Number of rows displayed per page." },
+];
+
+export default function DataTableDocPage() {
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="mb-8 sm:mb-12">
-        <h1 className="text-3xl sm:text-4xl font-bold mb-3 sm:mb-4 text-foreground">Data Table</h1>
-        <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-          Powerful data table component for displaying tabular data with sorting, filtering, and pagination.
-        </p>
-      </div>
+    <DocPage>
+      <DocHeader
+        category="Layout & Data"
+        title="Data Table"
+        description="Structured table component for displaying, sorting, filtering, and paginating datasets."
+      />
 
-      <div className="space-y-8 sm:space-y-12">
-        <section className="space-y-4">
-          <h2 className="text-xl sm:text-2xl font-semibold flex items-center gap-3 text-foreground">
-            <span className="flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-primary text-primary-foreground text-sm font-bold">1</span>
-            Installation
-          </h2>
-          <div className="relative">
-            <div className="bg-card border border-border rounded-lg p-4 font-mono text-sm overflow-x-auto">
-              <code className="text-foreground">npm i elementra-ui</code>
-            </div>
-          </div>
-        </section>
+      <ComponentPreview code={defaultCode}>
+        <div className="w-full max-w-lg overflow-hidden rounded-lg border border-border">
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-border bg-muted/50 text-xs font-medium text-muted-foreground">
+                <th className="px-4 py-2.5 font-medium">Name</th>
+                <th className="px-4 py-2.5 font-medium">Role</th>
+                <th className="px-4 py-2.5 font-medium">Status</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border bg-background">
+              {rows.map((row) => (
+                <tr key={row.name}>
+                  <td className="px-4 py-2.5 font-medium text-foreground">{row.name}</td>
+                  <td className="px-4 py-2.5 text-muted-foreground">{row.role}</td>
+                  <td className="px-4 py-2.5 text-muted-foreground">{row.status}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </ComponentPreview>
 
-        <section className="space-y-4">
-          <h2 className="text-xl sm:text-2xl font-semibold flex items-center gap-3 text-foreground">
-            <span className="flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-primary text-primary-foreground text-sm font-bold">2</span>
-            Add Component CLI
-          </h2>
-          <div className="relative">
-            <div className="bg-card border border-border rounded-lg p-4 font-mono text-sm overflow-x-auto">
-              <code className="text-foreground">npx elementra-ui add</code>
-            </div>
-          </div>
-        </section>
+      <DocSection title="Installation">
+        <InstallCommand command="npx elementra-ui add data-table" />
+      </DocSection>
 
-        <section className="space-y-4">
-          <h2 className="text-xl sm:text-2xl font-semibold flex items-center gap-3 text-foreground">
-            <span className="flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-primary text-primary-foreground text-sm font-bold">3</span>
-            Component Preview
-          </h2>
-          <div className="w-full">
-            <Tabs defaultValue="preview" className="w-full">
-              <TabsList className="grid w-[240px] grid-cols-2 bg-muted mb-6">
-                <TabsTrigger value="preview" className="font-medium">Preview</TabsTrigger>
-                <TabsTrigger value="code" className="font-medium">Code</TabsTrigger>
-              </TabsList>
-              <AnimatePresence mode="wait">
-                <TabsContent value="preview">
-                  <div className="rounded-lg border border-border bg-background p-6 flex flex-col items-center justify-center min-h-[220px]">
-                    <div className="w-full max-w-lg border border-border rounded-lg overflow-hidden text-sm">
-                      <div className="bg-muted px-4 py-2 font-semibold flex justify-between border-b border-border text-foreground">
-                        <span>User</span>
-                        <span>Role</span>
-                        <span>Status</span>
-                      </div>
-                      <div className="px-4 py-2.5 flex justify-between border-b border-border/50 text-muted-foreground">
-                        <span>Alice Johnson</span>
-                        <span>Admin</span>
-                        <span className="text-green-500 font-medium">Active</span>
-                      </div>
-                      <div className="px-4 py-2.5 flex justify-between text-muted-foreground">
-                        <span>Bob Smith</span>
-                        <span>Developer</span>
-                        <span className="text-yellow-500 font-medium">Pending</span>
-                      </div>
-                    </div>
-                  </div>
-                </TabsContent>
-                <TabsContent value="code">
-                  <div className="relative rounded-lg border border-border bg-card p-4 overflow-x-auto">
-                    <pre className="text-xs sm:text-sm text-foreground font-mono">
-                      <code>{codeExample}</code>
-                    </pre>
-                  </div>
-                </TabsContent>
-              </AnimatePresence>
-            </Tabs>
-          </div>
-        </section>
-      </div>
-    </div>
+      <DocSection title="API Reference">
+        <PropsTable rows={propsRows} />
+      </DocSection>
+    </DocPage>
   );
-};
-
-export default DataTableDocPage;
+}
