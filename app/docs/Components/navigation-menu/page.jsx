@@ -1,104 +1,78 @@
 "use client";
-import React from "react";
-import { Copy, CopyIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { motion, AnimatePresence } from "framer-motion";
 
-const NavigationMenuDocPage = () => {
-  const codeExample = `import {
+import React from "react";
+import {
+  DocPage,
+  DocHeader,
+  DocSection,
+  InstallCommand,
+  ComponentPreview,
+  PropsTable,
+} from "@/components/docs";
+
+const defaultCode = `import {
   NavigationMenu,
   NavigationMenuList,
   NavigationMenuItem,
+  NavigationMenuTrigger,
+  NavigationMenuContent,
   NavigationMenuLink,
 } from "@/components/ui/navigation-menu";
 
 export default function NavigationMenuDemo() {
   return (
     <NavigationMenu>
-      <NavigationMenuList className="flex gap-4 text-sm font-medium">
+      <NavigationMenuList>
         <NavigationMenuItem>
           <NavigationMenuLink href="/docs">Documentation</NavigationMenuLink>
         </NavigationMenuItem>
         <NavigationMenuItem>
-          <NavigationMenuLink href="/components">Components</NavigationMenuLink>
+          <NavigationMenuLink href="/docs/Components/button">Components</NavigationMenuLink>
+        </NavigationMenuItem>
+        <NavigationMenuItem>
+          <NavigationMenuLink href="/docs/Installation">Installation</NavigationMenuLink>
         </NavigationMenuItem>
       </NavigationMenuList>
     </NavigationMenu>
   );
 }`;
 
+const partsRows = [
+  { prop: "NavigationMenu", type: "nav", default: "—", description: "Root accessible navigation landmark." },
+  { prop: "NavigationMenuList", type: "ul", default: "—", description: "Horizontal list of top-level items." },
+  { prop: "NavigationMenuItem", type: "li", default: "—", description: "Single navigation entry." },
+  { prop: "NavigationMenuLink", type: "a", default: "—", description: "Styled navigation anchor." },
+];
+
+export default function NavigationMenuDocPage() {
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="mb-8 sm:mb-12">
-        <h1 className="text-3xl sm:text-4xl font-bold mb-3 sm:mb-4 text-foreground">Navigation Menu</h1>
-        <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-          A collection of links for navigating websites with dropdown menus and active state indicators.
-        </p>
-      </div>
+    <DocPage>
+      <DocHeader
+        category="Navigation"
+        title="Navigation Menu"
+        description="A structured collection of links for primary site or application navigation."
+      />
 
-      <div className="space-y-8 sm:space-y-12">
-        <section className="space-y-4">
-          <h2 className="text-xl sm:text-2xl font-semibold flex items-center gap-3 text-foreground">
-            <span className="flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-primary text-primary-foreground text-sm font-bold">1</span>
-            Installation
-          </h2>
-          <div className="relative">
-            <div className="bg-card border border-border rounded-lg p-4 font-mono text-sm overflow-x-auto">
-              <code className="text-foreground">npm i elementra-ui</code>
-            </div>
-          </div>
-        </section>
+      <ComponentPreview code={defaultCode}>
+        <nav className="flex items-center gap-1 rounded-lg border border-border bg-background p-1">
+          {["Documentation", "Components", "Installation"].map((label) => (
+            <span
+              key={label}
+              className="cursor-pointer rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            >
+              {label}
+            </span>
+          ))}
+        </nav>
+      </ComponentPreview>
 
-        <section className="space-y-4">
-          <h2 className="text-xl sm:text-2xl font-semibold flex items-center gap-3 text-foreground">
-            <span className="flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-primary text-primary-foreground text-sm font-bold">2</span>
-            Add Component CLI
-          </h2>
-          <div className="relative">
-            <div className="bg-card border border-border rounded-lg p-4 font-mono text-sm overflow-x-auto">
-              <code className="text-foreground">npx elementra-ui add</code>
-            </div>
-          </div>
-        </section>
+      <DocSection title="Installation">
+        <InstallCommand command="npx elementra-ui add navigation-menu" />
+      </DocSection>
 
-        <section className="space-y-4">
-          <h2 className="text-xl sm:text-2xl font-semibold flex items-center gap-3 text-foreground">
-            <span className="flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-primary text-primary-foreground text-sm font-bold">3</span>
-            Component Preview
-          </h2>
-          <div className="w-full">
-            <Tabs defaultValue="preview" className="w-full">
-              <TabsList className="grid w-[240px] grid-cols-2 bg-muted mb-6">
-                <TabsTrigger value="preview" className="font-medium">Preview</TabsTrigger>
-                <TabsTrigger value="code" className="font-medium">Code</TabsTrigger>
-              </TabsList>
-              <AnimatePresence mode="wait">
-                <TabsContent value="preview">
-                  <div className="rounded-lg border border-border bg-background p-6 flex flex-col items-center justify-center min-h-[200px]">
-                    <nav className="flex items-center gap-6 text-sm font-medium text-foreground bg-card px-6 py-3 rounded-full border border-border shadow-sm">
-                      <span className="text-primary cursor-pointer">Overview</span>
-                      <span className="hover:text-primary cursor-pointer text-muted-foreground">Components</span>
-                      <span className="hover:text-primary cursor-pointer text-muted-foreground">Pricing</span>
-                      <span className="hover:text-primary cursor-pointer text-muted-foreground">Docs</span>
-                    </nav>
-                  </div>
-                </TabsContent>
-                <TabsContent value="code">
-                  <div className="relative rounded-lg border border-border bg-card p-4 overflow-x-auto">
-                    <pre className="text-xs sm:text-sm text-foreground font-mono">
-                      <code>{codeExample}</code>
-                    </pre>
-                  </div>
-                </TabsContent>
-              </AnimatePresence>
-            </Tabs>
-          </div>
-        </section>
-      </div>
-    </div>
+      <DocSection title="API Reference">
+        <PropsTable title="Subcomponents" rows={partsRows} />
+      </DocSection>
+    </DocPage>
   );
-};
-
-export default NavigationMenuDocPage;
+}
