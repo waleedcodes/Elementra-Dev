@@ -33,9 +33,14 @@ import { Badge } from "@/src/components/ui/badge";
 import { Progress } from "@/src/components/ui/progress";
 import { ScrollArea } from "@/src/components/ui/scroll-area";
 import { Skeleton } from "@/src/components/ui/skeleton";
+import { PromptInput } from "@/src/components/ui/prompt-input";
+import { ReasoningBlock } from "@/src/components/ui/reasoning-block";
+import { ToolCall } from "@/src/components/ui/tool-call";
+import { ApprovalCard } from "@/src/components/ui/approval-card";
 
 const CATEGORIES = [
   { id: "all", label: "All" },
+  { id: "ai", label: "AI & Agents" },
   { id: "inputs", label: "Inputs" },
   { id: "overlays", label: "Overlays & Feedback" },
   { id: "layout", label: "Navigation & Layout" },
@@ -83,6 +88,7 @@ export function InteractiveDemo() {
   const [notifications, setNotifications] = useState(true);
   const [volume, setVolume] = useState(64);
   const [framework, setFramework] = useState("next");
+  const [aiStreaming, setAiStreaming] = useState(false);
 
   const triggerLoading = () => {
     setLoading(true);
@@ -93,6 +99,71 @@ export function InteractiveDemo() {
   };
 
   const cells = [
+    {
+      id: "prompt-input",
+      category: "ai",
+      title: "Prompt Input",
+      description: "Composer & stop state",
+      href: "/docs/Components/prompt-input",
+      span: 2,
+      render: () => (
+        <PromptInput
+          placeholder="Ask your agent to refactor a component..."
+          attachments={["components/docs/index.js"]}
+          isStreaming={aiStreaming}
+          onSubmit={() => {
+            setAiStreaming(true);
+            toast("Prompt sent");
+            setTimeout(() => setAiStreaming(false), 1500);
+          }}
+          onStop={() => {
+            setAiStreaming(false);
+            toast("Stopped");
+          }}
+          className="w-full max-w-xl"
+        />
+      ),
+    },
+    {
+      id: "approval-card",
+      category: "ai",
+      title: "Approval Card",
+      description: "Human-in-the-loop gate",
+      href: "/docs/Components/approval-card",
+      render: () => (
+        <ApprovalCard
+          title="Deploy preview build"
+          description="Agent requested permission to run the build script."
+          command="npm run build"
+          risk="medium"
+          onApprove={() => toast.success("Approved")}
+          onDeny={() => toast("Denied")}
+          className="w-full max-w-xs"
+        />
+      ),
+    },
+    {
+      id: "reasoning-tool",
+      category: "ai",
+      title: "Reasoning & Tool Call",
+      description: "Thinking trace & payloads",
+      href: "/docs/Components/tool-call",
+      span: 2,
+      render: () => (
+        <div className="w-full max-w-xl space-y-2.5">
+          <ReasoningBlock title="Thought process" duration="1.8s">
+            {`1. Checked src/components/ui exports.\n2. Mirrored new templates into elementra-ui.`}
+          </ReasoningBlock>
+          <ToolCall
+            name="search_components"
+            status="success"
+            duration="94ms"
+            input={{ category: "ai" }}
+            output={{ count: 8 }}
+          />
+        </div>
+      ),
+    },
     {
       id: "button",
       category: "inputs",
