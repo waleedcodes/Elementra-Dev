@@ -12,20 +12,34 @@ const METHOD_STYLES = {
   DELETE: "border-destructive/30 bg-destructive/10 text-destructive",
 };
 
+const METHOD_BORDERS = {
+  GET: "border-l-emerald-500",
+  POST: "border-l-blue-500",
+  PUT: "border-l-amber-500",
+  PATCH: "border-l-amber-500",
+  DELETE: "border-l-destructive",
+};
+
 /**
  * ApiEndpoint — REST / HTTP route signature bar with method badge,
  * monospace path, optional auth indicator, and copy action.
+ * Variants: default | compact | minimal | bordered
+ * Sizes: sm | md
  */
 export function ApiEndpoint({
   method = "GET",
   path = "/",
   description,
   auth = false,
+  variant = "default",
+  size = "md",
   className,
   ...props
 }) {
   const [copied, setCopied] = useState(false);
   const upper = String(method).toUpperCase();
+  const isCompact = variant === "compact";
+  const isMinimal = variant === "minimal";
 
   const handleCopy = () => {
     navigator.clipboard?.writeText(`${upper} ${path}`);
@@ -36,7 +50,15 @@ export function ApiEndpoint({
   return (
     <div
       className={cn(
-        "w-full rounded-lg border border-border bg-card px-3.5 py-2.5",
+        "w-full",
+        isMinimal && "border-b border-border py-2 last:border-b-0",
+        isCompact && "rounded-md border border-border bg-background px-2.5 py-1.5",
+        variant === "bordered" &&
+          cn(
+            "rounded-lg border border-border border-l-2 bg-card px-3.5 py-2.5",
+            METHOD_BORDERS[upper] || "border-l-border"
+          ),
+        variant === "default" && "rounded-lg border border-border bg-card px-3.5 py-2.5",
         className
       )}
       {...props}
@@ -45,13 +67,19 @@ export function ApiEndpoint({
         <div className="flex min-w-0 items-center gap-2.5">
           <span
             className={cn(
-              "shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wide",
+              "shrink-0 rounded border font-mono font-semibold tracking-wide",
+              size === "sm" || isCompact ? "px-1 py-0 text-[9px]" : "px-1.5 py-0.5 text-[10px]",
               METHOD_STYLES[upper] || "border-border bg-muted text-foreground"
             )}
           >
             {upper}
           </span>
-          <code className="truncate font-mono text-[13px] text-foreground">
+          <code
+            className={cn(
+              "truncate font-mono text-foreground",
+              size === "sm" || isCompact ? "text-xs" : "text-[13px]"
+            )}
+          >
             {path}
           </code>
           {auth && (
@@ -78,7 +106,7 @@ export function ApiEndpoint({
           )}
         </button>
       </div>
-      {description && (
+      {description && !isCompact && (
         <p className="mt-1.5 text-xs text-muted-foreground">{description}</p>
       )}
     </div>

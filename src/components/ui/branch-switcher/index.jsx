@@ -4,9 +4,18 @@ import React from "react";
 import { ChevronLeft, ChevronRight, GitBranch } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+const VARIANTS = {
+  default: "rounded-md border border-border bg-background",
+  pill: "rounded-full border border-border bg-background",
+  ghost: "rounded-md border border-transparent bg-transparent",
+  minimal: "rounded-none border-none bg-transparent px-0",
+};
+
 /**
  * BranchSwitcher — Compact version navigator for regenerated responses
  * or edited conversation branches (e.g. "< 2 / 4 >").
+ * Variants: default | pill | ghost | minimal
+ * Sizes: sm | md
  */
 export function BranchSwitcher({
   current = 1,
@@ -14,6 +23,8 @@ export function BranchSwitcher({
   onChange,
   label,
   showIcon = true,
+  variant = "default",
+  size = "md",
   className,
   ...props
 }) {
@@ -21,26 +32,37 @@ export function BranchSwitcher({
   const safeCurrent = Math.min(safeTotal, Math.max(1, current));
   const canPrev = safeCurrent > 1;
   const canNext = safeCurrent < safeTotal;
+  const isSm = size === "sm";
 
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-1 rounded-md border border-border bg-background px-1 py-0.5 text-xs text-muted-foreground",
+        "inline-flex items-center gap-1 px-1 py-0.5 text-xs text-muted-foreground",
+        VARIANTS[variant] || VARIANTS.default,
         className
       )}
       {...props}
     >
-      {showIcon && <GitBranch className="ml-1 h-3 w-3 shrink-0" />}
+      {showIcon && <GitBranch className={cn("ml-1 shrink-0", isSm ? "h-2.5 w-2.5" : "h-3 w-3")} />}
       <button
         type="button"
         disabled={!canPrev}
         aria-label="Previous branch"
         onClick={() => canPrev && onChange?.(safeCurrent - 1)}
-        className="inline-flex h-6 w-6 items-center justify-center rounded transition-colors hover:bg-muted hover:text-foreground disabled:opacity-35 disabled:pointer-events-none"
+        className={cn(
+          "inline-flex items-center justify-center rounded transition-colors hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-35",
+          variant === "pill" && "rounded-full",
+          isSm ? "h-5 w-5" : "h-6 w-6"
+        )}
       >
-        <ChevronLeft className="h-3.5 w-3.5" />
+        <ChevronLeft className={isSm ? "h-3 w-3" : "h-3.5 w-3.5"} />
       </button>
-      <span className="min-w-[34px] text-center font-mono text-[11px] font-medium text-foreground tabular-nums">
+      <span
+        className={cn(
+          "min-w-[32px] text-center font-mono font-medium text-foreground tabular-nums",
+          isSm ? "text-[10px]" : "text-[11px]"
+        )}
+      >
         {safeCurrent}/{safeTotal}
       </span>
       <button
@@ -48,9 +70,13 @@ export function BranchSwitcher({
         disabled={!canNext}
         aria-label="Next branch"
         onClick={() => canNext && onChange?.(safeCurrent + 1)}
-        className="inline-flex h-6 w-6 items-center justify-center rounded transition-colors hover:bg-muted hover:text-foreground disabled:opacity-35 disabled:pointer-events-none"
+        className={cn(
+          "inline-flex items-center justify-center rounded transition-colors hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-35",
+          variant === "pill" && "rounded-full",
+          isSm ? "h-5 w-5" : "h-6 w-6"
+        )}
       >
-        <ChevronRight className="h-3.5 w-3.5" />
+        <ChevronRight className={isSm ? "h-3 w-3" : "h-3.5 w-3.5"} />
       </button>
       {label && (
         <span className="border-l border-border pl-2 pr-1.5 text-[11px] text-muted-foreground">

@@ -7,31 +7,51 @@ import { cn } from "@/lib/utils";
 /**
  * QueueBar — Pending follow-up prompt queue rendered above a busy AI composer,
  * letting users run a queued prompt next or remove it.
+ * Variants: default | compact | minimal | bordered
  */
 export function QueueBar({
   items = [],
   onRemove,
   onRunNow,
+  variant = "default",
   className,
   ...props
 }) {
   if (!items.length) return null;
 
+  const isCompact = variant === "compact";
+  const isMinimal = variant === "minimal";
+  const isBordered = variant === "bordered";
+
   return (
     <div
       className={cn(
-        "w-full overflow-hidden rounded-lg border border-border bg-muted/25",
+        "w-full overflow-hidden",
+        isMinimal
+          ? "bg-transparent"
+          : isBordered
+            ? "rounded-lg border border-border border-l-2 border-l-primary bg-card"
+            : "rounded-lg border border-border bg-muted/25",
         className
       )}
       {...props}
     >
-      <div className="flex items-center justify-between border-b border-border/70 px-3 py-1.5 text-[11px] text-muted-foreground">
-        <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
-          <Clock className="h-3 w-3 text-muted-foreground" />
-          Queued
-        </span>
-        <span className="font-mono">{items.length}</span>
-      </div>
+      {!isCompact && (
+        <div
+          className={cn(
+            "flex items-center justify-between text-[11px] text-muted-foreground",
+            isMinimal
+              ? "border-b border-border pb-1.5"
+              : "border-b border-border/70 px-3 py-1.5"
+          )}
+        >
+          <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
+            <Clock className="h-3 w-3 text-muted-foreground" />
+            Queued
+          </span>
+          <span className="font-mono">{items.length}</span>
+        </div>
+      )}
 
       <ul className="divide-y divide-border/60">
         {items.map((item, idx) => {
@@ -40,7 +60,10 @@ export function QueueBar({
           return (
             <li
               key={id}
-              className="flex items-center justify-between gap-3 px-3 py-2 text-xs"
+              className={cn(
+                "flex items-center justify-between gap-3 text-xs",
+                isCompact ? "px-2.5 py-1.5" : isMinimal ? "py-2" : "px-3 py-2"
+              )}
             >
               <span className="truncate text-foreground">{text}</span>
               <div className="flex shrink-0 items-center gap-1">

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shortcut-key",
+  "type": "registry:ui",
+  "title": "Shortcut Key",
+  "description": "Shortcut Key component from Elementra UI.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "components/ui/shortcut-key/index.jsx",
+      "content": "\"use client\";\n\nimport React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nconst KBD_VARIANTS = {\n  default: \"border border-border bg-muted/60 text-foreground\",\n  outline: \"border border-border bg-background text-foreground shadow-[0_1px_0_0_hsl(var(--border))]\",\n  flat: \"border border-transparent bg-muted text-muted-foreground\",\n};\n\nconst KBD_SIZES = {\n  sm: \"h-4 min-w-[16px] px-1 text-[9px]\",\n  md: \"h-5 min-w-[20px] px-1.5 text-[10px]\",\n};\n\n/**\n * Kbd — Styled keyboard shortcut cap.\n * Variants: default | outline | flat\n * Sizes: sm | md\n */\nexport function Kbd({\n  children,\n  variant = \"default\",\n  size = \"md\",\n  className,\n  ...props\n}) {\n  return (\n    <kbd\n      className={cn(\n        \"inline-flex select-none items-center justify-center rounded font-mono font-medium\",\n        KBD_VARIANTS[variant] || KBD_VARIANTS.default,\n        KBD_SIZES[size] || KBD_SIZES.md,\n        className\n      )}\n      {...props}\n    >\n      {children}\n    </kbd>\n  );\n}\n\n/**\n * ShortcutList — Structured keyboard shortcut cheat sheet.\n * Variants: default | compact | minimal\n */\nexport function ShortcutList({\n  items = [],\n  variant = \"default\",\n  kbdVariant = \"default\",\n  className,\n  ...props\n}) {\n  const isCompact = variant === \"compact\";\n  const isMinimal = variant === \"minimal\";\n\n  return (\n    <ul\n      className={cn(\n        \"w-full divide-y divide-border overflow-hidden\",\n        !isMinimal && \"rounded-lg border border-border bg-background\",\n        className\n      )}\n      {...props}\n    >\n      {items.map((item) => (\n        <li\n          key={item.label}\n          className={cn(\n            \"flex items-center justify-between gap-4\",\n            isCompact ? \"px-3 py-1.5 text-xs\" : isMinimal ? \"py-2 text-xs\" : \"px-3.5 py-2.5 text-sm\"\n          )}\n        >\n          <span className=\"text-foreground\">{item.label}</span>\n          <span className=\"flex items-center gap-1\">\n            {(item.keys || []).map((key, idx) => (\n              <React.Fragment key={`${key}-${idx}`}>\n                <Kbd variant={kbdVariant} size={isCompact ? \"sm\" : \"md\"}>\n                  {key}\n                </Kbd>\n                {idx < item.keys.length - 1 && (\n                  <span className=\"text-[10px] text-muted-foreground\">+</span>\n                )}\n              </React.Fragment>\n            ))}\n          </span>\n        </li>\n      ))}\n    </ul>\n  );\n}\n\nexport default Kbd;\n",
+      "type": "registry:ui"
+    }
+  ]
+}

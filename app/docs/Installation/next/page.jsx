@@ -39,13 +39,6 @@ module.exports = {
   plugins: [require("tailwindcss-animate")],
 };`;
 
-const utilsSnippet = `import { clsx } from "clsx";
-import { twMerge } from "tailwind-merge";
-
-export function cn(...inputs) {
-  return twMerge(clsx(inputs));
-}`;
-
 export default function NextInstallationPage() {
   return (
     <DocPage>
@@ -73,34 +66,34 @@ export default function NextInstallationPage() {
 
         <DocStep
           number={2}
-          title="Install dependencies"
-          description="Install Elementra UI and its peer utilities."
+          title="Initialize Elementra UI"
+          description="Creates elementra.json and the cn() helper automatically based on your project layout and @/ alias."
         >
-          <InstallCommand command="npm install elementra-ui lucide-react clsx tailwind-merge" />
+          <InstallCommand command="npx elementra-ui init -y" />
         </DocStep>
 
         <DocStep
           number={3}
-          title="Configure Tailwind CSS"
-          description="Make sure Tailwind scans your app, components, and src directories and maps semantic color tokens."
+          title="Configure Tailwind CSS (v3)"
+          description="If using Tailwind v3, make sure it scans your app, components, and src directories and maps semantic tokens."
         >
           <CodeBlock code={tailwindConfig} language="javascript" title="tailwind.config.js" />
         </DocStep>
 
         <DocStep
           number={4}
-          title="Add class-name helper"
-          description="Create a shared cn helper for merging Tailwind utility classes cleanly."
+          title="Add components"
+          description="Use the Elementra CLI or switch to the shadcn tab to install via our /r/*.json registry."
         >
-          <CodeBlock code={utilsSnippet} language="javascript" title="lib/utils.js" />
+          <InstallCommand command="npx elementra-ui add button alert-dialog prompt-input" />
         </DocStep>
 
         <DocStep
           number={5}
-          title="Add components"
-          description="Use the CLI to copy any components you need into your project."
+          title="Verify your setup"
+          description="Run doctor anytime to check aliases, utils, and missing peer dependencies."
         >
-          <InstallCommand command="npx elementra-ui add button alert-dialog tabs" />
+          <InstallCommand command="npx elementra-ui doctor" />
         </DocStep>
       </DocSteps>
 

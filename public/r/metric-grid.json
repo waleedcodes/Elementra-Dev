@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "metric-grid",
+  "type": "registry:ui",
+  "title": "Metric Grid",
+  "description": "Metric Grid component from Elementra UI.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "components/ui/metric-grid/index.jsx",
+      "content": "\"use client\";\n\nimport React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/**\n * MetricGrid — Responsive strip of operational metrics.\n * Variants: default | cards | minimal | compact\n */\nexport function MetricGrid({\n  items = [],\n  columns = 4,\n  variant = \"default\",\n  className,\n  ...props\n}) {\n  const cols = {\n    2: \"sm:grid-cols-2\",\n    3: \"sm:grid-cols-3\",\n    4: \"sm:grid-cols-2 lg:grid-cols-4\",\n  };\n\n  const isCompact = variant === \"compact\";\n  const isCards = variant === \"cards\";\n  const isMinimal = variant === \"minimal\";\n\n  return (\n    <div\n      className={cn(\n        \"grid w-full\",\n        cols[columns] || cols[4],\n        isCards && \"gap-3\",\n        isMinimal && \"gap-x-6 gap-y-4\",\n        (variant === \"default\" || isCompact) &&\n          \"overflow-hidden rounded-lg border-l border-t border-border bg-background\",\n        className\n      )}\n      {...props}\n    >\n      {items.map((item) => (\n        <div\n          key={item.label}\n          className={cn(\n            \"space-y-1\",\n            variant === \"default\" && \"border-b border-r border-border p-4\",\n            isCompact && \"border-b border-r border-border p-2.5\",\n            isCards && \"rounded-lg border border-border bg-card p-4\",\n            isMinimal && \"border-b border-border pb-3\"\n          )}\n        >\n          <p className=\"text-xs text-muted-foreground\">{item.label}</p>\n          <p\n            className={cn(\n              \"font-mono font-semibold tracking-tight text-foreground tabular-nums\",\n              isCompact ? \"text-base\" : \"text-xl\"\n            )}\n          >\n            {item.value}\n          </p>\n          {item.hint && !isCompact && (\n            <p className=\"text-[11px] text-muted-foreground\">{item.hint}</p>\n          )}\n        </div>\n      ))}\n    </div>\n  );\n}\n\nexport default MetricGrid;\n",
+      "type": "registry:ui"
+    }
+  ]
+}

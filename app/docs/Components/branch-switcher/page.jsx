@@ -33,10 +33,25 @@ export default function BranchSwitcherDemo() {
   );
 }`;
 
+const variantsCode = `import { BranchSwitcher } from "@/components/ui/branch-switcher";
+
+export default function BranchSwitcherVariants() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <BranchSwitcher variant="default" current={1} total={3} />
+      <BranchSwitcher variant="pill" current={2} total={4} />
+      <BranchSwitcher variant="ghost" current={1} total={3} />
+      <BranchSwitcher variant="minimal" current={3} total={5} size="sm" />
+    </div>
+  );
+}`;
+
 const propsRows = [
   { prop: "current", type: "number", default: "1", description: "1-indexed active branch number." },
   { prop: "total", type: "number", default: "1", description: "Total number of available branches." },
   { prop: "onChange", type: "(next: number) => void", default: "undefined", description: "Called when clicking previous or next." },
+  { prop: "variant", type: '"default" | "pill" | "ghost" | "minimal"', default: '"default"', description: "Container border and shape style." },
+  { prop: "size", type: '"sm" | "md"', default: '"md"', description: "Button and counter sizing." },
   { prop: "label", type: "string", default: "undefined", description: "Optional trailing metadata label." },
   { prop: "showIcon", type: "boolean", default: "true", description: "Displays the leading branch icon." },
 ];
@@ -68,6 +83,17 @@ export default function BranchSwitcherDocPage() {
 
       <DocSection title="Installation">
         <InstallCommand command="npx elementra-ui add branch-switcher" />
+      </DocSection>
+
+      <DocSection title="Variants">
+        <ComponentPreview code={variantsCode}>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <BranchSwitcher variant="default" current={branch} total={3} onChange={setBranch} />
+            <BranchSwitcher variant="pill" current={branch} total={3} onChange={setBranch} />
+            <BranchSwitcher variant="ghost" current={branch} total={3} onChange={setBranch} />
+            <BranchSwitcher variant="minimal" current={branch} total={3} size="sm" onChange={setBranch} />
+          </div>
+        </ComponentPreview>
       </DocSection>
 
       <DocSection title="API Reference">

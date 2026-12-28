@@ -38,8 +38,22 @@ export default function ContextChipsDemo() {
   );
 }`;
 
+const variantsCode = `import { ContextChips } from "@/components/ui/context-chips";
+
+export default function ContextChipsVariants() {
+  return (
+    <div className="space-y-4">
+      <ContextChips variant="pill" items={items} onAdd={() => {}} />
+      <ContextChips variant="outline" items={items} />
+      <ContextChips variant="compact" items={items} />
+    </div>
+  );
+}`;
+
 const propsRows = [
   { prop: "items", type: "{ id?, type: 'file' | 'doc' | 'url' | 'mcp', label, tokens? }[]", default: "[]", description: "Attached context entries rendered as removable chips." },
+  { prop: "variant", type: '"default" | "pill" | "outline" | "compact"', default: '"default"', description: "Chip shape, surface, and density." },
+  { prop: "size", type: '"sm" | "md"', default: '"md"', description: "Chip padding and text size." },
   { prop: "onRemove", type: "(idOrIndex) => void", default: "undefined", description: "Called when a chip's remove icon is clicked." },
   { prop: "onAdd", type: "() => void", default: "undefined", description: "Displays a dashed add button after the chips." },
   { prop: "addLabel", type: "string", default: '"Add context"', description: "Text label for the add trigger." },
@@ -72,6 +86,25 @@ export default function ContextChipsDocPage() {
 
       <DocSection title="Installation">
         <InstallCommand command="npx elementra-ui add context-chips" />
+      </DocSection>
+
+      <DocSection title="Variants">
+        <ComponentPreview code={variantsCode}>
+          <div className="w-full max-w-lg space-y-5">
+            <div className="space-y-2">
+              <p className="font-mono text-[11px] text-muted-foreground">pill</p>
+              <ContextChips variant="pill" items={initialItems.slice(0, 3)} onAdd={() => {}} />
+            </div>
+            <div className="space-y-2">
+              <p className="font-mono text-[11px] text-muted-foreground">outline</p>
+              <ContextChips variant="outline" items={initialItems.slice(0, 3)} />
+            </div>
+            <div className="space-y-2">
+              <p className="font-mono text-[11px] text-muted-foreground">compact</p>
+              <ContextChips variant="compact" items={initialItems} />
+            </div>
+          </div>
+        </ComponentPreview>
       </DocSection>
 
       <DocSection title="API Reference">

@@ -27,8 +27,21 @@ export default function VoiceWaveformDemo() {
   );
 }`;
 
+const variantsCode = `import { VoiceWaveform } from "@/components/ui/voice-waveform";
+
+export default function VoiceWaveformVariants() {
+  return (
+    <div className="space-y-4">
+      <VoiceWaveform variant="pill" state="listening" duration="00:18" onToggleMute={() => {}} onStop={() => {}} />
+      <VoiceWaveform variant="compact" state="speaking" duration="00:42" onStop={() => {}} />
+      <VoiceWaveform variant="minimal" state="idle" duration="00:00" />
+    </div>
+  );
+}`;
+
 const propsRows = [
   { prop: "state", type: '"idle" | "listening" | "speaking" | "muted"', default: '"listening"', description: "Controls indicator color, label, and bar animation." },
+  { prop: "variant", type: '"default" | "pill" | "compact" | "minimal"', default: '"default"', description: "Bar framing and density." },
   { prop: "duration", type: "string", default: '"00:00"', description: "Formatted elapsed session time." },
   { prop: "onToggleMute", type: "() => void", default: "undefined", description: "Renders the microphone mute toggle button." },
   { prop: "onStop", type: "() => void", default: "undefined", description: "Renders the end-session stop button." },
@@ -76,6 +89,16 @@ export default function VoiceWaveformDocPage() {
 
       <DocSection title="Installation">
         <InstallCommand command="npx elementra-ui add voice-waveform" />
+      </DocSection>
+
+      <DocSection title="Variants">
+        <ComponentPreview code={variantsCode}>
+          <div className="flex w-full max-w-md flex-col items-center gap-4">
+            <VoiceWaveform variant="pill" state={state} duration="00:18" onToggleMute={() => {}} onStop={() => {}} />
+            <VoiceWaveform variant="compact" state="speaking" duration="00:42" onStop={() => {}} />
+            <VoiceWaveform variant="minimal" state="idle" duration="00:00" />
+          </div>
+        </ComponentPreview>
       </DocSection>
 
       <DocSection title="API Reference">

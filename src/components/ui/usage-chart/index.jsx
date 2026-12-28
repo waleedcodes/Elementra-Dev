@@ -3,20 +3,30 @@
 import React, { useState } from "react";
 import { cn } from "@/lib/utils";
 
+const CONTAINER_VARIANTS = {
+  default: "rounded-lg border border-border bg-background p-4 space-y-4",
+  flat: "rounded-lg bg-muted/40 p-4 space-y-4",
+  minimal: "bg-transparent space-y-3",
+  compact: "rounded-md border border-border bg-background p-3 space-y-2.5",
+};
+
 /**
  * UsageChart — Lightweight dependency-free bar chart card for AI token usage,
  * request counts, or latency across time periods.
+ * Variants: default | flat | minimal | compact
  */
 export function UsageChart({
   data = [],
   title = "Token usage",
   total,
   unit = "",
+  variant = "default",
   className,
   ...props
 }) {
   const [hovered, setHovered] = useState(null);
   const max = Math.max(1, ...data.map((d) => Number(d.value) || 0));
+  const isCompact = variant === "compact";
 
   const displayTotal =
     total ?? data.reduce((sum, d) => sum + (Number(d.value) || 0), 0).toLocaleString();
@@ -24,7 +34,8 @@ export function UsageChart({
   return (
     <div
       className={cn(
-        "w-full space-y-4 rounded-lg border border-border bg-background p-4",
+        "w-full",
+        CONTAINER_VARIANTS[variant] || CONTAINER_VARIANTS.default,
         className
       )}
       {...props}
@@ -40,7 +51,7 @@ export function UsageChart({
         </span>
       </div>
 
-      <div className="flex h-32 items-end gap-1.5">
+      <div className={cn("flex items-end gap-1.5", isCompact ? "h-16" : "h-32")}>
         {data.map((point, i) => {
           const pct = Math.max(4, Math.round(((Number(point.value) || 0) / max) * 100));
           const active = hovered === i;
@@ -59,9 +70,11 @@ export function UsageChart({
                 style={{ height: `${pct}%` }}
                 aria-label={`${point.label}: ${point.value}${unit}`}
               />
-              <span className="font-mono text-[10px] text-muted-foreground">
-                {point.shortLabel || point.label}
-              </span>
+              {!isCompact && (
+                <span className="font-mono text-[10px] text-muted-foreground">
+                  {point.shortLabel || point.label}
+                </span>
+              )}
             </div>
           );
         })}

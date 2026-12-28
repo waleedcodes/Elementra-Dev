@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "branch-switcher",
+  "type": "registry:ui",
+  "title": "Branch Switcher",
+  "description": "Branch Switcher component from Elementra UI.",
+  "dependencies": [
+    "clsx",
+    "lucide-react",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "components/ui/branch-switcher/index.jsx",
+      "content": "\"use client\";\n\nimport React from \"react\";\nimport { ChevronLeft, ChevronRight, GitBranch } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nconst VARIANTS = {\n  default: \"rounded-md border border-border bg-background\",\n  pill: \"rounded-full border border-border bg-background\",\n  ghost: \"rounded-md border border-transparent bg-transparent\",\n  minimal: \"rounded-none border-none bg-transparent px-0\",\n};\n\n/**\n * BranchSwitcher — Compact version navigator for regenerated responses\n * or edited conversation branches (e.g. \"< 2 / 4 >\").\n * Variants: default | pill | ghost | minimal\n * Sizes: sm | md\n */\nexport function BranchSwitcher({\n  current = 1,\n  total = 1,\n  onChange,\n  label,\n  showIcon = true,\n  variant = \"default\",\n  size = \"md\",\n  className,\n  ...props\n}) {\n  const safeTotal = Math.max(1, total);\n  const safeCurrent = Math.min(safeTotal, Math.max(1, current));\n  const canPrev = safeCurrent > 1;\n  const canNext = safeCurrent < safeTotal;\n  const isSm = size === \"sm\";\n\n  return (\n    <div\n      className={cn(\n        \"inline-flex items-center gap-1 px-1 py-0.5 text-xs text-muted-foreground\",\n        VARIANTS[variant] || VARIANTS.default,\n        className\n      )}\n      {...props}\n    >\n      {showIcon && <GitBranch className={cn(\"ml-1 shrink-0\", isSm ? \"h-2.5 w-2.5\" : \"h-3 w-3\")} />}\n      <button\n        type=\"button\"\n        disabled={!canPrev}\n        aria-label=\"Previous branch\"\n        onClick={() => canPrev && onChange?.(safeCurrent - 1)}\n        className={cn(\n          \"inline-flex items-center justify-center rounded transition-colors hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-35\",\n          variant === \"pill\" && \"rounded-full\",\n          isSm ? \"h-5 w-5\" : \"h-6 w-6\"\n        )}\n      >\n        <ChevronLeft className={isSm ? \"h-3 w-3\" : \"h-3.5 w-3.5\"} />\n      </button>\n      <span\n        className={cn(\n          \"min-w-[32px] text-center font-mono font-medium text-foreground tabular-nums\",\n          isSm ? \"text-[10px]\" : \"text-[11px]\"\n        )}\n      >\n        {safeCurrent}/{safeTotal}\n      </span>\n      <button\n        type=\"button\"\n        disabled={!canNext}\n        aria-label=\"Next branch\"\n        onClick={() => canNext && onChange?.(safeCurrent + 1)}\n        className={cn(\n          \"inline-flex items-center justify-center rounded transition-colors hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-35\",\n          variant === \"pill\" && \"rounded-full\",\n          isSm ? \"h-5 w-5\" : \"h-6 w-6\"\n        )}\n      >\n        <ChevronRight className={isSm ? \"h-3 w-3\" : \"h-3.5 w-3.5\"} />\n      </button>\n      {label && (\n        <span className=\"border-l border-border pl-2 pr-1.5 text-[11px] text-muted-foreground\">\n          {label}\n        </span>\n      )}\n    </div>\n  );\n}\n\nexport default BranchSwitcher;\n",
+      "type": "registry:ui"
+    }
+  ]
+}

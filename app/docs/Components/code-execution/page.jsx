@@ -31,10 +31,23 @@ console.log("Total:", sum);\`}
   );
 }`;
 
+const variantsCode = `import { CodeExecution } from "@/components/ui/code-execution";
+
+export default function CodeExecutionVariants() {
+  return (
+    <div className="space-y-4">
+      <CodeExecution variant="dark" language="javascript" code={sampleCode} output="Total tokens (k): 84" exitCode={0} duration="38ms" onRun={() => {}} />
+      <CodeExecution variant="compact" language="javascript" code={sampleCode} output="Total tokens (k): 84" exitCode={0} />
+      <CodeExecution variant="minimal" language="javascript" code={sampleCode} output="Total tokens (k): 84" exitCode={0} />
+    </div>
+  );
+}`;
+
 const propsRows = [
   { prop: "language", type: "string", default: '"python"', description: "Language label displayed in the header." },
   { prop: "code", type: "string", default: '""', description: "Source code shown inside the runner." },
   { prop: "output / stderr", type: "string", default: '""', description: "Standard output and error console text." },
+  { prop: "variant", type: '"default" | "dark" | "compact" | "minimal"', default: '"default"', description: "Surface theme and padding density." },
   { prop: "exitCode", type: "number", default: "undefined", description: "Process exit status shown next to duration." },
   { prop: "duration", type: "string", default: "undefined", description: "Execution duration readout." },
   { prop: "isRunning", type: "boolean", default: "false", description: "Disables the Run button while executing." },
@@ -82,6 +95,16 @@ export default function CodeExecutionDocPage() {
 
       <DocSection title="Installation">
         <InstallCommand command="npx elementra-ui add code-execution" />
+      </DocSection>
+
+      <DocSection title="Variants">
+        <ComponentPreview code={variantsCode}>
+          <div className="w-full max-w-lg space-y-5">
+            <CodeExecution variant="dark" language="javascript" code={sampleCode} output="Total tokens (k): 84" exitCode={0} duration="38ms" onRun={handleRun} />
+            <CodeExecution variant="compact" language="javascript" code={sampleCode} output="Total tokens (k): 84" exitCode={0} />
+            <CodeExecution variant="minimal" language="javascript" code={sampleCode} output="Total tokens (k): 84" exitCode={0} />
+          </div>
+        </ComponentPreview>
       </DocSection>
 
       <DocSection title="API Reference">

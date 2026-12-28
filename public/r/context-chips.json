@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-chips",
+  "type": "registry:ui",
+  "title": "Context Chips",
+  "description": "Context Chips component from Elementra UI.",
+  "dependencies": [
+    "clsx",
+    "lucide-react",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "components/ui/context-chips/index.jsx",
+      "content": "\"use client\";\n\nimport React from \"react\";\nimport { FileCode, FileText, Globe, Plug, Plus, X } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nconst CONTEXT_ICONS = {\n  file: FileCode,\n  doc: FileText,\n  url: Globe,\n  mcp: Plug,\n};\n\nconst CHIP_VARIANTS = {\n  default: \"rounded-md border border-border bg-muted/40\",\n  pill: \"rounded-full border border-border bg-muted/40\",\n  outline: \"rounded-md border border-border bg-background\",\n  compact: \"rounded border border-border bg-muted/30\",\n};\n\nconst CHIP_SIZES = {\n  sm: \"gap-1 px-1.5 py-0.5 text-[11px]\",\n  md: \"gap-1.5 px-2 py-1 text-xs\",\n};\n\n/**\n * ContextChips — Attached context pill strip for files, docs, URLs, and MCP tools\n * passed into an AI prompt or agent session.\n * Variants: default | pill | outline | compact\n * Sizes: sm | md\n */\nexport function ContextChips({\n  items = [],\n  onRemove,\n  onAdd,\n  addLabel = \"Add context\",\n  variant = \"default\",\n  size = \"md\",\n  className,\n  ...props\n}) {\n  const isCompact = variant === \"compact\";\n  const resolvedSize = isCompact ? \"sm\" : size;\n\n  return (\n    <div className={cn(\"flex flex-wrap items-center gap-1.5\", className)} {...props}>\n      {items.map((item, idx) => {\n        const Icon = CONTEXT_ICONS[item.type] || FileText;\n        return (\n          <span\n            key={item.id || `${item.label}-${idx}`}\n            className={cn(\n              \"inline-flex items-center text-foreground\",\n              CHIP_VARIANTS[variant] || CHIP_VARIANTS.default,\n              CHIP_SIZES[resolvedSize] || CHIP_SIZES.md\n            )}\n          >\n            <Icon className=\"h-3 w-3 shrink-0 text-muted-foreground\" />\n            <span className=\"max-w-[160px] truncate font-medium\">\n              {item.label}\n            </span>\n            {item.tokens && !isCompact && (\n              <span className=\"font-mono text-[10px] text-muted-foreground\">\n                {item.tokens}\n              </span>\n            )}\n            {onRemove && (\n              <button\n                type=\"button\"\n                aria-label={`Remove ${item.label}`}\n                onClick={() => onRemove(item.id ?? idx)}\n                className=\"ml-0.5 text-muted-foreground transition-colors hover:text-foreground\"\n              >\n                <X className=\"h-3 w-3\" />\n              </button>\n            )}\n          </span>\n        );\n      })}\n\n      {onAdd && (\n        <button\n          type=\"button\"\n          onClick={onAdd}\n          className={cn(\n            \"inline-flex items-center border border-dashed border-border text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground\",\n            variant === \"pill\" ? \"rounded-full\" : isCompact ? \"rounded\" : \"rounded-md\",\n            CHIP_SIZES[resolvedSize] || CHIP_SIZES.md\n          )}\n        >\n          <Plus className=\"h-3 w-3\" />\n          <span>{addLabel}</span>\n        </button>\n      )}\n    </div>\n  );\n}\n\nexport default ContextChips;\n",
+      "type": "registry:ui"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "aspect-ratio",
+  "type": "registry:ui",
+  "title": "Aspect Ratio",
+  "description": "Aspect Ratio component from Elementra UI.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "components/ui/aspect-ratio/index.jsx",
+      "content": "\"use client\";\nimport React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/**\n * AspectRatio — Enforces aspect ratio for images, video embeds, and containers\n *\n * Props:\n * - ratio: number (e.g. 16/9, 4/3, 1, 21/9)\n * - className: string\n */\nexport const AspectRatio = React.forwardRef(\n  ({ ratio = 16 / 9, className, children, ...props }, ref) => {\n    return (\n      <div\n        ref={ref}\n        className={cn(\"relative w-full overflow-hidden\", className)}\n        style={{ paddingBottom: `${(1 / ratio) * 100}%` }}\n        {...props}\n      >\n        <div className=\"absolute inset-0 h-full w-full [&>img]:h-full [&>img]:w-full [&>img]:object-cover [&>video]:h-full [&>video]:w-full [&>video]:object-cover [&>iframe]:h-full [&>iframe]:w-full\">\n          {children}\n        </div>\n      </div>\n    );\n  }\n);\n\nAspectRatio.displayName = \"AspectRatio\";\n\nexport default AspectRatio;\n",
+      "type": "registry:ui"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip",
+  "type": "registry:ui",
+  "title": "Tooltip",
+  "description": "Tooltip component from Elementra UI.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "components/ui/tooltip/index.jsx",
+      "content": "\"use client\";\nimport React, { useEffect, useId, useRef, useState } from \"react\";\nimport { createPortal } from \"react-dom\";\nimport { cn } from \"@/lib/utils\";\n\nexport function Tooltip({ children, content, side = \"top\", align = \"center\", offset = 8, delay = 100, className }) {\n  const [open, setOpen] = useState(false);\n  const [coords, setCoords] = useState({ top: 0, left: 0 });\n  const id = useId();\n  const triggerRef = useRef(null);\n  const tooltipRef = useRef(null);\n  const timer = useRef(null);\n\n  useEffect(() => () => clearTimeout(timer.current), []);\n\n  function show() {\n    clearTimeout(timer.current);\n    timer.current = setTimeout(() => setOpen(true), delay);\n  }\n  function hide() {\n    clearTimeout(timer.current);\n    setOpen(false);\n  }\n\n  useEffect(() => {\n    if (!open || !triggerRef.current) return;\n    const r = triggerRef.current.getBoundingClientRect();\n    const tooltipW = 240; // default width\n    let top = r.top - offset;\n    let left = r.left + r.width / 2 - tooltipW / 2;\n    if (side === \"bottom\") top = r.bottom + offset;\n    if (align === \"start\") left = r.left;\n    if (align === \"end\") left = r.right - tooltipW;\n    setCoords({ top, left });\n  }, [open, side, align, offset]);\n\n  const trigger = React.isValidElement(children)\n    ? React.cloneElement(children, {\n        ref: (node) => {\n          triggerRef.current = node;\n          const { ref } = children;\n          if (typeof ref === \"function\") ref(node);\n          else if (ref) ref.current = node;\n        },\n        onMouseEnter: (e) => { children.props?.onMouseEnter?.(e); show(); },\n        onMouseLeave: (e) => { children.props?.onMouseLeave?.(e); hide(); },\n        onFocus: (e) => { children.props?.onFocus?.(e); show(); },\n        onBlur: (e) => { children.props?.onBlur?.(e); hide(); },\n        \"aria-describedby\": id,\n      })\n    : children;\n\n  return (\n    <>\n      {trigger}\n      {open && createPortal(\n        <div\n          role=\"tooltip\"\n          id={id}\n          ref={tooltipRef}\n          className={cn(\n            \"pointer-events-none fixed z-50 max-w-xs rounded-md border bg-popover px-2.5 py-1.5 text-xs text-popover-foreground shadow-md\",\n            \"animate-in fade-in-0 zoom-in-95\",\n            className\n          )}\n          style={{ top: coords.top, left: coords.left }}\n        >\n          {content}\n        </div>,\n        document.body\n      )}\n    </>\n  );\n}\n\nexport default Tooltip;\n\n// Usage:\n// <Tooltip content=\"Save changes\">\n//   <button className=\"rounded-md border bg-background px-3 py-2 text-sm\">Hover me</button>\n// </Tooltip>\n",
+      "type": "registry:ui"
+    }
+  ]
+}

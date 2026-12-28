@@ -12,7 +12,7 @@ export const metadata = {
     template: "%s | Elementra UI",
   },
   description:
-    "Elementra UI is a production-ready React component library built with Next.js, Tailwind CSS, and Framer Motion. Create stunning, accessible, and responsive user interfaces with 50+ customizable components. Perfect for developers who want to build modern web applications quickly.",
+    "Elementra UI is a production-ready React component library built with Next.js and Tailwind CSS. Create accessible, responsive user interfaces with 89 customizable components across 9 categories, including AI & Agents, Developer Tools, Collaboration, and Analytics.",
   keywords: [
     "React component library",
     "Next.js components",
@@ -56,7 +56,7 @@ export const metadata = {
     siteName: "Elementra UI",
     title: "Elementra UI - Modern React Component Library",
     description:
-      "Build beautiful, accessible React applications with our comprehensive component library. 50+ components, TypeScript support, and production-ready.",
+      "Build beautiful, accessible React applications with 89 components across 9 categories, TypeScript declarations, and a shadcn-compatible registry.",
     images: [
       {
         url: "/icon2.png",
@@ -76,7 +76,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Elementra UI - Modern React Component Library",
     description:
-      "Build beautiful, accessible React applications with our comprehensive component library. 50+ components, TypeScript support, and production-ready.",
+      "Build beautiful, accessible React applications with 89 components across 9 categories, TypeScript declarations, and a shadcn-compatible registry.",
     images: ["/icon2.png"],
     creator: "@waleedcodes",
   },
@@ -149,7 +149,7 @@ export default function RootLayout({ children }) {
         "@type": "SoftwareApplication",
         name: "Elementra UI",
         description:
-          "A comprehensive React component library with 50+ components for building modern web applications",
+          "A comprehensive React component library with 89 components across 9 categories for building modern web and AI applications",
         url: "https://elementra-ui.vercel.app/",
         downloadUrl: "https://www.npmjs.com/package/elementra-ui",
         operatingSystem: "Cross-platform",
@@ -166,14 +166,15 @@ export default function RootLayout({ children }) {
         programmingLanguage: ["JavaScript", "TypeScript", "React"],
         runtimePlatform: ["Node.js", "Browser"],
         featureList: [
-          "50+ React Components",
-          "TypeScript Support",
+          "89 React Components across 9 Categories",
+          "AI & Agents Component Suite",
+          "shadcn-Compatible Registry (/r/*.json)",
+          "TypeScript Declarations",
           "Tailwind CSS Integration",
-          "Framer Motion Animations",
           "Dark Mode Support",
           "Accessibility Features",
           "Responsive Design",
-          "Documentation",
+          "Interactive CLI",
         ],
       },
     ],

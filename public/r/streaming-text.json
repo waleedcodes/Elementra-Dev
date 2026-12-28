@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "streaming-text",
+  "type": "registry:ui",
+  "title": "Streaming Text",
+  "description": "Streaming Text component from Elementra UI.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "components/ui/streaming-text/index.jsx",
+      "content": "\"use client\";\n\nimport React, { useEffect, useState } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nconst TEXT_VARIANTS = {\n  default: \"text-sm leading-6 text-foreground\",\n  mono: \"font-mono text-[13px] leading-6 text-foreground\",\n  lead: \"text-base leading-7 text-foreground\",\n  muted: \"text-sm leading-6 text-muted-foreground\",\n};\n\nconst CURSOR_STYLES = {\n  bar: \"ml-0.5 inline-block h-[15px] w-[2px] align-text-bottom bg-primary animate-pulse\",\n  block: \"ml-0.5 inline-block h-[15px] w-[8px] align-text-bottom bg-primary/80 animate-pulse\",\n  dot: \"ml-1 inline-block h-2 w-2 rounded-full align-middle bg-primary animate-pulse\",\n};\n\n/**\n * StreamingText — Progressive token/character text reveal for AI responses,\n * with configurable speed, caret style, and completion callback.\n * Variants: default | mono | lead | muted\n * Cursor styles: bar | block | dot\n */\nexport function StreamingText({\n  text = \"\",\n  speed = 18,\n  chunkSize = 2,\n  showCursor = true,\n  cursorStyle = \"bar\",\n  variant = \"default\",\n  isPlaying = true,\n  onComplete,\n  className,\n  ...props\n}) {\n  const [cursor, setCursor] = useState(0);\n\n  useEffect(() => {\n    setCursor(0);\n  }, [text]);\n\n  useEffect(() => {\n    if (!isPlaying || cursor >= text.length) {\n      if (text.length > 0 && cursor >= text.length) {\n        onComplete?.();\n      }\n      return;\n    }\n\n    const timer = setTimeout(() => {\n      setCursor((prev) => Math.min(text.length, prev + chunkSize));\n    }, speed);\n\n    return () => clearTimeout(timer);\n  }, [cursor, isPlaying, text.length, speed, chunkSize, onComplete]);\n\n  const done = cursor >= text.length;\n\n  return (\n    <span\n      className={cn(TEXT_VARIANTS[variant] || TEXT_VARIANTS.default, className)}\n      {...props}\n    >\n      {text.slice(0, cursor)}\n      {showCursor && !done && (\n        <span\n          aria-hidden=\"true\"\n          className={CURSOR_STYLES[cursorStyle] || CURSOR_STYLES.bar}\n        />\n      )}\n    </span>\n  );\n}\n\nexport default StreamingText;\n",
+      "type": "registry:ui"
+    }
+  ]
+}

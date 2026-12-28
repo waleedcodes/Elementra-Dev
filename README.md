@@ -4,7 +4,7 @@
   <img src="./public/icon2.png" alt="Elementra UI Logo" width="120" height="120" />
   
   <h3>Build Beautiful UIs Fast</h3>
-  <p>A comprehensive React component library with 50+ components for modern web applications</p>
+  <p>A comprehensive React component library with 89 components across 9 categories for modern web applications</p>
 
   [![NPM Version](https://img.shields.io/npm/v/elementra-ui?style=for-the-badge&color=F97316)](https://www.npmjs.com/package/elementra-ui)
   [![Downloads](https://img.shields.io/npm/dm/elementra-ui?style=for-the-badge&color=FB923C)](https://www.npmjs.com/package/elementra-ui)
@@ -85,47 +85,40 @@ Elementra UI is a comprehensive React component library designed for modern web 
 ```
 Elementra-Dev/
 ├── app/
-│   ├── docs/                      # Documentation routes (50 component showcase pages)
-│   │   ├── Components/            # e.g., accordion, button, modal, etc.
+│   ├── docs/                      # Documentation routes (89 component showcase pages)
+│   │   ├── Components/            # e.g., agent-steps, button, code-block, prompt-input, tree-view
 │   │   ├── Installation/
 │   │   └── Introduction/
-│   └── page.jsx                   # Homepage (uses marketing components)
+│   └── page.jsx                   # Homepage (uses active marketing components)
 │
 ├── components/                    # Website Infrastructure
-│   ├── marketing/                 # 🌟 Landing page & showcase sections
+│   ├── docs/                      # Shared docs primitives (preview, code block, props table, search)
+│   ├── marketing/                 # Landing page & showcase sections
 │   │   ├── hero.jsx
-│   │   ├── features.jsx
-│   │   ├── code-showcase.jsx
-│   │   ├── component-stats.jsx
+│   │   ├── theme-playground.jsx
 │   │   ├── interactive-demo.jsx
-│   │   ├── testimonials-section.jsx
-│   │   ├── newsletter-section.jsx
-│   │   ├── pricing-section.jsx
-│   │   ├── faq-section.jsx
-│   │   ├── new-release-promo.jsx
+│   │   ├── code-showcase.jsx
 │   │   └── footer.jsx
-│   ├── ui/                        # 🟢 Shadcn UI primitives (site navigation, tabs, dialogs)
+│   ├── ui/                        # Shadcn UI primitives (site navigation, tabs, dialogs)
 │   ├── app-sidebar.jsx            # Documentation navigation sidebar
-│   ├── theme-toggle.jsx           # Theme toggle switcher
-│   ├── DocsComp/                  # Docs helper components
-│   └── magicui/                   # Marquee and decorative effects
+│   └── theme-toggle.jsx           # Theme toggle switcher
 │
 └── src/
     └── components/
-        └── ui/                    # 🔵 CANONICAL ELEMENTRA UI LIBRARY (50 Components)
-            ├── accordion/index.jsx
-            ├── alert-dialog/index.jsx
-            ├── aspect-ratio/index.jsx
+        └── ui/                    # CANONICAL ELEMENTRA UI LIBRARY (89 Components, 9 Categories)
+            ├── agent-steps/index.jsx
+            ├── api-endpoint/index.jsx
             ├── button/index.jsx
-            ├── carousel/index.jsx
-            ├── drawer/index.jsx
-            ├── file-upload/index.jsx
-            ├── menubar/index.jsx
-            ├── modal/index.jsx
-            ├── pagination/index.jsx
-            ├── react-signature/index.jsx
-            ├── scroll-area/index.jsx
-            └── ... (50 components total)
+            ├── chat-message/index.jsx
+            ├── code-block/index.jsx
+            ├── diff-viewer/index.jsx
+            ├── kanban-board/index.jsx
+            ├── prompt-input/index.jsx
+            ├── reasoning-block/index.jsx
+            ├── stat-card/index.jsx
+            ├── tool-call/index.jsx
+            ├── tree-view/index.jsx
+            └── ... (89 components total)
 ```
 
 ---
