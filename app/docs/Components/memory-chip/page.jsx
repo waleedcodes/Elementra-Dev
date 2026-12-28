@@ -35,8 +35,21 @@ export default function MemoryListDemo() {
   );
 }`;
 
+const variantsCode = `import { MemoryList } from "@/components/ui/memory-chip";
+
+export default function MemoryListVariants() {
+  return (
+    <div className="space-y-6">
+      <MemoryList variant="compact" items={items} onDelete={() => {}} />
+      <MemoryList variant="minimal" items={items} onDelete={() => {}} />
+      <MemoryList variant="chips" items={items} onDelete={() => {}} />
+    </div>
+  );
+}`;
+
 const propsRows = [
   { prop: "items", type: "{ id, text, scope?, updatedAt? }[]", default: "[]", description: "Stored memory entries." },
+  { prop: "variant", type: '"default" | "compact" | "minimal" | "chips"', default: '"default"', description: "Panel list, compact list, hairline list, or pill chips." },
   { prop: "onDelete", type: "(id) => void", default: "undefined", description: "Removes a single memory item." },
   { prop: "onClearAll", type: "() => void", default: "undefined", description: "Clears all saved entries." },
   { prop: "title", type: "string", default: '"Saved memory"', description: "Header title text." },
@@ -64,6 +77,32 @@ export default function MemoryChipDocPage() {
 
       <DocSection title="Installation">
         <InstallCommand command="npx elementra-ui add memory-chip" />
+      </DocSection>
+
+      <DocSection title="Variants">
+        <ComponentPreview code={variantsCode}>
+          <div className="w-full max-w-lg space-y-6">
+            <div className="space-y-2">
+              <p className="font-mono text-[11px] text-muted-foreground">compact</p>
+              <MemoryList variant="compact" items={initialMemories} onDelete={() => {}} />
+            </div>
+            <div className="space-y-2">
+              <p className="font-mono text-[11px] text-muted-foreground">minimal</p>
+              <MemoryList variant="minimal" items={initialMemories} onDelete={() => {}} />
+            </div>
+            <div className="space-y-2">
+              <p className="font-mono text-[11px] text-muted-foreground">chips</p>
+              <MemoryList
+                variant="chips"
+                items={initialMemories.map((m) => ({
+                  ...m,
+                  text: m.text.split(".")[0],
+                }))}
+                onDelete={() => {}}
+              />
+            </div>
+          </div>
+        </ComponentPreview>
       </DocSection>
 
       <DocSection title="API Reference">
