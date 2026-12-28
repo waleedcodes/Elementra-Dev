@@ -35,8 +35,21 @@ export default function QueueBarDemo() {
   );
 }`;
 
+const variantsCode = `import { QueueBar } from "@/components/ui/queue-bar";
+
+export default function QueueBarVariants() {
+  return (
+    <div className="space-y-4">
+      <QueueBar variant="compact" items={items} onRunNow={() => {}} onRemove={() => {}} />
+      <QueueBar variant="bordered" items={items} onRunNow={() => {}} onRemove={() => {}} />
+      <QueueBar variant="minimal" items={items} onRunNow={() => {}} onRemove={() => {}} />
+    </div>
+  );
+}`;
+
 const propsRows = [
   { prop: "items", type: "(string | { id?, text })[]", default: "[]", description: "Pending follow-up prompts shown in order." },
+  { prop: "variant", type: '"default" | "compact" | "bordered" | "minimal"', default: '"default"', description: "Panel framing and header visibility." },
   { prop: "onRunNow", type: "(id, item) => void", default: "undefined", description: "Dispatches a queued prompt immediately." },
   { prop: "onRemove", type: "(id, item) => void", default: "undefined", description: "Deletes a prompt from the queue." },
 ];
@@ -73,6 +86,16 @@ export default function QueueBarDocPage() {
 
       <DocSection title="Installation">
         <InstallCommand command="npx elementra-ui add queue-bar" />
+      </DocSection>
+
+      <DocSection title="Variants">
+        <ComponentPreview code={variantsCode}>
+          <div className="w-full max-w-lg space-y-5">
+            <QueueBar variant="compact" items={initialQueue} onRunNow={() => {}} onRemove={() => {}} />
+            <QueueBar variant="bordered" items={initialQueue} onRunNow={() => {}} onRemove={() => {}} />
+            <QueueBar variant="minimal" items={initialQueue} onRunNow={() => {}} onRemove={() => {}} />
+          </div>
+        </ComponentPreview>
       </DocSection>
 
       <DocSection title="API Reference">
