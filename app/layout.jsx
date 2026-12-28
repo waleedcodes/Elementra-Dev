@@ -220,6 +220,7 @@ export default function RootLayout({ children }) {
         <meta name="color-scheme" content="light dark" />
 
         {/* Apple Meta Tags */}
+        <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="Elementra UI" />
@@ -235,9 +236,8 @@ export default function RootLayout({ children }) {
         />
         <meta name="msvalidate.01" content="your-bing-verification-code" />
 
-        {/* Security Headers */}
+        {/* Security Headers (X-Frame-Options must be sent as an HTTP header, not <meta>) */}
         <meta httpEquiv="X-Content-Type-Options" content="nosniff" />
-        <meta httpEquiv="X-Frame-Options" content="SAMEORIGIN" />
         <meta httpEquiv="X-XSS-Protection" content="1; mode=block" />
 
         {/* Performance Hints */}

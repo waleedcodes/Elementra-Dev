@@ -38,6 +38,7 @@ export function ChatMessage({
   size = "md",
   author,
   timestamp,
+  content,
   children,
   isStreaming = false,
   copyText,
@@ -52,10 +53,11 @@ export function ChatMessage({
   const isUser = role === "user";
   const styles = SURFACE_VARIANTS[variant] || SURFACE_VARIANTS.default;
   const isCompact = variant === "compact";
+  const body = children ?? content;
 
   const handleCopy = () => {
     const text =
-      copyText ?? (typeof children === "string" ? children : "");
+      copyText ?? (typeof body === "string" ? body : "");
     if (!text) return;
     navigator.clipboard?.writeText(text);
     setCopied(true);
@@ -109,11 +111,11 @@ export function ChatMessage({
         <div
           className={cn(
             SIZE_CLASSES[size] || SIZE_CLASSES.md,
-            "text-foreground",
+            !(isUser && variant === "bubble") && "text-foreground",
             isUser ? styles.user : styles.assistant
           )}
         >
-          {children}
+          {body}
           {isStreaming && (
             <span
               className="ml-1 inline-block h-3.5 w-[2px] align-middle bg-current animate-pulse"
@@ -122,9 +124,9 @@ export function ChatMessage({
           )}
         </div>
 
-        {!isUser && !isStreaming && (copyText || typeof children === "string" || onRegenerate || onFeedback) && (
+        {!isUser && !isStreaming && (copyText || typeof body === "string" || onRegenerate || onFeedback) && (
           <div className="flex items-center gap-0.5 pt-0.5 text-muted-foreground">
-            {(copyText || typeof children === "string") && (
+            {(copyText || typeof body === "string") && (
               <button
                 type="button"
                 onClick={handleCopy}
