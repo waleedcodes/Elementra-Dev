@@ -13,30 +13,42 @@ const STATE_LABELS = {
   muted: "Muted",
 };
 
+const VARIANTS = {
+  default: "rounded-lg border border-border bg-background px-3.5 py-2.5",
+  pill: "rounded-full border border-border bg-background px-4 py-2",
+  compact: "rounded-md border border-border bg-background px-2.5 py-1.5",
+  minimal: "border-b border-border bg-transparent px-0 py-2",
+};
+
 /**
  * VoiceWaveform — Compact audio visualizer bar for voice AI modes
  * with state label, elapsed timer, mute toggle, and stop action.
+ * Variants: default | pill | compact | minimal
  */
 export function VoiceWaveform({
   state = "listening",
   duration = "00:00",
   onToggleMute,
   onStop,
+  variant = "default",
   className,
   ...props
 }) {
   const isActive = state === "listening" || state === "speaking";
   const isMuted = state === "muted";
+  const isPill = variant === "pill";
+  const isCompact = variant === "compact";
 
   return (
     <div
       className={cn(
-        "flex w-full max-w-md items-center justify-between gap-4 rounded-lg border border-border bg-background px-3.5 py-2.5",
+        "flex w-full max-w-md items-center justify-between gap-4",
+        VARIANTS[variant] || VARIANTS.default,
         className
       )}
       {...props}
     >
-      <div className="flex items-center gap-3 min-w-0">
+      <div className="flex min-w-0 items-center gap-3">
         <span
           className={cn(
             "h-2 w-2 shrink-0 rounded-full",
@@ -46,7 +58,10 @@ export function VoiceWaveform({
             state === "idle" && "bg-muted-foreground/40"
           )}
         />
-        <div className="flex h-6 items-center gap-[3px]" aria-hidden="true">
+        <div
+          className={cn("flex items-center gap-[3px]", isCompact ? "h-4" : "h-6")}
+          aria-hidden="true"
+        >
           {BAR_HEIGHTS.map((height, i) => (
             <span
               key={i}
@@ -62,9 +77,11 @@ export function VoiceWaveform({
             />
           ))}
         </div>
-        <span className="text-xs font-medium text-foreground">
-          {STATE_LABELS[state] || "Ready"}
-        </span>
+        {!isCompact && (
+          <span className="text-xs font-medium text-foreground">
+            {STATE_LABELS[state] || "Ready"}
+          </span>
+        )}
       </div>
 
       <div className="flex shrink-0 items-center gap-1.5">
@@ -77,7 +94,8 @@ export function VoiceWaveform({
             onClick={onToggleMute}
             aria-label={isMuted ? "Unmute microphone" : "Mute microphone"}
             className={cn(
-              "inline-flex h-7 w-7 items-center justify-center rounded-md border border-border transition-colors hover:bg-muted",
+              "inline-flex items-center justify-center border border-border transition-colors hover:bg-muted",
+              isPill ? "h-7 w-7 rounded-full" : "h-7 w-7 rounded-md",
               isMuted ? "text-destructive" : "text-foreground"
             )}
           >
@@ -93,7 +111,10 @@ export function VoiceWaveform({
             type="button"
             onClick={onStop}
             aria-label="End voice session"
-            className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-foreground text-background transition-opacity hover:opacity-85"
+            className={cn(
+              "inline-flex items-center justify-center bg-foreground text-background transition-opacity hover:opacity-85",
+              isPill ? "h-7 w-7 rounded-full" : "h-7 w-7 rounded-md"
+            )}
           >
             <Square className="h-3 w-3 fill-current" />
           </button>
