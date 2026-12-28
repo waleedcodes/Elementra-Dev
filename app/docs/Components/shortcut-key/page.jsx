@@ -26,20 +26,34 @@ export default function ShortcutKeyDemo() {
       <p className="text-sm">
         Press <Kbd>⌘</Kbd> <Kbd>K</Kbd> to search docs.
       </p>
-      <ShortcutList
-        items={[
-          { label: "Open command palette", keys: ["⌘", "K"] },
-          { label: "Toggle sidebar", keys: ["⌘", "B"] },
-          { label: "New line", keys: ["Shift", "Enter"] },
-        ]}
-      />
+      <ShortcutList items={shortcuts} />
+    </div>
+  );
+}`;
+
+const variantsCode = `import { Kbd, ShortcutList } from "@/components/ui/shortcut-key";
+
+export default function ShortcutKeyVariants() {
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-wrap gap-4 text-xs">
+        <Kbd variant="default">⌘</Kbd>
+        <Kbd variant="outline">Shift</Kbd>
+        <Kbd variant="flat">Esc</Kbd>
+        <Kbd variant="outline" size="sm">K</Kbd>
+      </div>
+      <ShortcutList variant="compact" kbdVariant="outline" items={shortcuts} />
+      <ShortcutList variant="minimal" kbdVariant="flat" items={shortcuts} />
     </div>
   );
 }`;
 
 const propsRows = [
-  { prop: "Kbd", type: "component", default: "—", description: "Inline styled keyboard key cap." },
+  { prop: "Kbd.variant", type: '"default" | "outline" | "flat"', default: '"default"', description: "Keycap visual styling." },
+  { prop: "Kbd.size", type: '"sm" | "md"', default: '"md"', description: "Keycap height and font size." },
   { prop: "ShortcutList.items", type: "{ label: string; keys: string[] }[]", default: "[]", description: "Rows pairing descriptions with key combinations." },
+  { prop: "ShortcutList.variant", type: '"default" | "compact" | "minimal"', default: '"default"', description: "List container framing and row density." },
+  { prop: "ShortcutList.kbdVariant", type: '"default" | "outline" | "flat"', default: '"default"', description: "Forwarded keycap variant for list rows." },
 ];
 
 export default function ShortcutKeyDocPage() {
@@ -62,6 +76,21 @@ export default function ShortcutKeyDocPage() {
 
       <DocSection title="Installation">
         <InstallCommand command="npx elementra-ui add shortcut-key" />
+      </DocSection>
+
+      <DocSection title="Variants">
+        <ComponentPreview code={variantsCode}>
+          <div className="w-full max-w-md space-y-6">
+            <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5">default <Kbd variant="default">⌘</Kbd></span>
+              <span className="inline-flex items-center gap-1.5">outline <Kbd variant="outline">Shift</Kbd></span>
+              <span className="inline-flex items-center gap-1.5">flat <Kbd variant="flat">Esc</Kbd></span>
+              <span className="inline-flex items-center gap-1.5">sm <Kbd variant="outline" size="sm">K</Kbd></span>
+            </div>
+            <ShortcutList variant="compact" kbdVariant="outline" items={shortcuts} />
+            <ShortcutList variant="minimal" kbdVariant="flat" items={shortcuts} />
+          </div>
+        </ComponentPreview>
       </DocSection>
 
       <DocSection title="API Reference">
