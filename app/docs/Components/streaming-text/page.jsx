@@ -29,8 +29,22 @@ export default function StreamingTextDemo() {
   );
 }`;
 
+const variantsCode = `import { StreamingText } from "@/components/ui/streaming-text";
+
+export default function StreamingTextVariants() {
+  return (
+    <div className="space-y-4">
+      <StreamingText variant="lead" cursorStyle="bar" text="Lead editorial streaming response." />
+      <StreamingText variant="mono" cursorStyle="block" text="npx elementra-ui add streaming-text" />
+      <StreamingText variant="muted" cursorStyle="dot" text="Thinking through dependencies..." />
+    </div>
+  );
+}`;
+
 const propsRows = [
   { prop: "text", type: "string", default: '""', description: "Full target string to reveal progressively." },
+  { prop: "variant", type: '"default" | "mono" | "lead" | "muted"', default: '"default"', description: "Typography style preset." },
+  { prop: "cursorStyle", type: '"bar" | "block" | "dot"', default: '"bar"', description: "Caret shape rendered while streaming." },
   { prop: "speed", type: "number", default: "18", description: "Interval in milliseconds between chunks." },
   { prop: "chunkSize", type: "number", default: "2", description: "Characters revealed per tick." },
   { prop: "showCursor", type: "boolean", default: "true", description: "Displays a pulsing caret until streaming ends." },
@@ -46,7 +60,7 @@ export default function StreamingTextDocPage() {
       <DocHeader
         category="AI & Agents"
         title="Streaming Text"
-        description="Progressive token-by-token text reveal for assistant responses with an optional cursor caret."
+        description="Progressive token-by-token text reveal for assistant responses with configurable typography and cursor styles."
       />
 
       <ComponentPreview code={defaultCode}>
@@ -54,11 +68,7 @@ export default function StreamingTextDocPage() {
           <div className="min-h-[72px] rounded-lg border border-border bg-muted/25 p-4">
             <StreamingText key={runId} text={sampleText} speed={18} chunkSize={2} />
           </div>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => setRunId((n) => n + 1)}
-          >
+          <Button variant="outline" size="sm" onClick={() => setRunId((n) => n + 1)}>
             <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
             Replay stream
           </Button>
@@ -67,6 +77,25 @@ export default function StreamingTextDocPage() {
 
       <DocSection title="Installation">
         <InstallCommand command="npx elementra-ui add streaming-text" />
+      </DocSection>
+
+      <DocSection title="Variants">
+        <ComponentPreview code={variantsCode} resettable>
+          <div className="w-full max-w-lg space-y-4">
+            <div>
+              <p className="mb-1 font-mono text-[11px] text-muted-foreground">lead · bar</p>
+              <StreamingText key={`a-${runId}`} variant="lead" cursorStyle="bar" text="Lead editorial streaming response." speed={30} />
+            </div>
+            <div>
+              <p className="mb-1 font-mono text-[11px] text-muted-foreground">mono · block</p>
+              <StreamingText key={`b-${runId}`} variant="mono" cursorStyle="block" text="npx elementra-ui add streaming-text" speed={35} chunkSize={1} />
+            </div>
+            <div>
+              <p className="mb-1 font-mono text-[11px] text-muted-foreground">muted · dot</p>
+              <StreamingText key={`c-${runId}`} variant="muted" cursorStyle="dot" text="Thinking through dependencies and file imports..." speed={30} />
+            </div>
+          </div>
+        </ComponentPreview>
       </DocSection>
 
       <DocSection title="API Reference">
