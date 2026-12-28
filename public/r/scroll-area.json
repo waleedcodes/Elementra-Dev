@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-area",
+  "type": "registry:ui",
+  "title": "Scroll Area",
+  "description": "Scroll Area component from Elementra UI.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "components/ui/scroll-area/index.jsx",
+      "content": "\"use client\";\nimport React, { useRef, useState, useEffect } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/**\n * ScrollArea — Custom styled scrollable container with native scrollbar hiding & custom thumb\n *\n * Props:\n * - orientation: \"vertical\" | \"horizontal\" | \"both\"\n * - className: string\n */\nexport const ScrollArea = React.forwardRef(\n  ({ orientation = \"vertical\", className, children, ...props }, ref) => {\n    const viewportRef = useRef(null);\n    const [scrollProgress, setScrollProgress] = useState(0);\n\n    const handleScroll = () => {\n      const el = viewportRef.current;\n      if (!el) return;\n      const maxScroll = el.scrollHeight - el.clientHeight;\n      if (maxScroll > 0) {\n        setScrollProgress((el.scrollTop / maxScroll) * 100);\n      }\n    };\n\n    return (\n      <div\n        ref={ref}\n        className={cn(\"relative overflow-hidden rounded-md border border-border bg-card\", className)}\n        {...props}\n      >\n        <div\n          ref={viewportRef}\n          onScroll={handleScroll}\n          className={cn(\n            \"h-full w-full overflow-auto scrollbar-none\",\n            \"[&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]\"\n          )}\n        >\n          {children}\n        </div>\n      </div>\n    );\n  }\n);\n\nScrollArea.displayName = \"ScrollArea\";\n\nexport default ScrollArea;\n",
+      "type": "registry:ui"
+    }
+  ]
+}

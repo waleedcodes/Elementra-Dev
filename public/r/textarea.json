@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea",
+  "type": "registry:ui",
+  "title": "Textarea",
+  "description": "Textarea component from Elementra UI.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "components/ui/textarea/index.jsx",
+      "content": "import React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/**\n * Textarea component\n * \n * Props:\n * - size: sm | md | lg\n * - intent: default | success | error\n * - disabled: boolean\n * - resize: none | vertical | horizontal | both\n * - className: string\n */\nexport function Textarea({\n  size = \"md\",\n  intent = \"default\",\n  disabled = false,\n  resize = \"vertical\",\n  className,\n  ...props\n}) {\n  const sizeClasses = {\n    sm: \"min-h-[60px] px-3 py-2 text-sm\",\n    md: \"min-h-[80px] px-3.5 py-2.5 text-sm\",\n    lg: \"min-h-[100px] px-4 py-3 text-base\",\n  };\n\n  const intentClasses = {\n    default: \"border-input focus-visible:ring-ring\",\n    success: \"border-green-500/60 focus-visible:ring-green-500/30\",\n    error: \"border-red-500/60 focus-visible:ring-red-500/30\",\n  };\n\n  const resizeClasses = {\n    none: \"resize-none\",\n    vertical: \"resize-y\",\n    horizontal: \"resize-x\",\n    both: \"resize\",\n  };\n\n  return (\n    <textarea\n      disabled={disabled}\n      className={cn(\n        \"flex w-full rounded-md border bg-background px-3 py-2 text-sm ring-offset-background\",\n        \"placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2\",\n        \"disabled:cursor-not-allowed disabled:opacity-50\",\n        sizeClasses[size],\n        intentClasses[intent],\n        resizeClasses[resize],\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nexport default Textarea;\n\n// Usage examples:\n// <Textarea placeholder=\"Enter your message...\" />\n// <Textarea size=\"lg\" intent=\"error\" placeholder=\"Error message\" />\n// <Textarea resize=\"none\" placeholder=\"No resize\" />\n",
+      "type": "registry:ui"
+    }
+  ]
+}

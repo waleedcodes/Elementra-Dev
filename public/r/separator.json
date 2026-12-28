@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator",
+  "type": "registry:ui",
+  "title": "Separator",
+  "description": "Separator component from Elementra UI.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "components/ui/separator/index.jsx",
+      "content": "import React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/**\n * Separator component\n * \n * Props:\n * - orientation: horizontal | vertical (default: horizontal)\n * - className: string\n */\nexport function Separator({ orientation = \"horizontal\", className, ...props }) {\n  return (\n    <div\n      className={cn(\n        \"shrink-0 bg-border\",\n        orientation === \"horizontal\" ? \"h-[1px] w-full\" : \"h-full w-[1px]\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nexport default Separator;\n\n// Usage examples:\n// <Separator />\n// <Separator orientation=\"vertical\" className=\"h-4\" />\n",
+      "type": "registry:ui"
+    }
+  ]
+}
