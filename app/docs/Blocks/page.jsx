@@ -101,7 +101,7 @@ export function TeamOverviewBlock() {
         <UsageChart variant="default" title="Weekly installs" data={chartData} />
         <ActivityFeed variant="bordered" items={activity} />
       </div>
-      <KanbanCard variant="priority" id="EL-102" title="Publish v1.0.2 registry" priority="high" tags={["cli", "npm"]} assignee="AR" />
+      <KanbanCard variant="priority" id="EL-102" title="Publish v1.1.0 registry" priority="high" tags={["cli", "npm"]} assignee="AR" />
     </div>
   );
 }`;
@@ -160,7 +160,7 @@ const usageData = [
 
 const activity = [
   { id: "1", actor: "Alex Rivera", initials: "AR", action: "built", target: "public/r/registry.json", timestamp: "2m ago", tag: "registry" },
-  { id: "2", actor: "Sana Khan", initials: "SK", action: "verified", target: "elementra-ui v1.0.2", timestamp: "18m ago" },
+  { id: "2", actor: "Sana Khan", initials: "SK", action: "verified", target: "elementra-ui v1.1.0", timestamp: "18m ago" },
   { id: "3", actor: "Maya Patel", initials: "MP", action: "added", target: "/llms.txt", timestamp: "42m ago", tag: "docs" },
 ];
 
@@ -340,7 +340,7 @@ export default function BlocksPage() {
             <KanbanCard
               variant="priority"
               id="EL-102"
-              title="Publish elementra-ui v1.0.2 to npm"
+              title="Publish elementra-ui v1.1.0 to npm"
               priority="high"
               tags={["cli", "registry"]}
               assignee="AR"
