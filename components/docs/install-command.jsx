@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import { cn } from "@/lib/utils";
 import { CopyButton } from "./code-block";
 
+const REGISTRY_BASE = "https://elementra-ui.vercel.app/r";
+
 const MANAGERS = [
   { id: "npm", label: "npm" },
   { id: "pnpm", label: "pnpm" },
@@ -37,12 +39,30 @@ export function formatPackageCommand(command, manager) {
   return command;
 }
 
-export function InstallCommand({ command, commands, className }) {
-  const [manager, setManager] = useState("npm");
+function deriveShadcnCommand(command) {
+  if (!command) return null;
+  const match = command.match(/^npx elementra-ui add\s+(.+)$/);
+  if (!match) return null;
+  const tokens = match[1]
+    .trim()
+    .split(/\s+/)
+    .filter((token) => token && !token.startsWith("-"));
+  if (tokens.length === 0) return null;
+  const urls = tokens.map((slug) => `${REGISTRY_BASE}/${slug}.json`).join(" ");
+  return `npx shadcn@latest add ${urls}`;
+}
 
-  const resolvedCommand = commands
-    ? commands[manager] || commands.npm
-    : formatPackageCommand(command, manager);
+export function InstallCommand({ command, commands, className, showShadcn = true }) {
+  const [manager, setManager] = useState("npm");
+  const [mode, setMode] = useState("elementra");
+
+  const shadcnBase = showShadcn && !commands ? deriveShadcnCommand(command) : null;
+  const activeBase = mode === "shadcn" && shadcnBase ? shadcnBase : command;
+
+  const resolvedCommand =
+    commands && mode === "elementra"
+      ? commands[manager] || commands.npm
+      : formatPackageCommand(activeBase, manager);
 
   return (
     <div
@@ -51,7 +71,7 @@ export function InstallCommand({ command, commands, className }) {
         className
       )}
     >
-      <div className="flex items-center justify-between border-b border-border bg-muted/50 px-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-muted/50 px-2">
         <div className="flex items-center" role="tablist" aria-label="Package manager">
           {MANAGERS.map((pm) => {
             const active = manager === pm.id;
@@ -65,7 +85,7 @@ export function InstallCommand({ command, commands, className }) {
                 className={cn(
                   "relative px-2.5 py-2 font-mono text-xs transition-colors",
                   active
-                    ? "text-foreground font-medium"
+                    ? "font-medium text-foreground"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
@@ -77,7 +97,42 @@ export function InstallCommand({ command, commands, className }) {
             );
           })}
         </div>
-        <CopyButton value={resolvedCommand} />
+
+        <div className="flex items-center gap-1.5">
+          {shadcnBase && (
+            <div
+              className="flex items-center rounded-md border border-border bg-background/70 p-0.5 text-[11px]"
+              role="group"
+              aria-label="Installer"
+            >
+              <button
+                type="button"
+                onClick={() => setMode("elementra")}
+                className={cn(
+                  "rounded px-2 py-0.5 font-mono transition-colors",
+                  mode === "elementra"
+                    ? "bg-muted font-medium text-foreground"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                CLI
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode("shadcn")}
+                className={cn(
+                  "rounded px-2 py-0.5 font-mono transition-colors",
+                  mode === "shadcn"
+                    ? "bg-muted font-medium text-foreground"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                shadcn
+              </button>
+            </div>
+          )}
+          <CopyButton value={resolvedCommand} />
+        </div>
       </div>
       <div className="overflow-x-auto px-4 py-3">
         <pre className="font-mono text-[13px] leading-relaxed text-foreground">
