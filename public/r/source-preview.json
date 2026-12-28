@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "source-preview",
+  "type": "registry:ui",
+  "title": "Source Preview",
+  "description": "Source Preview component from Elementra UI.",
+  "dependencies": [
+    "clsx",
+    "lucide-react",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "components/ui/source-preview/index.jsx",
+      "content": "\"use client\";\n\nimport React from \"react\";\nimport { ExternalLink, FileText } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nconst VARIANTS = {\n  default: \"rounded-lg border border-border bg-card p-3.5 space-y-2\",\n  compact: \"rounded-md border border-border bg-background p-2.5 space-y-1.5\",\n  minimal: \"border-b border-border py-3 space-y-1.5 last:border-b-0\",\n  bordered: \"rounded-lg border border-border border-l-2 border-l-primary bg-card p-3.5 space-y-2\",\n};\n\n/**\n * SourcePreview — Retrieved RAG document chunk card displaying title,\n * path/domain, similarity score, section label, and excerpt.\n * Variants: default | compact | minimal | bordered\n */\nexport function SourcePreview({\n  title,\n  source,\n  section,\n  score,\n  excerpt,\n  href,\n  variant = \"default\",\n  className,\n  ...props\n}) {\n  const isCompact = variant === \"compact\";\n\n  return (\n    <div\n      className={cn(\n        \"w-full text-left\",\n        VARIANTS[variant] || VARIANTS.default,\n        className\n      )}\n      {...props}\n    >\n      <div className=\"flex items-start justify-between gap-3\">\n        <div className=\"flex min-w-0 items-start gap-2.5\">\n          {!isCompact && (\n            <FileText className=\"mt-0.5 h-4 w-4 shrink-0 text-muted-foreground\" />\n          )}\n          <div className=\"min-w-0\">\n            <h4\n              className={cn(\n                \"truncate font-medium text-foreground\",\n                isCompact ? \"text-xs\" : \"text-sm\"\n              )}\n            >\n              {title}\n            </h4>\n            {(source || section) && (\n              <p className=\"truncate font-mono text-[11px] text-muted-foreground\">\n                {[source, section].filter(Boolean).join(\" · \")}\n              </p>\n            )}\n          </div>\n        </div>\n\n        {score !== undefined && (\n          <span className=\"shrink-0 rounded border border-border bg-muted/50 px-1.5 py-0.5 font-mono text-[10px] font-medium text-foreground\">\n            {typeof score === \"number\" ? score.toFixed(2) : score}\n          </span>\n        )}\n      </div>\n\n      {excerpt && !isCompact && (\n        <p className=\"border-l-2 border-border pl-3 text-xs leading-5 text-muted-foreground\">\n          {excerpt}\n        </p>\n      )}\n\n      {href && (\n        <a\n          href={href}\n          target=\"_blank\"\n          rel=\"noopener noreferrer\"\n          className=\"inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline\"\n        >\n          View document\n          <ExternalLink className=\"h-3 w-3\" />\n        </a>\n      )}\n    </div>\n  );\n}\n\nexport default SourcePreview;\n",
+      "type": "registry:ui"
+    }
+  ]
+}

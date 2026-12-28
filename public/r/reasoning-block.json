@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reasoning-block",
+  "type": "registry:ui",
+  "title": "Reasoning Block",
+  "description": "Reasoning Block component from Elementra UI.",
+  "dependencies": [
+    "clsx",
+    "lucide-react",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "components/ui/reasoning-block/index.jsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { ChevronRight } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nconst VARIANTS = {\n  default: \"rounded-lg border border-border bg-muted/25\",\n  minimal: \"rounded-md bg-transparent\",\n  bordered: \"rounded-lg border border-border bg-background\",\n  accent: \"rounded-lg border border-border border-l-2 border-l-primary bg-muted/20\",\n};\n\n/**\n * ReasoningBlock — Collapsible model reasoning / thinking trace block\n * with variants (default, minimal, bordered, accent) and elapsed duration.\n */\nexport function ReasoningBlock({\n  title = \"Reasoning\",\n  variant = \"default\",\n  duration,\n  isStreaming = false,\n  defaultOpen = false,\n  open: controlledOpen,\n  onOpenChange,\n  children,\n  className,\n  ...props\n}) {\n  const [internalOpen, setInternalOpen] = useState(defaultOpen);\n  const isOpen = controlledOpen !== undefined ? controlledOpen : internalOpen;\n\n  const toggle = () => {\n    const next = !isOpen;\n    if (controlledOpen === undefined) setInternalOpen(next);\n    onOpenChange?.(next);\n  };\n\n  return (\n    <div\n      className={cn(\n        \"w-full text-sm\",\n        VARIANTS[variant] || VARIANTS.default,\n        className\n      )}\n      {...props}\n    >\n      <button\n        type=\"button\"\n        onClick={toggle}\n        aria-expanded={isOpen}\n        className={cn(\n          \"flex w-full items-center justify-between gap-2 py-2 text-left text-xs text-muted-foreground transition-colors hover:text-foreground\",\n          variant === \"minimal\" ? \"px-0\" : \"px-3\"\n        )}\n      >\n        <span className=\"flex min-w-0 items-center gap-2\">\n          <ChevronRight\n            className={cn(\n              \"h-3.5 w-3.5 shrink-0 transition-transform duration-150\",\n              isOpen && \"rotate-90\"\n            )}\n          />\n          <span\n            className={cn(\n              \"h-1.5 w-1.5 shrink-0 rounded-full\",\n              isStreaming\n                ? \"bg-primary animate-pulse\"\n                : \"bg-muted-foreground/50\"\n            )}\n          />\n          <span className=\"truncate font-medium text-foreground/90\">\n            {isStreaming ? `${title}...` : title}\n          </span>\n        </span>\n        {duration && (\n          <span className=\"shrink-0 font-mono text-[11px] text-muted-foreground\">\n            {duration}\n          </span>\n        )}\n      </button>\n\n      {isOpen && (\n        <div\n          className={cn(\n            \"py-2.5 text-xs leading-6 text-muted-foreground whitespace-pre-wrap\",\n            variant === \"minimal\"\n              ? \"ml-1.5 border-l border-border pl-4\"\n              : \"border-t border-border/60 px-3.5\"\n          )}\n        >\n          {children}\n        </div>\n      )}\n    </div>\n  );\n}\n\nexport default ReasoningBlock;\n",
+      "type": "registry:ui"
+    }
+  ]
+}

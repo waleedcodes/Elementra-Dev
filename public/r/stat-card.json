@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat-card",
+  "type": "registry:ui",
+  "title": "Stat Card",
+  "description": "Stat Card component from Elementra UI.",
+  "dependencies": [
+    "clsx",
+    "lucide-react",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "components/ui/stat-card/index.jsx",
+      "content": "\"use client\";\n\nimport React from \"react\";\nimport { ArrowDownRight, ArrowUpRight } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nconst VARIANTS = {\n  default: \"rounded-lg border border-border bg-card\",\n  flat: \"rounded-lg bg-muted/45 border border-transparent\",\n  bordered: \"rounded-lg border-2 border-border bg-background\",\n  accent: \"rounded-lg border border-border border-l-2 border-l-primary bg-card\",\n};\n\nconst SIZES = {\n  sm: { box: \"p-3 space-y-2\", value: \"text-xl\" },\n  md: { box: \"p-4 space-y-3\", value: \"text-2xl\" },\n  lg: { box: \"p-5 space-y-3.5\", value: \"text-3xl\" },\n};\n\n/**\n * StatCard — Clean KPI readout with variants (default, flat, bordered, accent),\n * sizes (sm, md, lg), trend delta chip, and optional bar sparkline.\n */\nexport function StatCard({\n  label,\n  value,\n  delta,\n  trend = \"up\",\n  variant = \"default\",\n  size = \"md\",\n  sparkline = [],\n  className,\n  ...props\n}) {\n  const isDown = trend === \"down\";\n  const max = sparkline.length ? Math.max(1, ...sparkline) : 1;\n  const sz = SIZES[size] || SIZES.md;\n\n  return (\n    <div\n      className={cn(\n        \"w-full\",\n        VARIANTS[variant] || VARIANTS.default,\n        sz.box,\n        className\n      )}\n      {...props}\n    >\n      <div className=\"flex items-center justify-between gap-2\">\n        <span className=\"text-xs font-medium text-muted-foreground\">{label}</span>\n        {delta && (\n          <span\n            className={cn(\n              \"inline-flex items-center gap-0.5 rounded border px-1.5 py-0.5 font-mono text-[10px] font-medium\",\n              isDown\n                ? \"border-destructive/30 bg-destructive/10 text-destructive\"\n                : \"border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400\"\n            )}\n          >\n            {isDown ? (\n              <ArrowDownRight className=\"h-3 w-3\" />\n            ) : (\n              <ArrowUpRight className=\"h-3 w-3\" />\n            )}\n            {delta}\n          </span>\n        )}\n      </div>\n\n      <p className={cn(\"font-semibold tracking-tight text-foreground tabular-nums\", sz.value)}>\n        {value}\n      </p>\n\n      {sparkline.length > 0 && (\n        <div className=\"flex h-8 items-end gap-1\" aria-hidden=\"true\">\n          {sparkline.map((pt, i) => (\n            <span\n              key={i}\n              className=\"flex-1 rounded-sm bg-foreground/15\"\n              style={{ height: `${Math.max(12, Math.round((pt / max) * 100))}%` }}\n            />\n          ))}\n        </div>\n      )}\n    </div>\n  );\n}\n\nexport default StatCard;\n",
+      "type": "registry:ui"
+    }
+  ]
+}

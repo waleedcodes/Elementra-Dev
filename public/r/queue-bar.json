@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "queue-bar",
+  "type": "registry:ui",
+  "title": "Queue Bar",
+  "description": "Queue Bar component from Elementra UI.",
+  "dependencies": [
+    "clsx",
+    "lucide-react",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "components/ui/queue-bar/index.jsx",
+      "content": "\"use client\";\n\nimport React from \"react\";\nimport { ArrowUp, Clock, X } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\n/**\n * QueueBar — Pending follow-up prompt queue rendered above a busy AI composer,\n * letting users run a queued prompt next or remove it.\n * Variants: default | compact | minimal | bordered\n */\nexport function QueueBar({\n  items = [],\n  onRemove,\n  onRunNow,\n  variant = \"default\",\n  className,\n  ...props\n}) {\n  if (!items.length) return null;\n\n  const isCompact = variant === \"compact\";\n  const isMinimal = variant === \"minimal\";\n  const isBordered = variant === \"bordered\";\n\n  return (\n    <div\n      className={cn(\n        \"w-full overflow-hidden\",\n        isMinimal\n          ? \"bg-transparent\"\n          : isBordered\n            ? \"rounded-lg border border-border border-l-2 border-l-primary bg-card\"\n            : \"rounded-lg border border-border bg-muted/25\",\n        className\n      )}\n      {...props}\n    >\n      {!isCompact && (\n        <div\n          className={cn(\n            \"flex items-center justify-between text-[11px] text-muted-foreground\",\n            isMinimal\n              ? \"border-b border-border pb-1.5\"\n              : \"border-b border-border/70 px-3 py-1.5\"\n          )}\n        >\n          <span className=\"inline-flex items-center gap-1.5 font-medium text-foreground\">\n            <Clock className=\"h-3 w-3 text-muted-foreground\" />\n            Queued\n          </span>\n          <span className=\"font-mono\">{items.length}</span>\n        </div>\n      )}\n\n      <ul className=\"divide-y divide-border/60\">\n        {items.map((item, idx) => {\n          const text = typeof item === \"string\" ? item : item.text;\n          const id = typeof item === \"string\" ? idx : item.id ?? idx;\n          return (\n            <li\n              key={id}\n              className={cn(\n                \"flex items-center justify-between gap-3 text-xs\",\n                isCompact ? \"px-2.5 py-1.5\" : isMinimal ? \"py-2\" : \"px-3 py-2\"\n              )}\n            >\n              <span className=\"truncate text-foreground\">{text}</span>\n              <div className=\"flex shrink-0 items-center gap-1\">\n                {onRunNow && (\n                  <button\n                    type=\"button\"\n                    onClick={() => onRunNow(id, item)}\n                    title=\"Send now\"\n                    aria-label=\"Send now\"\n                    className=\"inline-flex h-6 w-6 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground\"\n                  >\n                    <ArrowUp className=\"h-3.5 w-3.5\" />\n                  </button>\n                )}\n                {onRemove && (\n                  <button\n                    type=\"button\"\n                    onClick={() => onRemove(id, item)}\n                    title=\"Remove from queue\"\n                    aria-label=\"Remove from queue\"\n                    className=\"inline-flex h-6 w-6 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground\"\n                  >\n                    <X className=\"h-3.5 w-3.5\" />\n                  </button>\n                )}\n              </div>\n            </li>\n          );\n        })}\n      </ul>\n    </div>\n  );\n}\n\nexport default QueueBar;\n",
+      "type": "registry:ui"
+    }
+  ]
+}

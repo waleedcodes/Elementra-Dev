@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert",
+  "type": "registry:ui",
+  "title": "Alert",
+  "description": "Alert component from Elementra UI.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "components/ui/alert/index.jsx",
+      "content": "\"use client\";\nimport React, { useState, useEffect } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nconst Alert = React.forwardRef(\n  (\n    { className, variant = \"default\", animation = \"none\", children, ...props },\n    ref\n  ) => {\n    const [isVisible, setIsVisible] = useState(false);\n\n    useEffect(() => {\n      setIsVisible(true);\n    }, []);\n\n    const variants = {\n      default: \"border-gray-200 bg-gray-50 text-gray-900\",\n      destructive: \"border-red-500/50 bg-red-50 text-red-900\",\n      warning: \"border-yellow-500/50 bg-yellow-50 text-yellow-900\",\n      info: \"border-blue-500/50 bg-blue-50 text-blue-900\",\n      success: \"border-green-500/50 bg-green-50 text-green-900\",\n    };\n\n    const animations = {\n      none: \"\",\n      fade: \"animate-fade-in\",\n      shake: \"animate-shake\",\n      bounce: \"animate-bounce-soft\",\n      slideUp: \"animate-slide-up\",\n    };\n\n    return (\n      <div\n        ref={ref}\n        role=\"alert\"\n        className={cn(\n          \"relative w-full rounded-lg border p-4 transition-all duration-300\",\n          isVisible ? \"opacity-100 translate-y-0\" : \"opacity-0 translate-y-4\",\n          variants[variant],\n          animations[animation],\n          className\n        )}\n        {...props}\n      >\n        {children}\n      </div>\n    );\n  }\n);\n\nconst AlertTitle = React.forwardRef(\n  ({ className, children, ...props }, ref) => (\n    <h5\n      ref={ref}\n      className={cn(\n        \"mb-1 font-medium leading-none tracking-tight animate-fade-in-fast\",\n        className\n      )}\n      {...props}\n    >\n      {children}\n    </h5>\n  )\n);\n\nconst AlertDescription = React.forwardRef(\n  ({ className, children, ...props }, ref) => (\n    <div\n      ref={ref}\n      className={cn(\n        \"text-sm [&_p]:leading-relaxed animate-fade-in-delayed\",\n        className\n      )}\n      {...props}\n    >\n      {children}\n    </div>\n  )\n);\n\nAlert.displayName = \"Alert\";\nAlertTitle.displayName = \"AlertTitle\";\nAlertDescription.displayName = \"AlertDescription\";\n\nexport { Alert, AlertTitle, AlertDescription };\n",
+      "type": "registry:ui"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state",
+  "type": "registry:ui",
+  "title": "Empty State",
+  "description": "Empty State component from Elementra UI.",
+  "dependencies": [
+    "clsx",
+    "lucide-react",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "components/ui/empty-state/index.jsx",
+      "content": "\"use client\";\n\nimport React from \"react\";\nimport { Inbox } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nconst VARIANTS = {\n  dashed: \"rounded-lg border border-dashed border-border bg-muted/15\",\n  solid: \"rounded-lg border border-border bg-card\",\n  plain: \"bg-transparent\",\n};\n\nconst SIZES = {\n  sm: \"px-4 py-7\",\n  md: \"px-6 py-12\",\n  lg: \"px-8 py-16\",\n};\n\n/**\n * EmptyState — Quiet zero-data placeholder with variants (dashed, solid, plain),\n * sizes (sm, md, lg), icon, title, short guidance, and action slots.\n */\nexport function EmptyState({\n  icon: Icon = Inbox,\n  title = \"No items yet\",\n  description,\n  action,\n  variant = \"dashed\",\n  size = \"md\",\n  className,\n  ...props\n}) {\n  return (\n    <div\n      className={cn(\n        \"flex w-full flex-col items-center justify-center text-center\",\n        VARIANTS[variant] || VARIANTS.dashed,\n        SIZES[size] || SIZES.md,\n        className\n      )}\n      {...props}\n    >\n      <div className=\"mb-3 flex h-10 w-10 items-center justify-center rounded-md border border-border bg-background text-muted-foreground\">\n        <Icon className=\"h-4 w-4\" />\n      </div>\n      <h3 className=\"text-sm font-medium text-foreground\">{title}</h3>\n      {description && (\n        <p className=\"mt-1 max-w-sm text-xs leading-5 text-muted-foreground\">\n          {description}\n        </p>\n      )}\n      {action && <div className=\"mt-4 flex items-center gap-2\">{action}</div>}\n    </div>\n  );\n}\n\nexport default EmptyState;\n",
+      "type": "registry:ui"
+    }
+  ]
+}
