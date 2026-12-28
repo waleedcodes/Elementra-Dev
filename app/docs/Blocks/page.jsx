@@ -36,8 +36,8 @@ const chatCode = `import { ChatMessage, BranchSwitcher, FeedbackBar, SuggestedPr
 export function AIChatWorkspace() {
   return (
     <div className="space-y-4 rounded-xl border border-border bg-card p-5">
-      <ChatMessage role="user" variant="bubble" content="Audit my CLI packaging setup." />
-      <ChatMessage role="assistant" variant="default" content="Found a missing CJS entry and stale component list." />
+      <ChatMessage role="user" variant="bubble">Audit my CLI packaging setup.</ChatMessage>
+      <ChatMessage role="assistant" variant="default">Found a missing CJS entry and stale component list.</ChatMessage>
       <div className="flex items-center justify-between">
         <BranchSwitcher variant="pill" current={1} total={2} size="sm" />
         <FeedbackBar variant="compact" />
@@ -101,7 +101,7 @@ export function TeamOverviewBlock() {
         <UsageChart variant="default" title="Weekly installs" data={chartData} />
         <ActivityFeed variant="bordered" items={activity} />
       </div>
-      <KanbanCard variant="priority" id="EL-102" title="Publish v1.0.2 registry" priority="high" tags={["cli", "npm"]} assignee="AR" />
+      <KanbanCard variant="priority" id="EL-102" title="Publish v1.1.0 registry" priority="high" tags={["cli", "npm"]} assignee="AR" />
     </div>
   );
 }`;
@@ -160,7 +160,7 @@ const usageData = [
 
 const activity = [
   { id: "1", actor: "Alex Rivera", initials: "AR", action: "built", target: "public/r/registry.json", timestamp: "2m ago", tag: "registry" },
-  { id: "2", actor: "Sana Khan", initials: "SK", action: "verified", target: "elementra-ui v1.0.2", timestamp: "18m ago" },
+  { id: "2", actor: "Sana Khan", initials: "SK", action: "verified", target: "elementra-ui v1.1.0", timestamp: "18m ago" },
   { id: "3", actor: "Maya Patel", initials: "MP", action: "added", target: "/llms.txt", timestamp: "42m ago", tag: "docs" },
 ];
 
@@ -188,18 +188,18 @@ export default function BlocksPage() {
               role="user"
               variant="bubble"
               size="sm"
-              content="Audit my CLI packaging and check what is missing."
-            />
+            >
+              Audit my CLI packaging and check what is missing.
+            </ChatMessage>
             <ChatMessage
               role="assistant"
               variant="default"
               size="sm"
-              content={
-                branch === 1
-                  ? "Three quick wins: add CJS output to tsup, generate TypeScript declarations, and expose a shadcn-compatible /r/*.json registry."
-                  : "Everything compiles cleanly, and adding /llms.txt plus interactive blocks will make onboarding immediate."
-              }
-            />
+            >
+              {branch === 1
+                ? "Three quick wins: add CJS output to tsup, generate TypeScript declarations, and expose a shadcn-compatible /r/*.json registry."
+                : "Everything compiles cleanly, and adding /llms.txt plus interactive blocks will make onboarding immediate."}
+            </ChatMessage>
             <div className="flex flex-wrap items-center justify-between gap-2 pl-10">
               <BranchSwitcher variant="pill" size="sm" current={branch} total={2} onChange={setBranch} />
               <FeedbackBar variant="compact" onSubmit={({ rating }) => toast(`Rated: ${rating}`)} />
@@ -340,7 +340,7 @@ export default function BlocksPage() {
             <KanbanCard
               variant="priority"
               id="EL-102"
-              title="Publish elementra-ui v1.0.2 to npm"
+              title="Publish elementra-ui v1.1.0 to npm"
               priority="high"
               tags={["cli", "registry"]}
               assignee="AR"
