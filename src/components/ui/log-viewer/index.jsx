@@ -11,20 +11,33 @@ const LEVEL_STYLES = {
   success: "text-emerald-600 dark:text-emerald-400",
 };
 
+const DARK_LEVEL_STYLES = {
+  info: "text-zinc-400",
+  warn: "text-amber-400",
+  error: "text-red-400",
+  success: "text-emerald-400",
+};
+
 const LEVELS = ["all", "info", "warn", "error"];
 
 /**
  * LogViewer — Console / build log panel with level filter pills,
  * monospace timestamps, and copy-all action.
+ * Variants: default | dark | compact | minimal
  */
 export function LogViewer({
   entries = [],
   title = "Logs",
+  variant = "default",
   className,
   ...props
 }) {
   const [level, setLevel] = useState("all");
   const [copied, setCopied] = useState(false);
+
+  const isDark = variant === "dark";
+  const isCompact = variant === "compact";
+  const isMinimal = variant === "minimal";
 
   const visible =
     level === "all"
@@ -43,14 +56,31 @@ export function LogViewer({
   return (
     <div
       className={cn(
-        "w-full overflow-hidden rounded-lg border border-border bg-background",
+        "w-full overflow-hidden rounded-lg border",
+        isDark
+          ? "border-zinc-800 bg-zinc-950 text-zinc-100"
+          : isMinimal
+            ? "border-border bg-transparent"
+            : "border-border bg-background",
         className
       )}
       {...props}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-muted/40 px-3 py-2 text-xs">
+      <div
+        className={cn(
+          "flex flex-wrap items-center justify-between gap-2 border-b text-xs",
+          isCompact ? "px-2.5 py-1.5" : "px-3 py-2",
+          isDark
+            ? "border-zinc-800 bg-zinc-900/70"
+            : isMinimal
+              ? "border-border bg-transparent"
+              : "border-border bg-muted/40"
+        )}
+      >
         <div className="flex items-center gap-3">
-          <span className="font-medium text-foreground">{title}</span>
+          <span className={cn("font-medium", isDark ? "text-zinc-100" : "text-foreground")}>
+            {title}
+          </span>
           <div className="flex items-center gap-1">
             {LEVELS.map((l) => (
               <button
@@ -60,8 +90,12 @@ export function LogViewer({
                 className={cn(
                   "rounded px-1.5 py-0.5 font-mono text-[10px] uppercase transition-colors",
                   level === l
-                    ? "bg-foreground text-background"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                    ? isDark
+                      ? "bg-zinc-100 text-zinc-950"
+                      : "bg-foreground text-background"
+                    : isDark
+                      ? "text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 )}
               >
                 {l}
@@ -73,10 +107,15 @@ export function LogViewer({
           type="button"
           onClick={handleCopy}
           aria-label="Copy logs"
-          className="inline-flex h-6 items-center gap-1 rounded px-2 text-[11px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          className={cn(
+            "inline-flex h-6 items-center gap-1 rounded px-2 text-[11px] transition-colors",
+            isDark
+              ? "text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
+              : "text-muted-foreground hover:bg-muted hover:text-foreground"
+          )}
         >
           {copied ? (
-            <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+            <Check className={cn("h-3 w-3", isDark ? "text-emerald-400" : "text-emerald-600 dark:text-emerald-400")} />
           ) : (
             <Copy className="h-3 w-3" />
           )}
@@ -84,30 +123,38 @@ export function LogViewer({
         </button>
       </div>
 
-      <div className="max-h-60 overflow-auto p-3 font-mono text-[12px] leading-6">
+      <div
+        className={cn(
+          "max-h-60 overflow-auto font-mono",
+          isCompact ? "p-2 text-[11px] leading-5" : "p-3 text-[12px] leading-6"
+        )}
+      >
         {visible.length === 0 ? (
-          <p className="py-4 text-center text-xs text-muted-foreground">
+          <p className={cn("py-4 text-center text-xs", isDark ? "text-zinc-500" : "text-muted-foreground")}>
             No matching log entries.
           </p>
         ) : (
           visible.map((entry, i) => {
             const lvl = (entry.level || "info").toLowerCase();
+            const styles = isDark ? DARK_LEVEL_STYLES : LEVEL_STYLES;
             return (
-              <div key={i} className="flex gap-3 min-w-max">
+              <div key={i} className="flex min-w-max gap-3">
                 {entry.timestamp && (
-                  <span className="select-none text-muted-foreground/70">
+                  <span className={cn("select-none", isDark ? "text-zinc-600" : "text-muted-foreground/70")}>
                     {entry.timestamp}
                   </span>
                 )}
                 <span
                   className={cn(
-                    "w-14 shrink-0 uppercase text-[10px] pt-0.5",
-                    LEVEL_STYLES[lvl] || LEVEL_STYLES.info
+                    "w-14 shrink-0 pt-0.5 text-[10px] uppercase",
+                    styles[lvl] || styles.info
                   )}
                 >
                   {lvl}
                 </span>
-                <span className="text-foreground">{entry.message}</span>
+                <span className={isDark ? "text-zinc-200" : "text-foreground"}>
+                  {entry.message}
+                </span>
               </div>
             );
           })
