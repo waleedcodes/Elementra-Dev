@@ -45,8 +45,21 @@ export default function CommentThreadDemo() {
   );
 }`;
 
+const variantsCode = `import { CommentThread } from "@/components/ui/comment-thread";
+
+export default function CommentThreadVariants() {
+  return (
+    <div className="space-y-4">
+      <CommentThread variant="compact" comment={comment} />
+      <CommentThread variant="bordered" comment={comment} />
+      <CommentThread variant="minimal" comment={comment} />
+    </div>
+  );
+}`;
+
 const propsRows = [
   { prop: "comment", type: "{ author, initials?, timestamp?, body, replies? }", default: "—", description: "Root comment object and nested replies." },
+  { prop: "variant", type: '"default" | "compact" | "minimal" | "bordered"', default: '"default"', description: "Card framing and text density." },
   { prop: "resolved", type: "boolean", default: "false", description: "Marks the thread as resolved." },
   { prop: "onReply", type: "(text: string) => void", default: "undefined", description: "Enables the inline reply composer." },
   { prop: "onResolve", type: "() => void", default: "undefined", description: "Shows the resolve toggle button." },
@@ -84,6 +97,16 @@ export default function CommentThreadDocPage() {
 
       <DocSection title="Installation">
         <InstallCommand command="npx elementra-ui add comment-thread" />
+      </DocSection>
+
+      <DocSection title="Variants">
+        <ComponentPreview code={variantsCode}>
+          <div className="w-full max-w-lg space-y-5">
+            <CommentThread variant="compact" comment={initialComment} />
+            <CommentThread variant="bordered" comment={initialComment} />
+            <CommentThread variant="minimal" comment={initialComment} />
+          </div>
+        </ComponentPreview>
       </DocSection>
 
       <DocSection title="API Reference">
