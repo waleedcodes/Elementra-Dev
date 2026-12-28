@@ -4,8 +4,16 @@ import React, { useState, useRef, useEffect } from "react";
 import { ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+const PILL_VARIANTS = {
+  default: "rounded border border-border bg-muted/60 hover:border-foreground/40 hover:bg-muted",
+  pill: "rounded-full border border-border bg-muted/60 hover:border-foreground/40 hover:bg-muted",
+  subtle: "rounded border border-transparent bg-muted/70 hover:bg-muted",
+  bordered: "rounded border border-primary/40 bg-primary/10 text-primary hover:bg-primary/15",
+};
+
 /**
  * CitationPill — Inline RAG source reference chip with an anchored source preview card.
+ * Variants: default | pill | subtle | bordered
  */
 export function CitationPill({
   index,
@@ -13,6 +21,7 @@ export function CitationPill({
   source,
   href,
   snippet,
+  variant = "default",
   className,
   ...props
 }) {
@@ -37,7 +46,8 @@ export function CitationPill({
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         className={cn(
-          "mx-0.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded border border-border bg-muted/60 px-1 font-mono text-[10px] font-medium text-foreground transition-colors hover:border-foreground/40 hover:bg-muted",
+          "mx-0.5 inline-flex h-[18px] min-w-[18px] items-center justify-center px-1 font-mono text-[10px] font-medium text-foreground transition-colors",
+          PILL_VARIANTS[variant] || PILL_VARIANTS.default,
           className
         )}
       >
@@ -78,9 +88,33 @@ export function CitationPill({
 
 /**
  * CitationList — Compact horizontal source strip displayed beneath an AI response.
+ * Variants: default | compact | minimal
  */
-export function CitationList({ sources = [], className }) {
+export function CitationList({ sources = [], variant = "default", className }) {
   if (!sources.length) return null;
+
+  if (variant === "minimal") {
+    return (
+      <ol className={cn("space-y-1 pt-1 text-xs text-muted-foreground", className)}>
+        {sources.map((src, i) => (
+          <li key={src.href || `${src.title}-${i}`} className="flex items-baseline gap-2">
+            <span className="font-mono text-[10px] text-foreground/70">
+              [{src.index ?? i + 1}]
+            </span>
+            <a
+              href={src.href || "#"}
+              target={src.href ? "_blank" : undefined}
+              rel={src.href ? "noopener noreferrer" : undefined}
+              className="truncate font-medium text-foreground hover:underline"
+            >
+              {src.title}
+            </a>
+            {src.source && <span className="shrink-0 text-[11px]">· {src.source}</span>}
+          </li>
+        ))}
+      </ol>
+    );
+  }
 
   return (
     <div className={cn("flex flex-wrap gap-1.5 pt-1", className)}>
@@ -90,7 +124,10 @@ export function CitationList({ sources = [], className }) {
           href={src.href || "#"}
           target={src.href ? "_blank" : undefined}
           rel={src.href ? "noopener noreferrer" : undefined}
-          className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2 py-1 text-[11px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          className={cn(
+            "inline-flex items-center gap-1.5 border border-border bg-background text-[11px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+            variant === "compact" ? "rounded-full px-2 py-0.5" : "rounded-md px-2 py-1"
+          )}
         >
           <span className="font-mono text-[10px] text-foreground/80">
             {src.index ?? i + 1}
@@ -98,7 +135,7 @@ export function CitationList({ sources = [], className }) {
           <span className="max-w-[160px] truncate font-medium text-foreground">
             {src.title}
           </span>
-          {src.source && (
+          {src.source && variant !== "compact" && (
             <span className="hidden text-muted-foreground sm:inline">
               · {src.source}
             </span>
