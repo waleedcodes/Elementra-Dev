@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { cn } from "../../../lib/utils";
+import { cn } from "@/lib/utils";
 import { Loader2 } from "lucide-react";
 
 const Button = React.forwardRef(
@@ -57,7 +57,7 @@ const Button = React.forwardRef(
       bounce:
         "bg-green-500 dark:bg-green-600 text-white rounded-lg shadow-lg hover:animate-bounce",
       pulse:
-        "bg-purple-500 dark:bg-purple-600 text-white rounded-lg shadow-lg hover:animate-pulse",
+        "bg-primary text-primary-foreground rounded-lg shadow-sm hover:opacity-90",
       shake:
         "bg-orange-500 dark:bg-orange-600 text-white rounded-lg shadow-lg hover:animate-[translateX_0.5s_ease-in-out] hover:[animation:shake_0.5s_ease-in-out] hover:[animation-timing-function:cubic-bezier(0.36,0.07,0.19,0.97)]",
     };
