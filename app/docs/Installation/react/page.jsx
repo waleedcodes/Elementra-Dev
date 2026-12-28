@@ -11,9 +11,15 @@ import {
 } from "@/components/docs";
 
 const usageSnippet = `import { Button } from "@/components/ui/button";
+import { PromptInput } from "@/components/ui/prompt-input";
 
 export default function App() {
-  return <Button variant="default">Continue</Button>;
+  return (
+    <div className="mx-auto max-w-lg space-y-4 p-6">
+      <PromptInput variant="elevated" placeholder="Ask anything..." />
+      <Button variant="default">Continue</Button>
+    </div>
+  );
 }`;
 
 export default function ReactInstallationPage() {
@@ -43,24 +49,32 @@ export default function ReactInstallationPage() {
 
         <DocStep
           number={2}
-          title="Install dependencies"
-          description="Install Elementra UI along with icon and class-merging utilities."
+          title="Install Tailwind CSS"
+          description="Add Tailwind CSS (v4 recommended) and Vite integration."
         >
-          <InstallCommand command="npm install elementra-ui lucide-react clsx tailwind-merge" />
+          <InstallCommand command="npm install tailwindcss @tailwindcss/vite" />
         </DocStep>
 
         <DocStep
           number={3}
-          title="Install Tailwind CSS"
-          description="Add Tailwind CSS, PostCSS, and Autoprefixer to your dev dependencies."
+          title="Initialize Elementra UI"
+          description="Sets up elementra.json and src/lib/utils.js. Projects without an @/ alias automatically use relative imports."
         >
-          <InstallCommand command="npm install -D tailwindcss postcss autoprefixer" />
+          <InstallCommand command="npx elementra-ui init -y" />
         </DocStep>
 
         <DocStep
           number={4}
-          title="Add a component and use it"
-          description="Copy components with the CLI or import directly from elementra-ui."
+          title="Add components"
+          description="Install by name, by category, or switch to the shadcn tab for registry installs."
+        >
+          <InstallCommand command="npx elementra-ui add button prompt-input" />
+        </DocStep>
+
+        <DocStep
+          number={5}
+          title="Import and verify"
+          description="Check dependencies with `npx elementra-ui doctor`, then render your components."
         >
           <CodeBlock code={usageSnippet} language="jsx" title="src/App.jsx" />
         </DocStep>
