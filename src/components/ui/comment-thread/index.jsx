@@ -4,20 +4,30 @@ import React, { useState } from "react";
 import { Check, Reply } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+const VARIANTS = {
+  default: "rounded-lg border border-border bg-card p-4",
+  compact: "rounded-md border border-border bg-background p-3",
+  minimal: "border-b border-border py-3 last:border-b-0",
+  bordered: "rounded-lg border border-border border-l-2 border-l-primary bg-card p-4",
+};
+
 /**
  * CommentThread — Review or discussion thread with nested replies,
  * resolve state, and inline reply input.
+ * Variants: default | compact | minimal | bordered
  */
 export function CommentThread({
   comment,
   onReply,
   onResolve,
   resolved = false,
+  variant = "default",
   className,
   ...props
 }) {
   const [replyOpen, setReplyOpen] = useState(false);
   const [draft, setDraft] = useState("");
+  const isCompact = variant === "compact";
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -31,7 +41,8 @@ export function CommentThread({
   return (
     <div
       className={cn(
-        "w-full rounded-lg border border-border bg-card p-4",
+        "w-full",
+        VARIANTS[variant] || VARIANTS.default,
         resolved && "opacity-70",
         className
       )}
@@ -39,7 +50,12 @@ export function CommentThread({
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2">
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-border bg-muted font-mono text-[10px] font-semibold text-foreground">
+          <span
+            className={cn(
+              "flex shrink-0 items-center justify-center rounded-full border border-border bg-muted font-mono font-semibold text-foreground",
+              isCompact ? "h-5 w-5 text-[9px]" : "h-6 w-6 text-[10px]"
+            )}
+          >
             {comment?.initials || comment?.author?.slice(0, 2).toUpperCase() || "U"}
           </span>
           <span className="text-xs font-medium text-foreground">
@@ -64,12 +80,24 @@ export function CommentThread({
         )}
       </div>
 
-      <p className="mt-2.5 text-sm leading-6 text-foreground">{comment?.body}</p>
+      <p
+        className={cn(
+          "text-foreground",
+          isCompact ? "mt-2 text-xs leading-5" : "mt-2.5 text-sm leading-6"
+        )}
+      >
+        {comment?.body}
+      </p>
 
       {comment?.replies?.length > 0 && (
-        <div className="mt-3 space-y-3 border-l border-border pl-3.5">
+        <div
+          className={cn(
+            "border-l border-border pl-3.5",
+            isCompact ? "mt-2 space-y-2" : "mt-3 space-y-3"
+          )}
+        >
           {comment.replies.map((reply, i) => (
-            <div key={reply.id || i} className="space-y-1">
+            <div key={reply.id || i} className="space-y-0.5">
               <div className="flex items-center gap-2 text-xs">
                 <span className="font-medium text-foreground">{reply.author}</span>
                 {reply.timestamp && (
