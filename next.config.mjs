@@ -7,7 +7,12 @@ const nextConfig = {
   // Image optimization
   images: {
     unoptimized: true, // Required for static export
-    domains: ['elementra-ui.vercel.app'],
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'elementra-ui.vercel.app',
+      },
+    ],
     formats: ['image/webp', 'image/avif'],
   },
   
