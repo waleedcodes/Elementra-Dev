@@ -1,16 +1,6 @@
 import React from "react";
 import { cn } from "@/lib/utils";
 
-/**
- * Label component with variants
- * 
- * Props:
- * - variant: default | destructive | success | warning
- * - size: sm | md | lg
- * - required: boolean
- * - disabled: boolean
- * - className: string
- */
 export function Label({
   variant = "default",
   size = "md",
@@ -29,31 +19,30 @@ export function Label({
   const variantClasses = {
     default: "text-foreground",
     destructive: "text-destructive",
-    success: "text-green-600",
-    warning: "text-yellow-600",
+    success: "text-emerald-600 dark:text-emerald-400",
+    warning: "text-amber-600 dark:text-amber-400",
+    muted: "text-muted-foreground",
   };
 
   return (
     <label
       className={cn(
-        "font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
-        sizeClasses[size],
-        variantClasses[variant],
-        disabled && "cursor-not-allowed opacity-70",
+        "inline-flex items-center font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
+        sizeClasses[size] || sizeClasses.md,
+        variantClasses[variant] || variantClasses.default,
+        disabled && "cursor-not-allowed opacity-60",
         className
       )}
       {...props}
     >
       {children}
-      {required && <span className="ml-1 text-destructive">*</span>}
+      {required && (
+        <span className="ml-1 text-destructive" aria-hidden="true">
+          *
+        </span>
+      )}
     </label>
   );
 }
 
 export default Label;
-
-// Usage examples:
-// <Label>Email address</Label>
-// <Label variant="destructive" required>Password</Label>
-// <Label size="lg" variant="success">Success message</Label>
-
