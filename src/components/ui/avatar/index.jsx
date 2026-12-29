@@ -2,19 +2,6 @@
 import React, { useState } from "react";
 import { cn } from "@/lib/utils";
 
-/**
- * Avatar component with image fallback, initials, and status indicators
- * 
- * Props:
- * - src: string (image URL)
- * - alt: string (alt text)
- * - fallback: string (fallback text, defaults to initials)
- * - size: xs | sm | md | lg | xl
- * - shape: circle | square
- * - status: online | offline | away | busy (optional)
- * - statusPosition: top-right | top-left | bottom-right | bottom-left
- * - className: string
- */
 export function Avatar({
   src,
   alt,
@@ -30,11 +17,11 @@ export function Avatar({
   const [imageLoaded, setImageLoaded] = useState(false);
 
   const sizeClasses = {
-    xs: "h-6 w-6 text-xs",
-    sm: "h-8 w-8 text-sm",
-    md: "h-10 w-10 text-base",
-    lg: "h-12 w-12 text-lg",
-    xl: "h-16 w-16 text-xl",
+    xs: "h-6 w-6 text-[10px]",
+    sm: "h-8 w-8 text-xs",
+    md: "h-10 w-10 text-sm",
+    lg: "h-12 w-12 text-base",
+    xl: "h-16 w-16 text-lg",
   };
 
   const statusSizeClasses = {
@@ -42,14 +29,14 @@ export function Avatar({
     sm: "h-2 w-2",
     md: "h-2.5 w-2.5",
     lg: "h-3 w-3",
-    xl: "h-4 w-4",
+    xl: "h-3.5 w-3.5",
   };
 
   const statusColorClasses = {
-    online: "bg-green-500",
-    offline: "bg-gray-400",
-    away: "bg-yellow-500",
-    busy: "bg-red-500",
+    online: "bg-emerald-500",
+    offline: "bg-muted-foreground",
+    away: "bg-amber-500",
+    busy: "bg-destructive",
   };
 
   const statusPositionClasses = {
@@ -72,12 +59,12 @@ export function Avatar({
   const displayFallback = fallback || getInitials(alt) || "?";
 
   return (
-    <div className={cn("relative inline-flex", className)} {...props}>
+    <div className={cn("relative inline-flex shrink-0", className)} {...props}>
       <div
         className={cn(
-          "relative flex items-center justify-center overflow-hidden bg-muted text-muted-foreground font-medium",
-          sizeClasses[size],
-          shape === "circle" ? "rounded-full" : "rounded-md"
+          "relative flex items-center justify-center overflow-hidden bg-muted font-medium text-muted-foreground ring-1 ring-border",
+          sizeClasses[size] || sizeClasses.md,
+          shape === "circle" ? "rounded-full" : "rounded-lg"
         )}
       >
         {src && !imageError ? (
@@ -85,7 +72,7 @@ export function Avatar({
             src={src}
             alt={alt}
             className={cn(
-              "h-full w-full object-cover",
+              "h-full w-full object-cover transition-opacity duration-200",
               !imageLoaded && "opacity-0"
             )}
             onLoad={() => setImageLoaded(true)}
@@ -97,12 +84,13 @@ export function Avatar({
       </div>
 
       {status && (
-        <div
+        <span
           className={cn(
-            "absolute rounded-full border-2 border-background",
-            statusSizeClasses[size],
-            statusColorClasses[status],
-            statusPositionClasses[statusPosition]
+            "absolute rounded-full ring-2 ring-background",
+            statusSizeClasses[size] || statusSizeClasses.md,
+            statusColorClasses[status] || statusColorClasses.offline,
+            statusPositionClasses[statusPosition] ||
+              statusPositionClasses["bottom-right"]
           )}
           aria-label={`Status: ${status}`}
         />
@@ -111,9 +99,6 @@ export function Avatar({
   );
 }
 
-/**
- * Avatar Group component for displaying multiple avatars
- */
 export function AvatarGroup({
   children,
   max = 3,
@@ -125,31 +110,43 @@ export function AvatarGroup({
   const visibleAvatars = avatars.slice(0, max);
   const remainingCount = avatars.length - max;
 
-  const sizeClasses = {
-    xs: "-ml-1",
-    sm: "-ml-1.5",
-    md: "-ml-2",
-    lg: "-ml-2.5",
-    xl: "-ml-3",
+  const spacingClasses = {
+    xs: "-space-x-1.5",
+    sm: "-space-x-2",
+    md: "-space-x-2.5",
+    lg: "-space-x-3",
+    xl: "-space-x-3.5",
+  };
+
+  const counterSize = {
+    xs: "h-6 w-6 text-[10px]",
+    sm: "h-8 w-8 text-xs",
+    md: "h-10 w-10 text-xs",
+    lg: "h-12 w-12 text-sm",
+    xl: "h-16 w-16 text-base",
   };
 
   return (
-    <div className={cn("flex items-center", sizeClasses[size], className)} {...props}>
+    <div
+      className={cn(
+        "flex items-center",
+        spacingClasses[size] || spacingClasses.md,
+        className
+      )}
+      {...props}
+    >
       {visibleAvatars.map((avatar, index) => (
-        <div key={index} className="first:ml-0">
-          {React.cloneElement(avatar, { size })}
+        <div key={index} className="rounded-full ring-2 ring-background">
+          {React.isValidElement(avatar)
+            ? React.cloneElement(avatar, { size })
+            : avatar}
         </div>
       ))}
       {remainingCount > 0 && (
         <div
           className={cn(
-            "flex items-center justify-center bg-muted text-muted-foreground font-medium border-2 border-background",
-            size === "xs" && "h-6 w-6 text-xs",
-            size === "sm" && "h-8 w-8 text-sm",
-            size === "md" && "h-10 w-10 text-base",
-            size === "lg" && "h-12 w-12 text-lg",
-            size === "xl" && "h-16 w-16 text-xl",
-            "rounded-full"
+            "flex items-center justify-center rounded-full border border-border bg-muted font-mono font-medium text-muted-foreground ring-2 ring-background",
+            counterSize[size] || counterSize.md
           )}
         >
           +{remainingCount}
@@ -160,14 +157,3 @@ export function AvatarGroup({
 }
 
 export default Avatar;
-
-// Usage examples:
-// <Avatar src="/user.jpg" alt="John Doe" status="online" size="lg" />
-// <Avatar fallback="JD" alt="John Doe" status="away" shape="square" />
-// 
-// <AvatarGroup max={3}>
-//   <Avatar src="/user1.jpg" alt="User 1" />
-//   <Avatar src="/user2.jpg" alt="User 2" />
-//   <Avatar src="/user3.jpg" alt="User 3" />
-//   <Avatar src="/user4.jpg" alt="User 4" />
-// </AvatarGroup>
