@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect, createContext, useContext } from "react";
-import { cn } from "../../../lib/utils";
-import { X } from "lucide-react"; // Assuming you have lucide-react installed
+import { X } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const ModalContext = createContext({
   isOpen: false,
@@ -16,15 +16,19 @@ export const ModalProvider = ({ children }) => {
   const openModal = (modalContent) => {
     setContent(modalContent);
     setIsOpen(true);
-    document.body.style.overflow = "hidden";
+    if (typeof document !== "undefined") {
+      document.body.style.overflow = "hidden";
+    }
   };
 
   const closeModal = () => {
     setIsOpen(false);
     setTimeout(() => {
       setContent(null);
-      document.body.style.overflow = "auto";
-    }, 300);
+      if (typeof document !== "undefined") {
+        document.body.style.overflow = "";
+      }
+    }, 200);
   };
 
   return (
@@ -52,21 +56,34 @@ export const Modal = React.forwardRef(
     const [isVisible, setIsVisible] = useState(false);
 
     useEffect(() => {
-      const timer = setTimeout(() => setIsVisible(isOpen), 10);
+      const timer = setTimeout(() => setIsVisible(Boolean(isOpen)), 10);
       return () => clearTimeout(timer);
     }, [isOpen]);
 
+    useEffect(() => {
+      if (!isOpen) return;
+      const onKeyDown = (e) => {
+        if (e.key === "Escape") onClose?.();
+      };
+      document.addEventListener("keydown", onKeyDown);
+      return () => document.removeEventListener("keydown", onKeyDown);
+    }, [isOpen, onClose]);
+
     const handleBackdropClick = (e) => {
       if (e.target === e.currentTarget) {
-        onClose();
+        onClose?.();
       }
     };
+
+    if (!isOpen && !isVisible) return null;
 
     return (
       <div
         ref={ref}
+        role="dialog"
+        aria-modal="true"
         className={cn(
-          "fixed inset-0 z-50 flex items-center justify-center bg-black/50 transition-opacity duration-300",
+          "fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm transition-opacity duration-200",
           isVisible ? "opacity-100" : "opacity-0"
         )}
         onClick={handleBackdropClick}
@@ -74,13 +91,15 @@ export const Modal = React.forwardRef(
       >
         <div
           className={cn(
-            "relative w-full max-w-md max-h-[90vh] overflow-auto rounded-lg bg-white p-6 shadow-lg transition-all duration-300",
-            isVisible ? "scale-100" : "scale-95",
+            "relative max-h-[90vh] w-full max-w-md overflow-auto rounded-xl border border-border bg-card p-6 text-card-foreground shadow-2xl transition-all duration-200",
+            isVisible ? "scale-100 opacity-100" : "scale-95 opacity-0",
             className
           )}
         >
           <button
-            className="absolute right-4 top-4 rounded-sm p-1 opacity-70 hover:opacity-100"
+            type="button"
+            aria-label="Close modal"
+            className="absolute right-3.5 top-3.5 inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             onClick={onClose}
           >
             <X className="h-4 w-4" />
@@ -96,7 +115,7 @@ export const ModalHeader = React.forwardRef(
   ({ className, children, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn("mb-4 text-lg font-semibold", className)}
+      className={cn("mb-3 pr-6 text-lg font-semibold tracking-tight text-foreground", className)}
       {...props}
     >
       {children}
@@ -106,7 +125,7 @@ export const ModalHeader = React.forwardRef(
 
 export const ModalBody = React.forwardRef(
   ({ className, children, ...props }, ref) => (
-    <div ref={ref} className={cn("mb-5", className)} {...props}>
+    <div ref={ref} className={cn("mb-5 text-sm text-muted-foreground", className)} {...props}>
       {children}
     </div>
   )
@@ -116,12 +135,17 @@ export const ModalFooter = React.forwardRef(
   ({ className, children, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn("flex justify-end space-x-2", className)}
+      className={cn("flex items-center justify-end gap-2", className)}
       {...props}
     >
       {children}
     </div>
   )
 );
+
+Modal.displayName = "Modal";
+ModalHeader.displayName = "ModalHeader";
+ModalBody.displayName = "ModalBody";
+ModalFooter.displayName = "ModalFooter";
 
 export default Modal;
