@@ -1,10 +1,56 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+
+  --color-sidebar: hsl(var(--sidebar-background));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+  --font-mono: var(--font-geist-mono), "JetBrains Mono", "Fira Code", Menlo, monospace;
+}
 
 @layer base {
   :root {
-    /* 🌅 Elementra UI — Solar Edge (Light Theme) */
+    /* Elementra UI — Solar Edge (Light Theme) */
     --background: 32 100% 98%;
     --foreground: 24 10% 10%;
     --card: 0 0% 100%;
@@ -15,19 +61,19 @@
     /* Brand Colors */
     --primary: 24 94% 54%; /* #F97316 */
     --primary-foreground: 0 0% 100%;
-    --secondary: 350 95% 80%; /* #FB7185 */
-    --secondary-foreground: 0 0% 10%;
-    --accent: 260 80% 60%; /* Pink accent */
-    --accent-foreground: 0 0% 10%;
-    --muted: 24 15% 90%;
-    --muted-foreground: 25 10% 45%;
+    --secondary: 30 12% 94%;
+    --secondary-foreground: 24 10% 12%;
+    --accent: 30 10% 93%;
+    --accent-foreground: 24 10% 12%;
+    --muted: 24 15% 92%;
+    --muted-foreground: 25 10% 42%;
 
     /* Utility */
-    --destructive: 0 84% 60%; /* #EF4444 */
+    --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
-    --border: 30 40% 85%; /* Warm border tone */
-    --input: 30 40% 85%;
-    --ring: 24 94% 54%; /* Orange ring */
+    --border: 30 20% 87%;
+    --input: 30 20% 85%;
+    --ring: 24 94% 54%;
     --radius: 0.5rem;
 
     /* Chart tones */
@@ -42,11 +88,11 @@
     --sidebar-foreground: 25 10% 15%;
     --sidebar-primary: 24 94% 54%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 260 80% 60%;
+    --sidebar-accent: 30 12% 93%;
     --sidebar-accent-foreground: 25 10% 15%;
-    --sidebar-border: 30 40% 85%;
+    --sidebar-border: 30 20% 87%;
     --sidebar-ring: 24 94% 54%;
-    
+
     /* Responsive Sidebar Widths */
     --sidebar-width-mobile: 14rem;
     --sidebar-width-tablet: 16rem;
@@ -55,30 +101,30 @@
   }
 
   .dark {
-    /* 🌅 Elementra UI — Solar Edge (Dark Theme) */
-    --background: 30 10% 10%;
-    --foreground: 32 100% 98%;
-    --card: 30 10% 12%;
-    --card-foreground: 32 100% 98%;
-    --popover: 30 10% 12%;
-    --popover-foreground: 32 100% 98%;
+    /* Elementra UI — Solar Edge (Dark Theme) */
+    --background: 24 8% 7%;
+    --foreground: 30 10% 95%;
+    --card: 24 8% 9%;
+    --card-foreground: 30 10% 95%;
+    --popover: 24 8% 9%;
+    --popover-foreground: 30 10% 95%;
 
     /* Brand Colors */
-    --primary: 30 96% 60%; /* #FB923C */
-    --primary-foreground: 0 0% 10%;
-    --secondary: 340 80% 65%; /* #F472B6 */
-    --secondary-foreground: 0 0% 10%;
-    --accent:260 80% 60%;
-    --accent-foreground: 0 0% 10%;
-    --muted: 24 10% 20%;
-    --muted-foreground: 30 10% 75%;
+    --primary: 24 94% 56%; /* #F97316 */
+    --primary-foreground: 24 10% 8%;
+    --secondary: 24 6% 14%;
+    --secondary-foreground: 30 10% 94%;
+    --accent: 24 6% 15%;
+    --accent-foreground: 30 10% 96%;
+    --muted: 24 6% 14%;
+    --muted-foreground: 28 8% 64%;
 
     /* Utility */
-    --destructive: 0 70% 50%;
+    --destructive: 0 70% 52%;
     --destructive-foreground: 0 0% 98%;
-    --border: 30 10% 25%;
-    --input: 30 10% 25%;
-    --ring: 30 96% 60%;
+    --border: 24 6% 18%;
+    --input: 24 6% 20%;
+    --ring: 24 94% 56%;
     --radius: 0.5rem;
 
     /* Chart tones */
@@ -89,16 +135,15 @@
     --chart-5: 260 80% 70%;
 
     /* Sidebar */
-    --sidebar-background: 30 10% 12%;
-    --sidebar-foreground: 32 100% 98%;
-    --sidebar-primary: 30 96% 60%;
-    --sidebar-primary-foreground: 0 0% 10%;
-    --sidebar-accent: 260 80% 60%;
-    --sidebar-accent-foreground: 32 100% 98%;
-    --sidebar-border: 30 10% 25%;
-    --sidebar-ring: 30 96% 60%;
-    
-    /* Responsive Sidebar Widths (same for dark mode) */
+    --sidebar-background: 24 8% 8%;
+    --sidebar-foreground: 30 8% 86%;
+    --sidebar-primary: 24 94% 56%;
+    --sidebar-primary-foreground: 24 10% 8%;
+    --sidebar-accent: 24 6% 14%;
+    --sidebar-accent-foreground: 30 10% 96%;
+    --sidebar-border: 24 6% 16%;
+    --sidebar-ring: 24 94% 56%;
+
     --sidebar-width-mobile: 14rem;
     --sidebar-width-tablet: 16rem;
     --sidebar-width-laptop: 18rem;
@@ -115,6 +160,10 @@
     --popover-foreground: 24 10% 10%;
     --primary: 21 90% 48%;
     --primary-foreground: 0 0% 100%;
+    --secondary: 30 8% 96%;
+    --secondary-foreground: 24 10% 10%;
+    --accent: 30 8% 94%;
+    --accent-foreground: 24 10% 10%;
     --muted: 30 8% 96%;
     --muted-foreground: 24 5% 42%;
     --border: 30 8% 89%;
@@ -139,6 +188,10 @@
     --popover-foreground: 30 8% 95%;
     --primary: 24 90% 56%;
     --primary-foreground: 24 10% 8%;
+    --secondary: 24 5% 13%;
+    --secondary-foreground: 30 8% 95%;
+    --accent: 24 5% 14%;
+    --accent-foreground: 30 8% 96%;
     --muted: 24 5% 13%;
     --muted-foreground: 24 5% 60%;
     --border: 24 5% 16%;
@@ -156,34 +209,49 @@
 }
 
 @layer base {
-  * {
-    @apply border-border;
+  *,
+  ::after,
+  ::before {
+    border-color: hsl(var(--border));
   }
-  
+
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.3) transparent;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
     font-feature-settings: "rlig" 1, "calt" 1;
   }
-  
-  h1, h2, h3, h4, h5, h6 {
-    @apply text-foreground;
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: hsl(var(--foreground));
   }
-  
-  /* Custom scrollbar styles */
+
+  /* Custom scrollbar styles (WebKit fallback) */
   ::-webkit-scrollbar {
     width: 6px;
+    height: 6px;
   }
-  
+
   ::-webkit-scrollbar-track {
-    @apply bg-muted;
+    background: hsl(var(--muted));
   }
-  
+
   ::-webkit-scrollbar-thumb {
-    @apply bg-muted-foreground/30 rounded-full;
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 9999px;
   }
-  
+
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-muted-foreground/50;
+    background: hsl(var(--muted-foreground) / 0.5);
   }
 
   /* Sidebar responsive utilities */
