@@ -103,6 +103,7 @@ export function ComponentPreview({
         {tab === "preview" ? (
           <div
             key={resetKey}
+            data-component-preview="true"
             className={cn(
               "flex w-full flex-col p-6 sm:p-10",
               minHeight,
