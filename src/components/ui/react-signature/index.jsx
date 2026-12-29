@@ -328,8 +328,8 @@ export function FormSignature({
   onSignatureChange,
   required = false,
   label = "Signature",
-  color = "#000000",
-  backgroundColor = "#ffffff",
+  color = "currentColor",
+  backgroundColor = "transparent",
   ...props
 }) {
   const [signed, setSigned] = useState(false);
@@ -509,9 +509,9 @@ export function StyledSignature({ className, ...props }) {
   };
 
   return (
-    <div className="flex flex-col gap-2 border border-neutral-200 p-3 rounded-lg">
-      <div className="flex justify-between items-center">
-        <p className="text-sm font-medium">Create your signature</p>
+    <div className="flex flex-col gap-2 rounded-xl border border-border bg-card p-3.5 text-card-foreground">
+      <div className="flex items-center justify-between">
+        <p className="text-sm font-medium text-foreground">Create your signature</p>
         {!readonly && (
           <div className="flex gap-2">
             <ClearButton onClick={handleClear} />
@@ -521,15 +521,15 @@ export function StyledSignature({ className, ...props }) {
       </div>
 
       {!readonly && (
-        <div className="flex flex-wrap gap-2 mb-2 p-2 bg-neutral-50 rounded-md">
-          <div className="flex items-center gap-1 border-r pr-2">
+        <div className="mb-1 flex flex-wrap gap-2 rounded-lg border border-border/70 bg-muted/60 p-1.5">
+          <div className="flex items-center gap-1 border-r border-border pr-2">
             {penTypes.map((type) => (
               <button
                 key={type.id}
-                className={`p-1 rounded-md ${
+                className={`rounded-md p-1.5 transition-colors ${
                   penStyle.type === type.id
-                    ? "bg-blue-100 text-blue-700"
-                    : "text-neutral-600 hover:bg-neutral-200"
+                    ? "bg-primary/15 text-primary"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 }`}
                 onClick={() => setPenStyle({ ...penStyle, type: type.id })}
                 type="button"
@@ -540,14 +540,14 @@ export function StyledSignature({ className, ...props }) {
             ))}
           </div>
 
-          <div className="flex items-center gap-1 border-r pr-2">
+          <div className="flex items-center gap-1">
             {penWidths.map((width) => (
               <button
                 key={width.id}
-                className={`size-6 flex items-center justify-center rounded-md text-xs font-medium ${
+                className={`flex size-6 items-center justify-center rounded-md text-xs font-medium transition-colors ${
                   penStyle.width === width.size
-                    ? "bg-blue-100 text-blue-700"
-                    : "text-neutral-600 hover:bg-neutral-200"
+                    ? "bg-primary/15 text-primary"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 }`}
                 onClick={() => setPenStyle({ ...penStyle, width: width.size })}
                 type="button"
@@ -562,8 +562,8 @@ export function StyledSignature({ className, ...props }) {
 
       <Signature
         className={cn(
-          "h-32 w-full rounded-md border bg-white",
-          readonly ? "cursor-not-allowed" : "cursor-crosshair",
+          "h-32 w-full rounded-lg border border-border bg-background fill-foreground",
+          readonly ? "cursor-not-allowed opacity-75" : "cursor-crosshair",
           className
         )}
         options={getSignatureOptions()}
@@ -573,9 +573,9 @@ export function StyledSignature({ className, ...props }) {
       />
 
       {readonly && (
-        <div className="flex justify-end gap-2 mt-2">
+        <div className="mt-2 flex justify-end gap-2">
           <button
-            className="px-3 py-1 bg-neutral-100 text-neutral-700 rounded-md text-sm hover:bg-neutral-200"
+            className="rounded-md border border-border bg-muted px-3 py-1 text-sm text-foreground transition-colors hover:bg-muted/80"
             onClick={() => {
               handleClear();
               setReadonly(false);
