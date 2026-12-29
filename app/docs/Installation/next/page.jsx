@@ -11,33 +11,24 @@ import {
   DocCallout,
 } from "@/components/docs";
 
-const tailwindConfig = `/** @type {import('tailwindcss').Config} */
-module.exports = {
-  darkMode: ["class"],
-  content: [
-    "./app/**/*.{js,jsx,ts,tsx}",
-    "./components/**/*.{js,jsx,ts,tsx}",
-    "./src/**/*.{js,jsx,ts,tsx}",
-  ],
-  theme: {
-    extend: {
-      colors: {
-        border: "hsl(var(--border))",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
-        primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
-        },
-        muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
-        },
-      },
-    },
-  },
-  plugins: [require("tailwindcss-animate")],
-};`;
+const tailwindCss = `@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+}`;
 
 export default function NextInstallationPage() {
   return (
@@ -45,14 +36,14 @@ export default function NextInstallationPage() {
       <DocHeader
         category="Getting Started"
         title="Next.js"
-        description="Install and configure Elementra UI in a Next.js App Router project."
+        description="Install and configure Elementra UI in a Next.js 16.5+ App Router project with Tailwind CSS v4.3."
       />
 
       <DocSteps>
         <DocStep
           number={1}
           title="Create a project"
-          description="Scaffold a new Next.js app with Tailwind CSS enabled."
+          description="Scaffold a new Next.js app with React 19 and Tailwind CSS v4 enabled."
         >
           <InstallCommand
             commands={{
@@ -74,10 +65,10 @@ export default function NextInstallationPage() {
 
         <DocStep
           number={3}
-          title="Configure Tailwind CSS (v3)"
-          description="If using Tailwind v3, make sure it scans your app, components, and src directories and maps semantic tokens."
+          title="Configure Tailwind CSS (v4.3)"
+          description="Map semantic tokens in app/globals.css using CSS-first @theme inline. No tailwind.config.js required."
         >
-          <CodeBlock code={tailwindConfig} language="javascript" title="tailwind.config.js" />
+          <CodeBlock code={tailwindCss} language="css" title="app/globals.css" />
         </DocStep>
 
         <DocStep
