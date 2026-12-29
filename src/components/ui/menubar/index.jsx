@@ -1,12 +1,6 @@
 "use client";
 import React, { useState, useRef, useEffect } from "react";
-import { cn } from "../../../lib/utils";
-
-/**
- * Menubar — Desktop application top menubar system
- *
- * Sub-components: Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarSeparator, MenubarShortcut
- */
+import { cn } from "@/lib/utils";
 
 const MenubarContext = React.createContext({});
 
@@ -20,16 +14,24 @@ export function Menubar({ className, children, ...props }) {
         setActiveMenu(null);
       }
     };
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setActiveMenu(null);
+    };
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
   return (
     <MenubarContext.Provider value={{ activeMenu, setActiveMenu }}>
       <div
         ref={menubarRef}
+        role="menubar"
         className={cn(
-          "flex h-10 items-center space-x-1 rounded-md border border-border bg-background p-1 shadow-sm select-none",
+          "inline-flex h-10 select-none items-center gap-0.5 rounded-lg border border-border bg-card p-1 shadow-xs",
           className
         )}
         {...props}
@@ -60,11 +62,17 @@ export function MenubarTrigger({ menuValue, className, children, ...props }) {
   return (
     <button
       type="button"
+      role="menuitem"
+      aria-haspopup="menu"
+      aria-expanded={isOpen}
       onClick={() => setActiveMenu(isOpen ? null : menuValue)}
       onMouseEnter={() => activeMenu && setActiveMenu(menuValue)}
       className={cn(
-        "flex items-center rounded-sm px-3 py-1.5 text-sm font-medium transition-colors outline-none",
-        isOpen ? "bg-muted text-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground",
+        "flex items-center rounded-md px-3 py-1.5 text-sm font-medium outline-none transition-colors",
+        "focus-visible:ring-2 focus-visible:ring-ring/40",
+        isOpen
+          ? "bg-muted text-foreground"
+          : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
         className
       )}
       {...props}
@@ -80,8 +88,9 @@ export function MenubarContent({ menuValue, className, children, ...props }) {
 
   return (
     <div
+      role="menu"
       className={cn(
-        "absolute left-0 top-full z-50 mt-1 min-w-[12rem] overflow-hidden rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-md animate-in fade-in-80 zoom-in-95",
+        "absolute left-0 top-full z-50 mt-1.5 min-w-[12rem] overflow-hidden rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-lg animate-in fade-in-0 zoom-in-95 duration-150",
         className
       )}
       {...props}
@@ -102,6 +111,7 @@ export function MenubarItem({ onClose, disabled, className, children, onClick, .
   return (
     <button
       type="button"
+      role="menuitem"
       disabled={disabled}
       onClick={(e) => {
         if (disabled) return;
@@ -109,9 +119,9 @@ export function MenubarItem({ onClose, disabled, className, children, onClick, .
         onClose?.();
       }}
       className={cn(
-        "relative flex w-full cursor-pointer select-none items-center justify-between rounded-sm px-2.5 py-1.5 text-sm outline-none transition-colors",
-        "hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
-        "disabled:opacity-50 disabled:cursor-not-allowed",
+        "relative flex w-full cursor-pointer select-none items-center justify-between rounded-md px-2.5 py-1.5 text-sm text-foreground outline-none transition-colors",
+        "hover:bg-muted focus-visible:bg-muted",
+        "disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
       {...props}
@@ -128,7 +138,7 @@ export function MenubarSeparator({ className, ...props }) {
 export function MenubarShortcut({ className, children, ...props }) {
   return (
     <span
-      className={cn("ml-auto text-xs tracking-widest text-muted-foreground", className)}
+      className={cn("ml-auto font-mono text-[11px] tracking-wider text-muted-foreground", className)}
       {...props}
     >
       {children}
