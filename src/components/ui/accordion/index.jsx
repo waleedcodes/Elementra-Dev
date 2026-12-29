@@ -1,18 +1,8 @@
 "use client";
 import React, { useState, useId } from "react";
+import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/**
- * Accordion component with collapsible sections
- *
- * Props:
- * - type: single | multiple
- * - value: string | string[] (controlled)
- * - defaultValue: string | string[] (uncontrolled)
- * - onValueChange: (value: string | string[]) => void
- * - collapsible: boolean (for single type, allows closing all items)
- * - className: string
- */
 export function Accordion({
   type = "single",
   value: controlledValue,
@@ -24,7 +14,7 @@ export function Accordion({
   ...props
 }) {
   const [internalValue, setInternalValue] = useState(
-    defaultValue || (type === "single" ? "" : [])
+    defaultValue ?? (type === "single" ? "" : [])
   );
   const value = controlledValue !== undefined ? controlledValue : internalValue;
 
@@ -36,9 +26,7 @@ export function Accordion({
   };
 
   const isItemOpen = (itemValue) => {
-    if (type === "single") {
-      return value === itemValue;
-    }
+    if (type === "single") return value === itemValue;
     return Array.isArray(value) && value.includes(itemValue);
   };
 
@@ -56,7 +44,13 @@ export function Accordion({
   };
 
   return (
-    <div className={cn("space-y-1", className)} {...props}>
+    <div
+      className={cn(
+        "divide-y divide-border overflow-hidden rounded-xl border border-border bg-card",
+        className
+      )}
+      {...props}
+    >
       {React.Children.map(children, (child) => {
         if (React.isValidElement(child)) {
           return React.cloneElement(child, {
@@ -71,9 +65,6 @@ export function Accordion({
   );
 }
 
-/**
- * Accordion Item component
- */
 export function AccordionItem({
   value,
   isOpen,
@@ -83,12 +74,14 @@ export function AccordionItem({
   children,
   ...props
 }) {
+  const baseId = useId();
+  const triggerId = `${baseId}-trigger`;
+  const contentId = `${baseId}-content`;
+
   return (
     <div
-      className={cn(
-        "border border-border rounded-lg overflow-hidden",
-        className
-      )}
+      data-state={isOpen ? "open" : "closed"}
+      className={cn("transition-colors", className)}
       {...props}
     >
       {React.Children.map(children, (child) => {
@@ -98,6 +91,8 @@ export function AccordionItem({
             onToggle,
             value,
             type,
+            triggerId,
+            contentId,
           });
         }
         return child;
@@ -106,100 +101,74 @@ export function AccordionItem({
   );
 }
 
-/**
- * Accordion Trigger component
- */
 export function AccordionTrigger({
   isOpen,
   onToggle,
   value,
   type,
+  triggerId,
+  contentId,
   className,
   children,
   ...props
 }) {
-  const triggerId = useId();
-  const contentId = useId();
-
   return (
     <button
       type="button"
       id={triggerId}
-      aria-expanded={isOpen}
+      aria-expanded={Boolean(isOpen)}
       aria-controls={contentId}
+      data-state={isOpen ? "open" : "closed"}
       onClick={onToggle}
       className={cn(
-        "flex w-full items-center justify-between px-4 py-3 text-left font-medium transition-all",
-        "hover:bg-muted focus:outline-none focus:ring-0 focus:ring-offset-0",
+        "flex w-full items-center justify-between px-4 py-3.5 text-left text-sm font-medium text-foreground transition-colors",
+        "hover:bg-muted/50 focus-visible:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/40",
         "[&[data-state=open]>svg]:rotate-180",
         className
       )}
-      data-state={isOpen ? "open" : "closed"}
       {...props}
     >
-      {children}
-      <svg
-        className="h-4 w-4 shrink-0 transition-transform duration-200"
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="m6 9 6 6 6-6" />
-      </svg>
+      <span>{children}</span>
+      <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" />
     </button>
   );
 }
 
-/**
- * Accordion Content component
- */
 export function AccordionContent({
   isOpen,
   onToggle,
   value,
   type,
+  triggerId,
+  contentId,
   className,
   children,
   ...props
 }) {
-  const contentId = useId();
-
   return (
     <div
       id={contentId}
+      role="region"
+      aria-labelledby={triggerId}
+      data-state={isOpen ? "open" : "closed"}
       className={cn(
-        "overflow-hidden transition-all duration-200 ease-in-out",
-        isOpen ? "opacity-100" : "opacity-0"
+        "grid transition-[grid-template-rows,opacity] duration-200 ease-out",
+        isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
       )}
-      style={{
-        height: isOpen ? "auto" : "0px",
-      }}
       {...props}
     >
-      <div className={cn("px-4 pb-3 pt-0", className)}>{children}</div>
+      <div className="overflow-hidden">
+        <div
+          className={cn(
+            "px-4 pb-4 pt-0.5 text-sm leading-relaxed text-muted-foreground",
+            className
+          )}
+        >
+          {children}
+        </div>
+      </div>
     </div>
   );
 }
 
 export default Accordion;
-
-// Usage examples:
-// <Accordion type="single" defaultValue="item-1">
-//   <AccordionItem value="item-1">
-//     <AccordionTrigger>Is it accessible?</AccordionTrigger>
-//     <AccordionContent>Yes. It adheres to the WAI-ARIA design pattern.</AccordionContent>
-//   </AccordionItem>
-// </Accordion>
-//
-// <Accordion type="multiple">
-//   <AccordionItem value="item-1">
-//     <AccordionTrigger>Item 1</AccordionTrigger>
-//     <AccordionContent>Content 1</AccordionContent>
-//   </AccordionItem>
-// </Accordion>
