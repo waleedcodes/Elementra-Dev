@@ -1,13 +1,13 @@
 "use client";
 import React, { useState } from "react";
-import { cn } from "../../../lib/utils";
+import { cn } from "@/lib/utils";
 
 export const Switch = React.forwardRef(
   (
     {
       className,
-      checked = false,
-      defaultChecked,
+      checked,
+      defaultChecked = false,
       variant = "default",
       size = "md",
       disabled = false,
@@ -15,140 +15,119 @@ export const Switch = React.forwardRef(
       label,
       labelPosition = "right",
       onChange,
+      onCheckedChange,
       ...props
     },
     ref
   ) => {
-    const [isChecked, setIsChecked] = useState(
-      defaultChecked !== undefined ? defaultChecked : checked
-    );
+    const isControlled = checked !== undefined;
+    const [internalChecked, setInternalChecked] = useState(defaultChecked);
+    const actualChecked = isControlled ? checked : internalChecked;
 
     const handleChange = (event) => {
       if (disabled) return;
-
       const newChecked = event.target.checked;
-      setIsChecked(newChecked);
-
+      if (!isControlled) {
+        setInternalChecked(newChecked);
+      }
       onChange?.(event);
+      onCheckedChange?.(newChecked);
     };
 
     const variants = {
       default: {
-        base: "bg-gray-200 focus-visible:ring-gray-400",
-        active: "bg-gray-900",
+        base: "bg-muted border-border",
+        active: "bg-primary border-primary",
       },
       primary: {
-        base: "bg-blue-200 focus-visible:ring-blue-400",
-        active: "bg-blue-600",
+        base: "bg-muted border-border",
+        active: "bg-primary border-primary",
       },
       success: {
-        base: "bg-green-200 focus-visible:ring-green-400",
-        active: "bg-green-600",
+        base: "bg-muted border-border",
+        active: "bg-emerald-500 border-emerald-500",
       },
       warning: {
-        base: "bg-yellow-200 focus-visible:ring-yellow-400",
-        active: "bg-yellow-600",
+        base: "bg-muted border-border",
+        active: "bg-amber-500 border-amber-500",
       },
       danger: {
-        base: "bg-red-200 focus-visible:ring-red-400",
-        active: "bg-red-600",
+        base: "bg-muted border-border",
+        active: "bg-destructive border-destructive",
       },
       info: {
-        base: "bg-teal-200 focus-visible:ring-teal-400",
-        active: "bg-teal-600",
+        base: "bg-muted border-border",
+        active: "bg-sky-500 border-sky-500",
       },
       light: {
-        base: "bg-gray-100 focus-visible:ring-gray-300",
-        active: "bg-gray-500",
+        base: "bg-muted border-border",
+        active: "bg-foreground/80 border-foreground/80",
       },
       dark: {
-        base: "bg-gray-500 focus-visible:ring-gray-600",
-        active: "bg-gray-900",
+        base: "bg-muted border-border",
+        active: "bg-foreground border-foreground",
       },
     };
 
     const sizes = {
-      xs: {
-        switch: "h-3 w-6",
-        thumb: "h-2 w-2",
-        translate: "translate-x-2",
-      },
-      sm: {
-        switch: "h-4 w-7",
-        thumb: "h-3 w-3",
-        translate: "translate-x-3",
-      },
-      md: {
-        switch: "h-6 w-11",
-        thumb: "h-5 w-5",
-        translate: "translate-x-5",
-      },
-      lg: {
-        switch: "h-8 w-14",
-        thumb: "h-7 w-7",
-        translate: "translate-x-6",
-      },
-      xl: {
-        switch: "h-10 w-16",
-        thumb: "h-8 w-8",
-        translate: "translate-x-8",
-      },
+      xs: { switch: "h-4 w-7", thumb: "h-3 w-3", translate: "translate-x-3" },
+      sm: { switch: "h-5 w-9", thumb: "h-3.5 w-3.5", translate: "translate-x-4" },
+      md: { switch: "h-6 w-11", thumb: "h-4 w-4", translate: "translate-x-5" },
+      lg: { switch: "h-7 w-13", thumb: "h-5 w-5", translate: "translate-x-6" },
+      xl: { switch: "h-8 w-14", thumb: "h-6 w-6", translate: "translate-x-6" },
     };
 
     const animations = {
-      smooth: "transition-transform duration-200 ease-in-out",
-      bounce:
-        "transition-transform duration-200 ease-in-out motion-safe:animate-bounce-switch",
-      elastic: "transition-transform duration-300 ease-elastic",
+      smooth: "transition-transform duration-200 ease-out",
+      bounce: "transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
+      elastic: "transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
       none: "",
-      slide: "transition-transform duration-300 ease-in-out",
-      flip: "transition-transform duration-300 ease-flip",
+      slide: "transition-transform duration-250 ease-in-out",
+      flip: "transition-transform duration-250 ease-in-out",
     };
 
-    const actualChecked = isChecked;
+    const currentVariant = variants[variant] || variants.default;
+    const currentSize = sizes[size] || sizes.md;
 
     return (
       <label
         className={cn(
-          "flex items-center",
+          "inline-flex items-center gap-2.5",
           labelPosition === "left" && "flex-row-reverse",
-          disabled && "opacity-50 cursor-not-allowed",
+          disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
           className
         )}
       >
         <input
           type="checkbox"
-          className="sr-only"
+          role="switch"
+          aria-checked={actualChecked}
+          className="peer sr-only"
           checked={actualChecked}
           disabled={disabled}
           onChange={handleChange}
           {...props}
         />
-        <div
+        <span
           ref={ref}
           className={cn(
-            "relative inline-flex shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
-            disabled ? "cursor-not-allowed" : "cursor-pointer",
-            sizes[size].switch,
-            actualChecked ? variants[variant].active : variants[variant].base
+            "relative inline-flex shrink-0 items-center rounded-full border p-0.5 transition-colors duration-200",
+            "peer-focus-visible:ring-2 peer-focus-visible:ring-ring/40 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background",
+            currentSize.switch,
+            actualChecked ? currentVariant.active : currentVariant.base
           )}
         >
           <span
             className={cn(
-              "pointer-events-none inline-block transform rounded-full bg-white shadow-lg ring-0",
-              animations[animation],
-              sizes[size].thumb,
-              actualChecked ? sizes[size].translate : "translate-x-0"
+              "pointer-events-none inline-block rounded-full bg-background shadow-sm ring-0",
+              animations[animation] || animations.smooth,
+              currentSize.thumb,
+              actualChecked ? currentSize.translate : "translate-x-0"
             )}
           />
-        </div>
+        </span>
         {label && (
-          <span
-            className={cn(
-              "select-none text-sm font-medium",
-              labelPosition === "left" ? "mr-2" : "ml-2"
-            )}
-          >
+          <span className="select-none text-sm font-medium text-foreground">
             {label}
           </span>
         )}
@@ -156,5 +135,7 @@ export const Switch = React.forwardRef(
     );
   }
 );
+
+Switch.displayName = "Switch";
 
 export default Switch;
