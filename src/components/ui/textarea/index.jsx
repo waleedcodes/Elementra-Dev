@@ -1,34 +1,29 @@
+"use client";
 import React from "react";
 import { cn } from "@/lib/utils";
 
-/**
- * Textarea component
- * 
- * Props:
- * - size: sm | md | lg
- * - intent: default | success | error
- * - disabled: boolean
- * - resize: none | vertical | horizontal | both
- * - className: string
- */
 export function Textarea({
   size = "md",
   intent = "default",
   disabled = false,
   resize = "vertical",
+  maxLength,
   className,
   ...props
 }) {
   const sizeClasses = {
-    sm: "min-h-[60px] px-3 py-2 text-sm",
-    md: "min-h-[80px] px-3.5 py-2.5 text-sm",
-    lg: "min-h-[100px] px-4 py-3 text-base",
+    sm: "min-h-[64px] px-3 py-2 text-xs rounded-md",
+    md: "min-h-[88px] px-3.5 py-2.5 text-sm rounded-lg",
+    lg: "min-h-[112px] px-4 py-3 text-base rounded-lg",
   };
 
   const intentClasses = {
-    default: "border-input focus-visible:ring-ring",
-    success: "border-green-500/60 focus-visible:ring-green-500/30",
-    error: "border-red-500/60 focus-visible:ring-red-500/30",
+    default:
+      "border-input bg-background hover:border-foreground/25 focus-visible:border-ring focus-visible:ring-ring/20",
+    success:
+      "border-emerald-500/60 bg-background focus-visible:border-emerald-500 focus-visible:ring-emerald-500/20",
+    error:
+      "border-destructive/60 bg-background focus-visible:border-destructive focus-visible:ring-destructive/20",
   };
 
   const resizeClasses = {
@@ -39,25 +34,27 @@ export function Textarea({
   };
 
   return (
-    <textarea
-      disabled={disabled}
-      className={cn(
-        "flex w-full rounded-md border bg-background px-3 py-2 text-sm ring-offset-background",
-        "placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
-        "disabled:cursor-not-allowed disabled:opacity-50",
-        sizeClasses[size],
-        intentClasses[intent],
-        resizeClasses[resize],
-        className
-      )}
-      {...props}
-    />
+    <div className={cn("w-full", className)}>
+      <textarea
+        disabled={disabled}
+        maxLength={maxLength}
+        className={cn(
+          "flex w-full border text-foreground shadow-xs outline-none transition-colors duration-150",
+          "placeholder:text-muted-foreground/80 focus-visible:ring-2",
+          "disabled:cursor-not-allowed disabled:opacity-50",
+          sizeClasses[size] || sizeClasses.md,
+          intentClasses[intent] || intentClasses.default,
+          resizeClasses[resize] || resizeClasses.vertical
+        )}
+        {...props}
+      />
+      {typeof props.value === "string" && maxLength ? (
+        <div className="mt-1.5 text-right font-mono text-[11px] text-muted-foreground">
+          {props.value.length}/{maxLength}
+        </div>
+      ) : null}
+    </div>
   );
 }
 
 export default Textarea;
-
-// Usage examples:
-// <Textarea placeholder="Enter your message..." />
-// <Textarea size="lg" intent="error" placeholder="Error message" />
-// <Textarea resize="none" placeholder="No resize" />

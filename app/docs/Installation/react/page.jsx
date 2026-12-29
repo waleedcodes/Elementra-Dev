@@ -49,10 +49,10 @@ export default function ReactInstallationPage() {
 
         <DocStep
           number={2}
-          title="Install Tailwind CSS"
-          description="Add Tailwind CSS (v4 recommended) and Vite integration."
+          title="Install Tailwind CSS (v4.3)"
+          description="Add Tailwind CSS v4.3 and the Vite plugin for zero-config builds."
         >
-          <InstallCommand command="npm install tailwindcss @tailwindcss/vite" />
+          <InstallCommand command="npm install tailwindcss@latest @tailwindcss/vite@latest" />
         </DocStep>
 
         <DocStep

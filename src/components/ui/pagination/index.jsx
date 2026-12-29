@@ -1,12 +1,7 @@
 "use client";
 import React from "react";
-import { cn } from "../../../lib/utils";
 import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react";
-
-/**
- * Pagination — Navigation pagination with page numbers, prev/next buttons & ellipsis.
- * Supports both high-level declarative usage and composable sub-components.
- */
+import { cn } from "@/lib/utils";
 
 export function Pagination({
   currentPage,
@@ -17,7 +12,6 @@ export function Pagination({
   children,
   ...props
 }) {
-  // If children are provided, render as composable container
   if (children) {
     return (
       <nav
@@ -31,7 +25,6 @@ export function Pagination({
     );
   }
 
-  // Declarative mode
   const current = currentPage || 1;
   const total = totalPages || 1;
 
@@ -44,7 +37,6 @@ export function Pagination({
     const showRightEllipsis = rightSibling < total - 1;
 
     pages.push(1);
-
     if (showLeftEllipsis) {
       pages.push("...");
     } else if (total > 1 && leftSibling === 2) {
@@ -64,7 +56,6 @@ export function Pagination({
     if (total > 1 && !pages.includes(total)) {
       pages.push(total);
     }
-
     return pages;
   };
 
@@ -74,7 +65,7 @@ export function Pagination({
     <nav
       role="navigation"
       aria-label="pagination"
-      className={cn("flex items-center justify-center gap-1 select-none", className)}
+      className={cn("flex select-none items-center justify-center gap-1", className)}
       {...props}
     >
       <button
@@ -82,13 +73,13 @@ export function Pagination({
         disabled={current <= 1}
         onClick={() => onPageChange?.(current - 1)}
         className={cn(
-          "inline-flex items-center justify-center h-9 px-3 text-sm font-medium rounded-md transition-colors",
-          "border border-border bg-background hover:bg-muted text-foreground",
-          "disabled:opacity-40 disabled:cursor-not-allowed"
+          "inline-flex h-9 items-center justify-center gap-1 rounded-lg border border-border bg-background px-3 text-sm font-medium text-foreground transition-colors",
+          "hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+          "disabled:cursor-not-allowed disabled:opacity-40"
         )}
       >
-        <ChevronLeft className="h-4 w-4 mr-1" />
-        Previous
+        <ChevronLeft className="h-4 w-4" />
+        <span>Previous</span>
       </button>
 
       {pages.map((page, idx) => {
@@ -96,9 +87,9 @@ export function Pagination({
           return (
             <span
               key={`ellipsis-${idx}`}
-              className="inline-flex items-center justify-center h-9 w-9 text-sm text-muted-foreground"
+              className="inline-flex h-9 w-9 items-center justify-center text-muted-foreground"
             >
-              •••
+              <MoreHorizontal className="h-4 w-4" />
             </span>
           );
         }
@@ -111,10 +102,11 @@ export function Pagination({
             aria-current={isCurrent ? "page" : undefined}
             onClick={() => onPageChange?.(page)}
             className={cn(
-              "inline-flex items-center justify-center h-9 w-9 text-sm font-medium rounded-md transition-colors",
+              "inline-flex h-9 w-9 items-center justify-center rounded-lg text-sm font-medium transition-colors",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
               isCurrent
-                ? "bg-primary text-primary-foreground shadow-sm"
-                : "border border-border bg-background hover:bg-muted text-foreground"
+                ? "border border-primary/35 bg-primary/10 text-primary"
+                : "border border-transparent bg-transparent text-muted-foreground hover:border-border hover:bg-muted hover:text-foreground"
             )}
           >
             {page}
@@ -127,25 +119,20 @@ export function Pagination({
         disabled={current >= total}
         onClick={() => onPageChange?.(current + 1)}
         className={cn(
-          "inline-flex items-center justify-center h-9 px-3 text-sm font-medium rounded-md transition-colors",
-          "border border-border bg-background hover:bg-muted text-foreground",
-          "disabled:opacity-40 disabled:cursor-not-allowed"
+          "inline-flex h-9 items-center justify-center gap-1 rounded-lg border border-border bg-background px-3 text-sm font-medium text-foreground transition-colors",
+          "hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+          "disabled:cursor-not-allowed disabled:opacity-40"
         )}
       >
-        Next
-        <ChevronRight className="h-4 w-4 ml-1" />
+        <span>Next</span>
+        <ChevronRight className="h-4 w-4" />
       </button>
     </nav>
   );
 }
 
 export function PaginationContent({ className, ...props }) {
-  return (
-    <ul
-      className={cn("flex flex-row items-center gap-1", className)}
-      {...props}
-    />
-  );
+  return <ul className={cn("flex flex-row items-center gap-1", className)} {...props} />;
 }
 
 export function PaginationItem({ className, ...props }) {
@@ -158,11 +145,11 @@ export function PaginationLink({ className, isActive, size = "icon", children, .
       type="button"
       aria-current={isActive ? "page" : undefined}
       className={cn(
-        "inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-        size === "icon" ? "h-9 w-9" : "h-9 px-4 py-2",
+        "inline-flex items-center justify-center rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+        size === "icon" ? "h-9 w-9" : "h-9 px-3.5 py-2",
         isActive
-          ? "bg-primary text-primary-foreground shadow-sm"
-          : "border border-border bg-background hover:bg-muted hover:text-foreground text-muted-foreground",
+          ? "border border-primary/35 bg-primary/10 text-primary"
+          : "border border-transparent text-muted-foreground hover:border-border hover:bg-muted hover:text-foreground",
         className
       )}
       {...props}
@@ -179,7 +166,7 @@ export function PaginationPrevious({ className, disabled, ...props }) {
       disabled={disabled}
       aria-label="Go to previous page"
       className={cn(
-        "inline-flex items-center justify-center gap-1 rounded-md text-sm font-medium transition-colors h-9 px-3 border border-border bg-background hover:bg-muted text-foreground disabled:opacity-40 disabled:cursor-not-allowed",
+        "inline-flex h-9 items-center justify-center gap-1 rounded-lg border border-border bg-background px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:cursor-not-allowed disabled:opacity-40",
         className
       )}
       {...props}
@@ -197,7 +184,7 @@ export function PaginationNext({ className, disabled, ...props }) {
       disabled={disabled}
       aria-label="Go to next page"
       className={cn(
-        "inline-flex items-center justify-center gap-1 rounded-md text-sm font-medium transition-colors h-9 px-3 border border-border bg-background hover:bg-muted text-foreground disabled:opacity-40 disabled:cursor-not-allowed",
+        "inline-flex h-9 items-center justify-center gap-1 rounded-lg border border-border bg-background px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:cursor-not-allowed disabled:opacity-40",
         className
       )}
       {...props}

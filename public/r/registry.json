@@ -10,6 +10,7 @@
       "description": "Accordion component from Elementra UI.",
       "dependencies": [
         "clsx",
+        "lucide-react",
         "tailwind-merge"
       ],
       "files": [
@@ -207,6 +208,7 @@
       "description": "Breadcrumb component from Elementra UI.",
       "dependencies": [
         "clsx",
+        "lucide-react",
         "tailwind-merge"
       ],
       "files": [
@@ -305,6 +307,7 @@
       "description": "Checkbox component from Elementra UI.",
       "dependencies": [
         "clsx",
+        "lucide-react",
         "tailwind-merge"
       ],
       "files": [
@@ -405,6 +408,7 @@
       "description": "Combobox component from Elementra UI.",
       "dependencies": [
         "clsx",
+        "lucide-react",
         "tailwind-merge"
       ],
       "files": [
@@ -520,6 +524,7 @@
       "description": "Date Picker component from Elementra UI.",
       "dependencies": [
         "clsx",
+        "lucide-react",
         "tailwind-merge"
       ],
       "files": [
@@ -684,6 +689,7 @@
       "description": "Input component from Elementra UI.",
       "dependencies": [
         "clsx",
+        "lucide-react",
         "tailwind-merge"
       ],
       "files": [
@@ -1342,6 +1348,7 @@
       "description": "Toast component from Elementra UI.",
       "dependencies": [
         "clsx",
+        "lucide-react",
         "tailwind-merge"
       ],
       "files": [

@@ -9,7 +9,6 @@ export function Providers({ children }) {
       defaultTheme="system"
       enableSystem={true}
       disableTransitionOnChange
-      suppressHydrationWarning
     >
       {children}
     </ThemeProvider>

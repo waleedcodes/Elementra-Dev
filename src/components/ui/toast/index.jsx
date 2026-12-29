@@ -6,9 +6,9 @@ import React, {
   createContext,
   useContext,
 } from "react";
-import { cn } from "../../../lib/utils";
+import { X } from "lucide-react";
+import { cn } from "@/lib/utils";
 
-// Create the context outside of the provider component
 const ToastContext = createContext({
   toasts: [],
   addToast: () => {},
@@ -18,16 +18,20 @@ const ToastContext = createContext({
 const ToastProvider = ({ children }) => {
   const [toasts, setToasts] = useState([]);
 
+  const removeToast = (id) => {
+    setToasts((prev) => prev.filter((toast) => toast.id !== id));
+  };
+
   const addToast = (message, options = {}) => {
     const id = Math.random().toString(36).substring(2, 9);
     const toast = {
       id,
       message,
       ...options,
-      duration: options.duration || 5000,
+      duration: options.duration ?? 4500,
       variant: options.variant || "default",
       position: options.position || "bottom-right",
-      progressValue: 0, // Initialize progressValue
+      progressValue: 0,
     };
 
     setToasts((prev) => [...prev, toast]);
@@ -38,22 +42,13 @@ const ToastProvider = ({ children }) => {
       }, toast.duration);
     }
 
-    // Animate progressValue
-    const animateProgress = (toastId) => {
-      setTimeout(() => {
-        setToasts((prev) =>
-          prev.map((t) => (t.id === toastId ? { ...t, progressValue: 100 } : t))
-        );
-      }, 300);
-    };
-
-    animateProgress(id); // Start the animation
+    setTimeout(() => {
+      setToasts((prev) =>
+        prev.map((t) => (t.id === id ? { ...t, progressValue: 100 } : t))
+      );
+    }, 50);
 
     return id;
-  };
-
-  const removeToast = (id) => {
-    setToasts((prev) => prev.filter((toast) => toast.id !== id));
   };
 
   return (
@@ -65,7 +60,6 @@ const ToastProvider = ({ children }) => {
 };
 
 const ToastContainer = ({ toasts, removeToast }) => {
-  // Group toasts by position
   const groupedToasts = toasts.reduce((acc, toast) => {
     const position = toast.position || "bottom-right";
     if (!acc[position]) acc[position] = [];
@@ -88,8 +82,8 @@ const ToastContainer = ({ toasts, removeToast }) => {
         <div
           key={position}
           className={cn(
-            "fixed z-50 flex flex-col p-4 gap-2 max-w-md w-full",
-            positionClasses[position]
+            "fixed z-50 flex w-full max-w-sm flex-col gap-2 p-4",
+            positionClasses[position] || positionClasses["bottom-right"]
           )}
         >
           {positionToasts.map((toast) => (
@@ -110,10 +104,7 @@ const Toast = ({ toast, onClose }) => {
   const timerRef = useRef(null);
 
   useEffect(() => {
-    const enterTimer = setTimeout(() => {
-      setIsVisible(true);
-    }, 10);
-
+    const enterTimer = setTimeout(() => setIsVisible(true), 10);
     return () => clearTimeout(enterTimer);
   }, []);
 
@@ -129,74 +120,68 @@ const Toast = ({ toast, onClose }) => {
 
   const handleMouseLeave = () => {
     if (toast.duration !== Infinity) {
-      timerRef.current = setTimeout(() => {
-        onClose();
-      }, 1000);
+      timerRef.current = setTimeout(() => onClose(), 1000);
     }
   };
 
   const variants = {
-    default: "bg-white border-gray-200 text-gray-900",
-    destructive: "bg-red-50 border-red-500/50 text-red-900",
-    warning: "bg-yellow-50 border-yellow-500/50 text-yellow-900",
-    info: "bg-blue-50 border-blue-500/50 text-blue-900",
-    success: "bg-green-50 border-green-500/50 text-green-900",
+    default: "border-border bg-card/95 text-card-foreground",
+    destructive:
+      "border-destructive/35 bg-card/95 text-destructive dark:text-red-300",
+    warning:
+      "border-amber-500/35 bg-card/95 text-amber-800 dark:text-amber-300",
+    info:
+      "border-sky-500/35 bg-card/95 text-sky-800 dark:text-sky-300",
+    success:
+      "border-emerald-500/35 bg-card/95 text-emerald-800 dark:text-emerald-300",
+  };
+
+  const barColors = {
+    destructive: "bg-destructive",
+    warning: "bg-amber-500",
+    info: "bg-sky-500",
+    success: "bg-emerald-500",
+    default: "bg-primary",
   };
 
   return (
     <div
       role="alert"
       className={cn(
-        "relative rounded-lg border shadow-lg p-4 transition-all duration-300 flex items-start",
-        variants[toast.variant],
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+        "relative flex items-start overflow-hidden rounded-xl border p-4 shadow-xl backdrop-blur-md transition-all duration-200",
+        variants[toast.variant] || variants.default,
+        isVisible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
       )}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
       {toast.icon && (
-        <div className="mr-3 flex-shrink-0 text-lg">{toast.icon}</div>
+        <div className="mr-3 mt-0.5 shrink-0 text-base">{toast.icon}</div>
       )}
-      <div className="flex-1">
+      <div className="flex-1 min-w-0">
         {toast.title && <ToastTitle>{toast.title}</ToastTitle>}
         <ToastDescription>{toast.message}</ToastDescription>
       </div>
       {toast.dismissible !== false && (
         <button
+          type="button"
           onClick={onClose}
-          className="ml-4 flex-shrink-0 text-gray-400 hover:text-gray-900"
+          className="ml-3 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           aria-label="Close"
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-5 w-5"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
+          <X className="h-3.5 w-3.5" />
         </button>
       )}
       {toast.progress && (
-        <div className="absolute bottom-0 left-0 right-0 h-1 bg-gray-200 rounded-b-lg">
+        <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-muted">
           <div
-            className={cn("h-full rounded-b-lg transition-all duration-300", {
-              "bg-red-500": toast.variant === "destructive",
-              "bg-yellow-500": toast.variant === "warning",
-              "bg-blue-500": toast.variant === "info",
-              "bg-green-500": toast.variant === "success",
-              "bg-gray-500": toast.variant === "default",
-            })}
+            className={cn(
+              "h-full transition-all ease-linear",
+              barColors[toast.variant] || barColors.default
+            )}
             style={{
-              width: `${
-                100 -
-                (toast.progressValue !== undefined ? toast.progressValue : 0)
-              }%`,
+              width: `${100 - (toast.progressValue ?? 0)}%`,
+              transitionDuration: `${toast.duration}ms`,
             }}
           />
         </div>
@@ -207,7 +192,11 @@ const Toast = ({ toast, onClose }) => {
 
 const ToastTitle = React.forwardRef(
   ({ className, children, ...props }, ref) => (
-    <div ref={ref} className={cn("font-medium text-sm", className)} {...props}>
+    <div
+      ref={ref}
+      className={cn("text-sm font-medium text-foreground", className)}
+      {...props}
+    >
       {children}
     </div>
   )
@@ -215,13 +204,16 @@ const ToastTitle = React.forwardRef(
 
 const ToastDescription = React.forwardRef(
   ({ className, children, ...props }, ref) => (
-    <div ref={ref} className={cn("text-sm mt-1", className)} {...props}>
+    <div
+      ref={ref}
+      className={cn("mt-0.5 text-xs text-muted-foreground", className)}
+      {...props}
+    >
       {children}
     </div>
   )
 );
 
-// Custom hook to use the toast context
 const useToast = () => {
   const context = useContext(ToastContext);
   if (!context) {

@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { cn } from "@/lib/utils";
 import { ChevronDown, Check } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export const Select = React.forwardRef(
   (
@@ -13,43 +13,50 @@ export const Select = React.forwardRef(
       defaultValue,
       value: controlledValue,
       onChange,
+      onValueChange,
       disabled = false,
       ...props
     },
     ref
   ) => {
     const [isOpen, setIsOpen] = useState(false);
-    const [internalValue, setInternalValue] = useState(defaultValue || null);
+    const [internalValue, setInternalValue] = useState(defaultValue ?? null);
     const selectRef = useRef(null);
 
-    const selectedValue = controlledValue !== undefined ? controlledValue : internalValue;
+    const selectedValue =
+      controlledValue !== undefined ? controlledValue : internalValue;
 
-    // Extract options from children
     const options = React.Children.toArray(children)
       .filter(
         (child) =>
           React.isValidElement(child) &&
-          (child.type === SelectOption || child.type?.displayName === "SelectOption")
+          (child.type === SelectOption ||
+            child.type?.displayName === "SelectOption")
       )
       .map((child) => {
-        const { value, children, icon: Icon } = child.props;
-        return { value, label: children, icon: Icon };
+        const { value, children: label, icon: Icon } = child.props;
+        return { value, label, icon: Icon };
       });
 
     const selectedOption = options.find((opt) => opt.value === selectedValue);
 
     useEffect(() => {
+      if (!isOpen) return;
       const handleClickOutside = (event) => {
         if (selectRef.current && !selectRef.current.contains(event.target)) {
           setIsOpen(false);
         }
       };
-
+      const handleKeyDown = (event) => {
+        if (event.key === "Escape") setIsOpen(false);
+      };
       document.addEventListener("mousedown", handleClickOutside);
+      document.addEventListener("keydown", handleKeyDown);
       return () => {
         document.removeEventListener("mousedown", handleClickOutside);
+        document.removeEventListener("keydown", handleKeyDown);
       };
-    }, []);
+    }, [isOpen]);
 
     const handleOptionSelect = (option) => {
       if (controlledValue === undefined) {
@@ -57,6 +64,7 @@ export const Select = React.forwardRef(
       }
       setIsOpen(false);
       onChange?.(option.value);
+      onValueChange?.(option.value);
     };
 
     return (
@@ -64,47 +72,64 @@ export const Select = React.forwardRef(
         <button
           type="button"
           ref={ref}
+          aria-haspopup="listbox"
+          aria-expanded={isOpen}
           className={cn(
-            "flex h-10 w-full items-center justify-between rounded-xl border border-border bg-card px-3.5 py-2 text-sm text-foreground shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-50 hover:border-primary/40",
-            isOpen && "border-primary ring-2 ring-primary/20"
+            "flex h-9 w-full items-center justify-between rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground shadow-xs transition-colors",
+            "hover:border-foreground/25 focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/25",
+            "disabled:cursor-not-allowed disabled:opacity-50",
+            isOpen && "border-ring ring-2 ring-ring/25"
           )}
-          onClick={() => !disabled && setIsOpen(!isOpen)}
+          onClick={() => !disabled && setIsOpen((v) => !v)}
           disabled={disabled}
           {...props}
         >
-          <span className={cn("truncate flex items-center gap-2", !selectedOption && "text-muted-foreground")}>
-            {selectedOption?.icon && <selectedOption.icon className="h-4 w-4 text-primary" />}
+          <span
+            className={cn(
+              "flex items-center gap-2 truncate",
+              !selectedOption && "text-muted-foreground"
+            )}
+          >
+            {selectedOption?.icon && (
+              <selectedOption.icon className="h-4 w-4 text-muted-foreground" />
+            )}
             {selectedOption ? selectedOption.label : placeholder}
           </span>
           <ChevronDown
             className={cn(
-              "ml-2 h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200",
-              isOpen && "rotate-180 text-primary"
+              "ml-2 h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-150",
+              isOpen && "rotate-180 text-foreground"
             )}
           />
         </button>
 
         {isOpen && (
-          <div className="absolute z-50 mt-1.5 w-full rounded-2xl border border-border bg-card/95 p-1.5 shadow-2xl backdrop-blur-md max-h-60 overflow-y-auto animate-in fade-in-0 zoom-in-95">
-            <ul className="space-y-0.5">
+          <div className="absolute z-50 mt-1.5 max-h-60 w-full overflow-y-auto rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-lg animate-in fade-in-0 zoom-in-95 duration-150">
+            <ul role="listbox" className="space-y-0.5">
               {options.map((option, index) => {
                 const isSelected = selectedOption?.value === option.value;
                 return (
                   <li
-                    key={index}
+                    key={option.value ?? index}
+                    role="option"
+                    aria-selected={isSelected}
                     className={cn(
-                      "flex items-center justify-between px-3 py-2 text-sm rounded-xl cursor-pointer transition-colors text-foreground",
+                      "flex cursor-pointer items-center justify-between rounded-md px-2.5 py-1.5 text-sm transition-colors",
                       isSelected
-                        ? "bg-primary text-primary-foreground font-semibold"
-                        : "hover:bg-muted text-foreground"
+                        ? "bg-muted font-medium text-foreground"
+                        : "text-muted-foreground hover:bg-muted/70 hover:text-foreground"
                     )}
                     onClick={() => handleOptionSelect(option)}
                   >
                     <span className="flex items-center gap-2 truncate">
-                      {option.icon && <option.icon className={cn("h-4 w-4", isSelected ? "text-primary-foreground" : "text-primary")} />}
+                      {option.icon && (
+                        <option.icon className="h-4 w-4 shrink-0" />
+                      )}
                       {option.label}
                     </span>
-                    {isSelected && <Check className="h-4 w-4 shrink-0" />}
+                    {isSelected && (
+                      <Check className="h-4 w-4 shrink-0 text-primary" />
+                    )}
                   </li>
                 );
               })}
@@ -116,11 +141,10 @@ export const Select = React.forwardRef(
   }
 );
 
-export const SelectOption = ({ value, children, icon }) => {
-  return null;
-};
+export const SelectOption = () => null;
 
 Select.displayName = "Select";
 SelectOption.displayName = "SelectOption";
 
 export { SelectOption as Option };
+export default Select;

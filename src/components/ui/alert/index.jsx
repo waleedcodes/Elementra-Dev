@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import { cn } from "../../../lib/utils";
+import { cn } from "@/lib/utils";
 
 const Alert = React.forwardRef(
   (
@@ -14,19 +14,24 @@ const Alert = React.forwardRef(
     }, []);
 
     const variants = {
-      default: "border-gray-200 bg-gray-50 text-gray-900",
-      destructive: "border-red-500/50 bg-red-50 text-red-900",
-      warning: "border-yellow-500/50 bg-yellow-50 text-yellow-900",
-      info: "border-blue-500/50 bg-blue-50 text-blue-900",
-      success: "border-green-500/50 bg-green-50 text-green-900",
+      default:
+        "border-border bg-card text-card-foreground",
+      destructive:
+        "border-destructive/35 bg-destructive/8 text-destructive dark:bg-destructive/12 dark:text-red-300 [&>svg]:text-destructive",
+      warning:
+        "border-amber-500/35 bg-amber-500/10 text-amber-900 dark:text-amber-200 [&>svg]:text-amber-500",
+      info:
+        "border-sky-500/35 bg-sky-500/10 text-sky-900 dark:text-sky-200 [&>svg]:text-sky-500",
+      success:
+        "border-emerald-500/35 bg-emerald-500/10 text-emerald-900 dark:text-emerald-200 [&>svg]:text-emerald-500",
     };
 
     const animations = {
       none: "",
-      fade: "animate-fade-in",
-      shake: "animate-shake",
-      bounce: "animate-bounce-soft",
-      slideUp: "animate-slide-up",
+      fade: "animate-in fade-in duration-300",
+      shake: "animate-in fade-in duration-200",
+      bounce: "animate-in zoom-in-95 duration-200",
+      slideUp: "animate-in slide-in-from-bottom-2 fade-in duration-300",
     };
 
     return (
@@ -34,10 +39,11 @@ const Alert = React.forwardRef(
         ref={ref}
         role="alert"
         className={cn(
-          "relative w-full rounded-lg border p-4 transition-all duration-300",
-          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4",
-          variants[variant],
-          animations[animation],
+          "relative w-full rounded-xl border p-4 text-sm transition-all duration-200",
+          "[&>svg~*]:pl-7 [&>svg+div]:translate-y-[-2px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4",
+          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-1.5",
+          variants[variant] || variants.default,
+          animations[animation] || "",
           className
         )}
         {...props}
@@ -53,7 +59,7 @@ const AlertTitle = React.forwardRef(
     <h5
       ref={ref}
       className={cn(
-        "mb-1 font-medium leading-none tracking-tight animate-fade-in-fast",
+        "mb-1 font-medium leading-none tracking-tight text-foreground",
         className
       )}
       {...props}
@@ -68,7 +74,7 @@ const AlertDescription = React.forwardRef(
     <div
       ref={ref}
       className={cn(
-        "text-sm [&_p]:leading-relaxed animate-fade-in-delayed",
+        "text-sm text-muted-foreground [&_p]:leading-relaxed",
         className
       )}
       {...props}
@@ -83,3 +89,4 @@ AlertTitle.displayName = "AlertTitle";
 AlertDescription.displayName = "AlertDescription";
 
 export { Alert, AlertTitle, AlertDescription };
+export default Alert;

@@ -19,34 +19,35 @@ export const Progress = React.forwardRef(
     },
     ref
   ) => {
-    const percentage = Math.min(Math.max(0, (value / max) * 100), 100);
+    const safeMax = Math.max(1, max);
+    const percentage = Math.min(Math.max(0, (value / safeMax) * 100), 100);
 
-    const variants = {
+    const trackVariants = {
       default: "bg-muted",
-      primary: "bg-blue-500/20",
-      secondary: "bg-purple-500/20",
-      success: "bg-emerald-500/20",
-      warning: "bg-amber-500/20",
-      danger: "bg-red-500/20",
-      info: "bg-cyan-500/20",
+      primary: "bg-primary/15",
+      secondary: "bg-muted",
+      success: "bg-emerald-500/15",
+      warning: "bg-amber-500/15",
+      danger: "bg-destructive/15",
+      info: "bg-sky-500/15",
     };
 
     const fillVariants = {
       default: "bg-primary",
-      primary: "bg-blue-600 dark:bg-blue-500",
-      secondary: "bg-purple-600 dark:bg-purple-500",
-      success: "bg-emerald-600 dark:bg-emerald-500",
-      warning: "bg-amber-600 dark:bg-amber-500",
-      danger: "bg-red-600 dark:bg-red-500",
-      info: "bg-cyan-600 dark:bg-cyan-500",
+      primary: "bg-primary",
+      secondary: "bg-foreground/70",
+      success: "bg-emerald-500",
+      warning: "bg-amber-500",
+      danger: "bg-destructive",
+      info: "bg-sky-500",
     };
 
     const sizes = {
-      xs: "h-1.5",
-      sm: "h-2.5",
-      md: "h-3.5",
-      lg: "h-5",
-      xl: "h-7",
+      xs: "h-1",
+      sm: "h-1.5",
+      md: "h-2",
+      lg: "h-3",
+      xl: "h-4",
     };
 
     const roundedVariants = {
@@ -59,32 +60,36 @@ export const Progress = React.forwardRef(
       none: "",
       pulse: "animate-pulse",
       shimmer: "animate-pulse",
-      glow: "shadow-[0_0_12px_rgba(59,130,246,0.5)]",
+      glow: "shadow-[0_0_10px_hsl(var(--primary)/0.45)]",
     };
 
     return (
       <div className={cn("w-full space-y-1.5", className)} {...props}>
         <div
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={safeMax}
+          aria-valuenow={Math.round(value)}
           className={cn(
-            "w-full overflow-hidden p-0.5 border border-border/40",
-            variants[variant],
-            sizes[size],
-            roundedVariants[rounded]
+            "w-full overflow-hidden",
+            trackVariants[variant] || trackVariants.default,
+            sizes[size] || sizes.md,
+            roundedVariants[rounded] || roundedVariants.default
           )}
         >
           <div
             ref={ref}
             className={cn(
-              "h-full transition-all duration-500 ease-out shadow-sm",
-              fillVariants[variant],
-              animations[animation],
-              roundedVariants[rounded]
+              "h-full transition-[width] duration-500 ease-out",
+              fillVariants[variant] || fillVariants.default,
+              animations[animation] || "",
+              roundedVariants[rounded] || roundedVariants.default
             )}
             style={{ width: `${percentage}%` }}
           />
         </div>
         {showValue && (
-          <div className="text-xs font-mono font-bold text-right text-muted-foreground">
+          <div className="text-right font-mono text-[11px] font-medium text-muted-foreground">
             {Math.round(percentage)}%
           </div>
         )}

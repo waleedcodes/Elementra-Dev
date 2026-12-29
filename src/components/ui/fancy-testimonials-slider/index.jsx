@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import Image from "next/image";
 import { Transition } from "@headlessui/react";
-import { cn } from "../../../lib/utils";
+import { cn } from "@/lib/utils";
 
 // Available color theme options
 const colorVariants = {
@@ -53,22 +52,22 @@ const colorVariants = {
     inactiveDivider: "text-red-300",
   },
   gray: {
-    gradient: "from-gray-500/25 via-gray-500/5 to-gray-500/0",
-    ring: "ring-gray-300 dark:ring-gray-600",
-    text: "text-gray-900",
-    activeButton: "bg-gray-500 text-white shadow-gray-950/10",
-    inactiveButton: "bg-white text-gray-900 hover:bg-gray-100",
-    activeDivider: "text-gray-200",
-    inactiveDivider: "text-gray-300",
+    gradient: "from-muted-foreground/20 via-muted-foreground/5 to-transparent",
+    ring: "ring-border",
+    text: "text-foreground",
+    activeButton: "bg-foreground text-background shadow-sm",
+    inactiveButton: "border border-border bg-card text-foreground hover:bg-muted",
+    activeDivider: "text-background/60",
+    inactiveDivider: "text-muted-foreground",
   },
   black: {
-    gradient: "from-gray-700/25 via-gray-700/5 to-gray-700/0",
-    ring: "ring-gray-500 dark:ring-gray-400",
-    text: "text-gray-900",
-    activeButton: "bg-black text-white shadow-black/10",
-    inactiveButton: "bg-white text-gray-900 hover:bg-gray-100",
-    activeDivider: "text-gray-300",
-    inactiveDivider: "text-gray-400",
+    gradient: "from-primary/20 via-primary/5 to-transparent",
+    ring: "ring-primary/40",
+    text: "text-foreground",
+    activeButton: "bg-primary text-primary-foreground shadow-sm",
+    inactiveButton: "border border-border bg-card text-foreground hover:bg-muted",
+    activeDivider: "text-primary-foreground/60",
+    inactiveDivider: "text-muted-foreground",
   },
 };
 
@@ -424,11 +423,8 @@ const FancyTestimonialsSlider = React.forwardRef(
 
     const customInactiveButtonStyle = isCustomColor
       ? {
-          backgroundColor: "#FFFFFF",
+          backgroundColor: "hsl(var(--card))",
           color: colors.customColors.darker,
-          "&:hover": {
-            backgroundColor: `${colors.customColors.evenLighter}`,
-          },
         }
       : {};
 
@@ -469,23 +465,10 @@ const FancyTestimonialsSlider = React.forwardRef(
               !isCustomColor &&
                 "before:bg-gradient-to-b before:" + colors.gradient
             )}
-            style={
-              isCustomColor
-                ? {
-                    "&::before": customGradientStyle,
-                  }
-                : {}
-            }
+            style={isCustomColor ? customGradientStyle : undefined}
           >
             <div
-              className="h-32 [mask-image:_linear-gradient(0deg,transparent,theme(colors.white)_20%,theme(colors.white))]"
-              style={
-                isCustomColor
-                  ? {
-                      "--before-background": customGradientStyle.background,
-                    }
-                  : {}
-              }
+              className="h-32 [mask-image:_linear-gradient(0deg,transparent,white_20%,white)]"
             >
               {testimonials.map((testimonial, index) => (
                 <Transition
@@ -501,12 +484,13 @@ const FancyTestimonialsSlider = React.forwardRef(
                   leaveTo={animations.image.leaveTo}
                   beforeEnter={() => heightFix()}
                 >
-                  <Image
-                    className="relative left-1/2 top-11 -translate-x-1/2 rounded-full"
+                  <img
+                    className="relative left-1/2 top-11 -translate-x-1/2 rounded-full object-cover"
                     src={testimonial.img}
                     width={sizeVariant.imageSize.width}
                     height={sizeVariant.imageSize.height}
                     alt={testimonial.name}
+                    loading="lazy"
                   />
                 </Transition>
               ))}

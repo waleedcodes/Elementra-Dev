@@ -1,20 +1,7 @@
+"use client";
 import React, { useId } from "react";
 import { cn } from "@/lib/utils";
 
-/**
- * Radio component with modern styling and accessibility
- * 
- * Props:
- * - value: string
- * - checked: boolean
- * - onChange: (value: string) => void
- * - disabled: boolean
- * - size: sm | md | lg
- * - variant: default | destructive
- * - label: string (optional label)
- * - description: string (optional description)
- * - className: string
- */
 export function Radio({
   value,
   checked = false,
@@ -33,75 +20,74 @@ export function Radio({
 
   const sizeClasses = {
     sm: "h-4 w-4",
-    md: "h-5 w-5",
-    lg: "h-6 w-6",
+    md: "h-[18px] w-[18px]",
+    lg: "h-5 w-5",
   };
 
-  const variantClasses = {
-    default: "border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground",
-    destructive: "border-destructive data-[state=checked]:bg-destructive data-[state=checked]:text-destructive-foreground",
+  const dotSizes = {
+    sm: "h-1.5 w-1.5",
+    md: "h-2 w-2",
+    lg: "h-2.5 w-2.5",
   };
 
-  const handleChange = (e) => {
+  const activeColors = {
+    default: "border-primary text-primary",
+    destructive: "border-destructive text-destructive",
+  };
+
+  const handleChange = () => {
     if (disabled) return;
     onChange?.(value);
   };
 
   const radio = (
-    <div className="relative">
+    <span className="relative inline-flex shrink-0 items-center justify-center">
       <input
         type="radio"
         id={inputId}
         value={value}
-        checked={checked}
+        checked={Boolean(checked)}
         onChange={handleChange}
         disabled={disabled}
         className="peer sr-only"
         {...props}
       />
-      <div
-        className={cn(
-          "peer flex items-center justify-center rounded-full border-2 transition-colors",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-          "disabled:cursor-not-allowed disabled:opacity-50",
-          sizeClasses[size],
-          variantClasses[variant],
-          checked && "data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
-        )}
+      <label
+        htmlFor={inputId}
         data-state={checked ? "checked" : "unchecked"}
+        className={cn(
+          "flex items-center justify-center rounded-full border bg-background transition-all duration-150",
+          "peer-focus-visible:ring-2 peer-focus-visible:ring-ring/40 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background",
+          disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer hover:border-foreground/40",
+          sizeClasses[size] || sizeClasses.md,
+          checked ? activeColors[variant] || activeColors.default : "border-input"
+        )}
       >
         {checked && (
-          <div
-            className={cn(
-              "rounded-full bg-current",
-              size === "sm" && "h-2 w-2",
-              size === "md" && "h-2.5 w-2.5",
-              size === "lg" && "h-3 w-3"
-            )}
-          />
+          <span className={cn("rounded-full bg-current", dotSizes[size] || dotSizes.md)} />
         )}
-      </div>
-    </div>
+      </label>
+    </span>
   );
 
   if (label || description) {
     return (
-      <div className={cn("flex items-start space-x-3", className)}>
-        {radio}
-        <div className="grid gap-1.5 leading-none">
+      <div className={cn("flex items-start gap-2.5", disabled && "opacity-60", className)}>
+        <div className="pt-0.5">{radio}</div>
+        <div className="grid gap-1 leading-none">
           {label && (
             <label
               htmlFor={inputId}
               className={cn(
-                "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
-                "cursor-pointer"
+                "text-sm font-medium leading-none text-foreground",
+                disabled ? "cursor-not-allowed" : "cursor-pointer"
               )}
             >
               {label}
             </label>
           )}
           {description && (
-            <p className="text-xs text-muted-foreground">{description}</p>
+            <p className="text-xs leading-relaxed text-muted-foreground">{description}</p>
           )}
         </div>
       </div>
@@ -111,27 +97,24 @@ export function Radio({
   return <div className={cn("inline-flex", className)}>{radio}</div>;
 }
 
-/**
- * Radio Group component for managing multiple radio buttons
- */
 export function RadioGroup({
   value,
   onChange,
+  onValueChange,
   children,
   className,
   ...props
 }) {
   return (
-    <div
-      role="radiogroup"
-      className={cn("space-y-2", className)}
-      {...props}
-    >
+    <div role="radiogroup" className={cn("space-y-2.5", className)} {...props}>
       {React.Children.map(children, (child) => {
         if (React.isValidElement(child)) {
           return React.cloneElement(child, {
             checked: child.props.value === value,
-            onChange: () => onChange?.(child.props.value),
+            onChange: () => {
+              onChange?.(child.props.value);
+              onValueChange?.(child.props.value);
+            },
           });
         }
         return child;
@@ -141,12 +124,3 @@ export function RadioGroup({
 }
 
 export default Radio;
-
-// Usage examples:
-// <Radio value="option1" checked={selected === "option1"} onChange={setSelected} label="Option 1" />
-// 
-// <RadioGroup value={selected} onChange={setSelected}>
-//   <Radio value="option1" label="Option 1" />
-//   <Radio value="option2" label="Option 2" />
-//   <Radio value="option3" label="Option 3" />
-// </RadioGroup>
