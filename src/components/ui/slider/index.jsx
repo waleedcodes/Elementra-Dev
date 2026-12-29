@@ -2,19 +2,10 @@
 import React, { useId } from "react";
 import { cn } from "@/lib/utils";
 
-/**
- * Slider component for range inputs
- * 
- * Props:
- * - value: number | [number, number] (for range)
- * - onValueChange: (value: number | [number, number]) => void
- * - min: number (default: 0)
- * - max: number (default: 100)
- * - step: number (default: 1)
- * - disabled: boolean
- * - orientation: horizontal | vertical (default: horizontal)
- * - className: string
- */
+const thumbStyles =
+  "[&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-primary [&::-webkit-slider-thumb]:bg-background [&::-webkit-slider-thumb]:shadow-sm [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:hover:scale-110 " +
+  "[&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-primary [&::-moz-range-thumb]:bg-background [&::-moz-range-thumb]:shadow-sm [&::-moz-range-thumb]:transition-transform [&::-moz-range-thumb]:hover:scale-110";
+
 export function Slider({
   value = 0,
   onValueChange,
@@ -28,79 +19,84 @@ export function Slider({
 }) {
   const sliderId = useId();
   const isRange = Array.isArray(value);
-  const currentValue = isRange ? value[0] : value;
+  const low = isRange ? Math.min(value[0], value[1]) : value;
+  const high = isRange ? Math.max(value[0], value[1]) : value;
+  const span = Math.max(1e-6, max - min);
 
-  const handleChange = (e) => {
+  const lowPct = Math.min(100, Math.max(0, ((low - min) / span) * 100));
+  const highPct = Math.min(100, Math.max(0, ((high - min) / span) * 100));
+
+  const handleSingle = (e) => {
     if (disabled) return;
-    const newValue = parseFloat(e.target.value);
-    onValueChange?.(newValue);
+    onValueChange?.(parseFloat(e.target.value));
   };
 
-  const handleRangeChange = (index, e) => {
+  const handleRange = (index, e) => {
     if (disabled) return;
-    const newValue = parseFloat(e.target.value);
-    const newRange = [...value];
-    newRange[index] = newValue;
-    onValueChange?.(newRange);
+    const nextVal = parseFloat(e.target.value);
+    const next = [...value];
+    next[index] = nextVal;
+    if (index === 0) next[0] = Math.min(next[0], next[1]);
+    if (index === 1) next[1] = Math.max(next[1], next[0]);
+    onValueChange?.(next);
   };
 
-  const percentage = ((currentValue - min) / (max - min)) * 100;
+  const trackBg = isRange
+    ? `linear-gradient(to right, hsl(var(--muted)) 0%, hsl(var(--muted)) ${lowPct}%, hsl(var(--primary)) ${lowPct}%, hsl(var(--primary)) ${highPct}%, hsl(var(--muted)) ${highPct}%, hsl(var(--muted)) 100%)`
+    : `linear-gradient(to right, hsl(var(--primary)) 0%, hsl(var(--primary)) ${highPct}%, hsl(var(--muted)) ${highPct}%, hsl(var(--muted)) 100%)`;
 
   return (
     <div
       className={cn(
-        "relative flex w-full touch-none select-none items-center",
+        "relative flex w-full touch-none select-none items-center py-1",
         orientation === "vertical" && "h-full w-6 flex-col",
         className
       )}
       {...props}
     >
-      <input
-        type="range"
-        id={sliderId}
-        min={min}
-        max={max}
-        step={step}
-        value={currentValue}
-        onChange={handleChange}
-        disabled={disabled}
-        className={cn(
-          "peer h-2 w-full cursor-pointer appearance-none rounded-lg bg-secondary",
-          "disabled:cursor-not-allowed disabled:opacity-50",
-          "focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
-          orientation === "vertical" && "h-full w-2",
-          className
-        )}
-        style={{
-          background: `linear-gradient(to right, hsl(var(--primary)) 0%, hsl(var(--primary)) ${percentage}%, hsl(var(--secondary)) ${percentage}%, hsl(var(--secondary)) 100%)`
-        }}
-      />
-      
-      {/* Range slider for dual handles */}
-      {isRange && (
+      <div
+        className="relative h-1.5 w-full rounded-full"
+        style={{ background: trackBg }}
+      >
         <input
           type="range"
+          id={sliderId}
           min={min}
           max={max}
           step={step}
-          value={value[1]}
-          onChange={(e) => handleRangeChange(1, e)}
+          value={isRange ? value[0] : value}
+          onChange={isRange ? (e) => handleRange(0, e) : handleSingle}
           disabled={disabled}
           className={cn(
-            "absolute h-2 w-full cursor-pointer appearance-none rounded-lg bg-transparent",
+            "absolute inset-0 h-1.5 w-full cursor-pointer appearance-none rounded-full bg-transparent outline-none",
+            "focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
             "disabled:cursor-not-allowed disabled:opacity-50",
-            "focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
-            orientation === "vertical" && "h-full w-2"
+            isRange && "pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-moz-range-thumb]:pointer-events-auto",
+            thumbStyles
           )}
         />
-      )}
+        {isRange && (
+          <input
+            type="range"
+            min={min}
+            max={max}
+            step={step}
+            value={value[1]}
+            onChange={(e) => handleRange(1, e)}
+            disabled={disabled}
+            className={cn(
+              "pointer-events-none absolute inset-0 h-1.5 w-full cursor-pointer appearance-none rounded-full bg-transparent outline-none",
+              "[&::-webkit-slider-thumb]:pointer-events-auto [&::-moz-range-thumb]:pointer-events-auto",
+              "disabled:cursor-not-allowed disabled:opacity-50",
+              thumbStyles
+            )}
+          />
+        )}
+      </div>
     </div>
   );
 }
 
-/**
- * Slider with labels and value display
- */
 export function SliderWithLabels({
   value,
   onValueChange,
@@ -114,16 +110,15 @@ export function SliderWithLabels({
   ...props
 }) {
   const isRange = Array.isArray(value);
-  const currentValue = isRange ? value[0] : value;
 
   return (
     <div className={cn("space-y-2", className)} {...props}>
       {label && (
         <div className="flex items-center justify-between">
-          <label className="text-sm font-medium">{label}</label>
+          <label className="text-sm font-medium text-foreground">{label}</label>
           {showValue && (
-            <span className="text-sm text-muted-foreground">
-              {isRange ? `${value[0]} - ${value[1]}` : currentValue}
+            <span className="font-mono text-xs text-muted-foreground">
+              {isRange ? `${value[0]} – ${value[1]}` : value}
             </span>
           )}
         </div>
@@ -136,7 +131,7 @@ export function SliderWithLabels({
         step={step}
         disabled={disabled}
       />
-      <div className="flex justify-between text-xs text-muted-foreground">
+      <div className="flex justify-between font-mono text-[11px] text-muted-foreground">
         <span>{min}</span>
         <span>{max}</span>
       </div>
@@ -145,8 +140,3 @@ export function SliderWithLabels({
 }
 
 export default Slider;
-
-// Usage examples:
-// <Slider value={50} onValueChange={setValue} min={0} max={100} />
-// <SliderWithLabels label="Volume" value={[20, 80]} onValueChange={setRange} />
-// <Slider orientation="vertical" value={30} onValueChange={setValue} />
