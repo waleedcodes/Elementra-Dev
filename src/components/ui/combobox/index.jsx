@@ -1,24 +1,14 @@
-import React, { useState } from "react";
+"use client";
+import React, { useState, useRef, useEffect } from "react";
+import { Check, ChevronsUpDown, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/**
- * Combobox component for searchable selection dropdowns
- *
- * Props:
- * - options: Array<{ value: string, label: string }>
- * - value: string (controlled)
- * - defaultValue: string (uncontrolled)
- * - onChange: (value: string) => void
- * - placeholder: string
- * - searchPlaceholder: string
- * - emptyText: string
- * - className: string
- */
 export function Combobox({
   options = [],
   value: controlledValue,
   defaultValue = "",
   onChange,
+  onValueChange,
   placeholder = "Select an option...",
   searchPlaceholder = "Search option...",
   emptyText = "No results found.",
@@ -28,111 +18,111 @@ export function Combobox({
   const [internalValue, setInternalValue] = useState(defaultValue);
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
+  const containerRef = useRef(null);
 
-  const selectedValue = controlledValue !== undefined ? controlledValue : internalValue;
+  const selectedValue =
+    controlledValue !== undefined ? controlledValue : internalValue;
   const selectedOption = options.find((opt) => opt.value === selectedValue);
 
   const filteredOptions = options.filter((opt) =>
     opt.label.toLowerCase().includes(search.toLowerCase())
   );
 
+  useEffect(() => {
+    if (!open) return;
+    const handleClickOutside = (e) => {
+      if (containerRef.current && !containerRef.current.contains(e.target)) {
+        setOpen(false);
+      }
+    };
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
   const handleSelect = (val) => {
     if (controlledValue === undefined) {
       setInternalValue(val);
     }
     onChange?.(val);
+    onValueChange?.(val);
     setOpen(false);
     setSearch("");
   };
 
   return (
-    <div className={cn("relative inline-block w-full max-w-xs", className)} {...props}>
+    <div
+      ref={containerRef}
+      className={cn("relative inline-block w-full max-w-xs", className)}
+      {...props}
+    >
       <button
         type="button"
-        onClick={() => setOpen(!open)}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
         className={cn(
-          "flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm shadow-xs transition-colors",
-          "hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-primary/20",
+          "flex h-9 w-full items-center justify-between rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground shadow-xs transition-colors",
+          "hover:border-foreground/25 focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/25",
           !selectedOption && "text-muted-foreground"
         )}
       >
-        <span className="truncate">{selectedOption ? selectedOption.label : placeholder}</span>
-        <svg
-          className={cn("ml-2 h-4 w-4 shrink-0 opacity-50 transition-transform", open && "rotate-180")}
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="m6 9 6 6 6-6" />
-        </svg>
+        <span className="truncate">
+          {selectedOption ? selectedOption.label : placeholder}
+        </span>
+        <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 text-muted-foreground" />
       </button>
 
       {open && (
-        <div className="absolute left-0 top-full z-50 mt-1 w-full rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-md outline-none animate-in fade-in-50">
+        <div className="absolute left-0 top-full z-50 mt-1.5 w-full overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground shadow-lg animate-in fade-in-0 zoom-in-95 duration-150">
           <div className="flex items-center border-b border-border px-3 py-2">
-            <svg
-              className="mr-2 h-4 w-4 shrink-0 opacity-50"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <circle cx="11" cy="11" r="8" />
-              <path d="m21 21-4.35-4.35" />
-            </svg>
+            <Search className="mr-2 h-4 w-4 shrink-0 text-muted-foreground" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={searchPlaceholder}
-              className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+              className="w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
               autoFocus
             />
           </div>
 
-          <div className="max-h-60 overflow-y-auto p-1">
+          <ul role="listbox" className="max-h-60 overflow-y-auto p-1">
             {filteredOptions.length === 0 ? (
-              <div className="py-6 text-center text-xs text-muted-foreground">{emptyText}</div>
+              <li className="py-6 text-center text-xs text-muted-foreground">
+                {emptyText}
+              </li>
             ) : (
               filteredOptions.map((opt) => {
                 const isSelected = opt.value === selectedValue;
                 return (
-                  <div
+                  <li
                     key={opt.value}
+                    role="option"
+                    aria-selected={isSelected}
                     onClick={() => handleSelect(opt.value)}
                     className={cn(
-                      "relative flex cursor-pointer select-none items-center rounded-sm px-2.5 py-1.5 text-sm outline-none transition-colors",
-                      "hover:bg-accent hover:text-accent-foreground",
-                      isSelected && "bg-accent text-accent-foreground font-medium"
+                      "flex cursor-pointer select-none items-center justify-between rounded-md px-2.5 py-1.5 text-sm transition-colors",
+                      isSelected
+                        ? "bg-muted font-medium text-foreground"
+                        : "text-muted-foreground hover:bg-muted/70 hover:text-foreground"
                     )}
                   >
                     <span className="flex-1 truncate">{opt.label}</span>
                     {isSelected && (
-                      <svg
-                        className="ml-2 h-4 w-4 text-primary"
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="20 6 9 17l-5-5" />
-                      </svg>
+                      <Check className="ml-2 h-4 w-4 shrink-0 text-primary" />
                     )}
-                  </div>
+                  </li>
                 );
               })
             )}
-          </div>
+          </ul>
         </div>
       )}
     </div>
