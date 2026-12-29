@@ -1,23 +1,12 @@
+"use client";
 import React, { useId } from "react";
+import { Check, Minus } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/**
- * Checkbox component with modern styling and accessibility
- * 
- * Props:
- * - checked: boolean
- * - onChange: (checked: boolean) => void
- * - disabled: boolean
- * - size: sm | md | lg
- * - variant: default | destructive
- * - indeterminate: boolean (for partial selection)
- * - label: string (optional label)
- * - description: string (optional description)
- * - className: string
- */
 export function Checkbox({
   checked = false,
   onChange,
+  onCheckedChange,
   disabled = false,
   size = "md",
   variant = "default",
@@ -32,100 +21,83 @@ export function Checkbox({
   const inputId = id || checkboxId;
 
   const sizeClasses = {
-    sm: "h-4 w-4",
-    md: "h-5 w-5",
-    lg: "h-6 w-6",
+    sm: "h-4 w-4 rounded-[4px]",
+    md: "h-[18px] w-[18px] rounded-[5px]",
+    lg: "h-5 w-5 rounded-md",
   };
 
-  const variantClasses = {
-    default: "border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground",
-    destructive: "border-destructive data-[state=checked]:bg-destructive data-[state=checked]:text-destructive-foreground",
+  const iconSizes = {
+    sm: "h-3 w-3",
+    md: "h-3.5 w-3.5",
+    lg: "h-4 w-4",
+  };
+
+  const active = checked || indeterminate;
+
+  const activeColors = {
+    default: "border-primary bg-primary text-primary-foreground",
+    destructive: "border-destructive bg-destructive text-destructive-foreground",
   };
 
   const handleChange = (e) => {
     if (disabled) return;
-    onChange?.(e.target.checked);
+    const next = e.target.checked;
+    onChange?.(next);
+    onCheckedChange?.(next);
   };
 
   const checkbox = (
-    <div className="relative">
+    <span className="relative inline-flex shrink-0 items-center justify-center">
       <input
         type="checkbox"
         id={inputId}
-        checked={checked}
+        checked={Boolean(checked)}
         onChange={handleChange}
         disabled={disabled}
+        aria-checked={indeterminate ? "mixed" : Boolean(checked)}
         className="peer sr-only"
         {...props}
       />
-      <div
-        className={cn(
-          "peer flex items-center justify-center rounded border-2 transition-colors",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-          "disabled:cursor-not-allowed disabled:opacity-50",
-          sizeClasses[size],
-          variantClasses[variant],
-          checked && "data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground",
-          indeterminate && "bg-primary text-primary-foreground"
-        )}
+      <label
+        htmlFor={inputId}
         data-state={indeterminate ? "indeterminate" : checked ? "checked" : "unchecked"}
+        className={cn(
+          "flex items-center justify-center border transition-all duration-150",
+          "peer-focus-visible:ring-2 peer-focus-visible:ring-ring/40 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background",
+          disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer hover:border-foreground/40",
+          sizeClasses[size] || sizeClasses.md,
+          active
+            ? activeColors[variant] || activeColors.default
+            : "border-input bg-background"
+        )}
       >
-        {checked && !indeterminate && (
-          <svg
-            className={cn(
-              size === "sm" && "h-3 w-3",
-              size === "md" && "h-4 w-4",
-              size === "lg" && "h-5 w-5"
-            )}
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <polyline points="20,6 9,17 4,12" />
-          </svg>
-        )}
-        {indeterminate && (
-          <svg
-            className={cn(
-              size === "sm" && "h-3 w-3",
-              size === "md" && "h-4 w-4",
-              size === "lg" && "h-5 w-5"
-            )}
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <line x1="5" y1="12" x2="19" y2="12" />
-          </svg>
-        )}
-      </div>
-    </div>
+        {indeterminate ? (
+          <Minus className={cn(iconSizes[size] || iconSizes.md, "stroke-[2.5]")} />
+        ) : checked ? (
+          <Check className={cn(iconSizes[size] || iconSizes.md, "stroke-[2.5]")} />
+        ) : null}
+      </label>
+    </span>
   );
 
   if (label || description) {
     return (
-      <div className={cn("flex items-start space-x-3", className)}>
-        {checkbox}
-        <div className="grid gap-1.5 leading-none">
+      <div className={cn("flex items-start gap-2.5", disabled && "opacity-60", className)}>
+        <div className="pt-0.5">{checkbox}</div>
+        <div className="grid gap-1 leading-none">
           {label && (
             <label
               htmlFor={inputId}
               className={cn(
-                "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
-                "cursor-pointer"
+                "text-sm font-medium leading-none text-foreground",
+                disabled ? "cursor-not-allowed" : "cursor-pointer"
               )}
             >
               {label}
             </label>
           )}
           {description && (
-            <p className="text-xs text-muted-foreground">{description}</p>
+            <p className="text-xs leading-relaxed text-muted-foreground">{description}</p>
           )}
         </div>
       </div>
@@ -136,8 +108,3 @@ export function Checkbox({
 }
 
 export default Checkbox;
-
-// Usage examples:
-// <Checkbox checked={isChecked} onChange={setIsChecked} label="Accept terms" />
-// <Checkbox indeterminate={true} label="Select all" />
-// <Checkbox size="lg" variant="destructive" label="Delete permanently" />
