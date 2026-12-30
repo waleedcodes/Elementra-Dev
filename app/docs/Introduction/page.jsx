@@ -41,6 +41,12 @@ export default function Introduction() {
           >
             Browse components
           </Link>
+          <Link
+            href="/docs/MCP"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+          >
+            MCP &amp; AI Agents
+          </Link>
         </div>
       </DocSection>
 
