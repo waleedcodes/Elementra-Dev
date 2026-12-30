@@ -16,7 +16,7 @@ import {
 } from "@/components/docs";
 
 const colors = [
-  { label: "Ink", value: "#1c1917" },
+  { label: "Ink", value: "currentColor", swatchClass: "bg-foreground" },
   { label: "Orange", value: "#ea580c" },
   { label: "Blue", value: "#2563eb" },
   { label: "Green", value: "#16a34a" },
@@ -27,24 +27,24 @@ const defaultCode = `import { ReactSignature } from "@/components/ui/react-signa
 export default function SignatureDemo() {
   return (
     <ReactSignature
-      penColor="#1c1917"
+      penColor="currentColor"
       strokeWidth={2}
       width={440}
       height={200}
-      className="rounded-lg border border-border bg-white"
+      className="rounded-lg border border-border bg-card"
     />
   );
 }`;
 
 const propsRows = [
-  { prop: "penColor", type: "string", default: '"#000000"', description: "Stroke color used when drawing." },
+  { prop: "penColor", type: "string", default: '"currentColor"', description: "Stroke color used when drawing." },
   { prop: "strokeWidth", type: "number", default: "2", description: "Base stroke thickness in pixels." },
   { prop: "width", type: "number", default: "400", description: "Canvas width in pixels." },
   { prop: "height", type: "number", default: "200", description: "Canvas height in pixels." },
 ];
 
 export default function SignatureDocPage() {
-  const [penColor, setPenColor] = useState("#1c1917");
+  const [penColor, setPenColor] = useState("currentColor");
   const sigRef = useRef(null);
 
   return (
@@ -66,9 +66,10 @@ export default function SignatureDocPage() {
                   title={c.label}
                   aria-label={c.label}
                   onClick={() => setPenColor(c.value)}
-                  style={{ backgroundColor: c.value }}
+                  style={c.swatchClass ? undefined : { backgroundColor: c.value }}
                   className={cn(
                     "h-5 w-5 rounded-full border border-border transition-transform",
+                    c.swatchClass,
                     penColor === c.value && "ring-2 ring-ring ring-offset-2 ring-offset-background"
                   )}
                 />
@@ -77,22 +78,22 @@ export default function SignatureDocPage() {
             <Button
               variant="outline"
               size="sm"
+              aria-label="Clear signature pad"
               onClick={() => {
                 sigRef.current?.clear?.();
                 toast("Canvas cleared");
               }}
             >
               <Trash2 className="mr-1.5 h-3.5 w-3.5" />
-              Clear
+              Reset pad
             </Button>
           </div>
-          <div className="w-full overflow-hidden rounded-lg border border-border bg-white">
+          <div className="w-full overflow-hidden rounded-lg border border-border bg-card p-3">
             <ReactSignature
               ref={sigRef}
               penColor={penColor}
               strokeWidth={2}
-              width={440}
-              height={200}
+              height={180}
               className="w-full"
             />
           </div>
@@ -100,7 +101,7 @@ export default function SignatureDocPage() {
       </ComponentPreview>
 
       <DocSection title="Installation">
-        <InstallCommand command="npm install elementra-ui @uiw/react-signature" />
+        <InstallCommand command="npx elementra-ui add react-signature" />
       </DocSection>
 
       <DocSection title="API Reference">
