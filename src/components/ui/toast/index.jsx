@@ -226,3 +226,4 @@ ToastTitle.displayName = "ToastTitle";
 ToastDescription.displayName = "ToastDescription";
 
 export { ToastProvider, useToast, ToastTitle, ToastDescription };
+export default ToastProvider;
