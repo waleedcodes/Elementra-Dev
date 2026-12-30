@@ -3,7 +3,11 @@
   "name": "alert-dialog",
   "type": "registry:ui",
   "title": "Alert Dialog",
-  "description": "Alert Dialog component from Elementra UI.",
+  "description": "A modal confirmation dialog that interrupts the user with important content and expects a response.",
+  "categories": [
+    "Overlays & Feedback"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/alert-dialog",
   "dependencies": [
     "clsx",
     "tailwind-merge"

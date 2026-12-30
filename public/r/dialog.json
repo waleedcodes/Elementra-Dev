@@ -3,7 +3,11 @@
   "name": "dialog",
   "type": "registry:ui",
   "title": "Dialog",
-  "description": "Dialog component from Elementra UI.",
+  "description": "A window overlaid on the primary page that keeps focus inside until dismissed or submitted.",
+  "categories": [
+    "Overlays & Feedback"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/dialog",
   "dependencies": [
     "clsx",
     "tailwind-merge"

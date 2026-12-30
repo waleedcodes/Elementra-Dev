@@ -3,7 +3,11 @@
   "name": "skeleton",
   "type": "registry:ui",
   "title": "Skeleton",
-  "description": "Skeleton component from Elementra UI.",
+  "description": "Placeholder blocks displayed while content is loading to preserve layout stability.",
+  "categories": [
+    "Overlays & Feedback"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/skeleton",
   "dependencies": [
     "clsx",
     "tailwind-merge"

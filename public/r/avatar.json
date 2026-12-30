@@ -3,7 +3,11 @@
   "name": "avatar",
   "type": "registry:ui",
   "title": "Avatar",
-  "description": "Avatar component from Elementra UI.",
+  "description": "An image element with automatic fallback initials, presence status indicators, and group stacking.",
+  "categories": [
+    "Display & Media"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/avatar",
   "dependencies": [
     "clsx",
     "tailwind-merge"

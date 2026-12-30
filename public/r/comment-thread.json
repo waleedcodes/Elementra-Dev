@@ -3,7 +3,11 @@
   "name": "comment-thread",
   "type": "registry:ui",
   "title": "Comment Thread",
-  "description": "Comment Thread component from Elementra UI.",
+  "description": "Nested discussion card with inline replies and thread resolution state.",
+  "categories": [
+    "Collaboration & Workflow"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/comment-thread",
   "dependencies": [
     "clsx",
     "lucide-react",

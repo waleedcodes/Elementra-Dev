@@ -3,7 +3,11 @@
   "name": "queue-bar",
   "type": "registry:ui",
   "title": "Queue Bar",
-  "description": "Queue Bar component from Elementra UI.",
+  "description": "Compact follow-up queue strip displayed above an agent composer when a response is still running.",
+  "categories": [
+    "AI & Agents"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/queue-bar",
   "dependencies": [
     "clsx",
     "lucide-react",

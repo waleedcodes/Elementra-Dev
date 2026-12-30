@@ -3,7 +3,11 @@
   "name": "calendar",
   "type": "registry:ui",
   "title": "Calendar",
-  "description": "Calendar component from Elementra UI.",
+  "description": "Interactive month calendar supporting single, multiple, and date-range selection.",
+  "categories": [
+    "Layout & Data"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/calendar",
   "dependencies": [
     "clsx",
     "lucide-react",

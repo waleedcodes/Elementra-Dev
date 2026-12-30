@@ -3,7 +3,11 @@
   "name": "button",
   "type": "registry:ui",
   "title": "Button",
-  "description": "Button component from Elementra UI.",
+  "description": "Triggers an action or event, with built-in style variants, sizing tokens, icon slots, and loading states.",
+  "categories": [
+    "Inputs & Forms"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/button",
   "dependencies": [
     "clsx",
     "lucide-react",

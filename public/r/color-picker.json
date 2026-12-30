@@ -3,7 +3,11 @@
   "name": "color-picker",
   "type": "registry:ui",
   "title": "Color Picker",
-  "description": "Color Picker component from Elementra UI.",
+  "description": "Hex input synced with preset palette swatches, native color wheel, and one-click clipboard copy.",
+  "categories": [
+    "Inputs & Forms"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/color-picker",
   "dependencies": [
     "clsx",
     "lucide-react",

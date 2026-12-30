@@ -3,7 +3,11 @@
   "name": "voice-waveform",
   "type": "registry:ui",
   "title": "Voice Waveform",
-  "description": "Voice Waveform component from Elementra UI.",
+  "description": "Compact audio visualizer strip for real-time voice assistants with mute and stop controls.",
+  "categories": [
+    "AI & Agents"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/voice-waveform",
   "dependencies": [
     "clsx",
     "lucide-react",

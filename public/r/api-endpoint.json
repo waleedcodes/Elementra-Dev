@@ -2,8 +2,12 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "api-endpoint",
   "type": "registry:ui",
-  "title": "Api Endpoint",
-  "description": "Api Endpoint component from Elementra UI.",
+  "title": "API Endpoint",
+  "description": "Compact HTTP route signature bar with color-coded method badge, auth flag, and copy button.",
+  "categories": [
+    "Developer Tools"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/api-endpoint",
   "dependencies": [
     "clsx",
     "lucide-react",

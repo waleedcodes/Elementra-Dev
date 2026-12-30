@@ -3,7 +3,11 @@
   "name": "streaming-text",
   "type": "registry:ui",
   "title": "Streaming Text",
-  "description": "Streaming Text component from Elementra UI.",
+  "description": "Progressive token-by-token text reveal for assistant responses with configurable typography and cursor styles.",
+  "categories": [
+    "AI & Agents"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/streaming-text",
   "dependencies": [
     "clsx",
     "tailwind-merge"

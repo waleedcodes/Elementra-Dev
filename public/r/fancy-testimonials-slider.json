@@ -2,8 +2,12 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "fancy-testimonials-slider",
   "type": "registry:ui",
-  "title": "Fancy Testimonials Slider",
-  "description": "Fancy Testimonials Slider component from Elementra UI.",
+  "title": "Fancy Testimonial",
+  "description": "An animated testimonial rotator with portrait transitions and author selector buttons.",
+  "categories": [
+    "Display & Media"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/fancy-testimonials-slider",
   "dependencies": [
     "@headlessui/react",
     "clsx",

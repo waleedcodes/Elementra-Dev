@@ -3,7 +3,11 @@
   "name": "reasoning-block",
   "type": "registry:ui",
   "title": "Reasoning Block",
-  "description": "Reasoning Block component from Elementra UI.",
+  "description": "Collapsible disclosure block for displaying model thinking traces across four restrained variants.",
+  "categories": [
+    "AI & Agents"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/reasoning-block",
   "dependencies": [
     "clsx",
     "lucide-react",

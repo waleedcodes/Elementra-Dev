@@ -3,7 +3,11 @@
   "name": "multi-select",
   "type": "registry:ui",
   "title": "Multi Select",
-  "description": "Multi Select component from Elementra UI.",
+  "description": "Searchable multi-option dropdown with removable chips, select-all/clear controls, and optional selection limits.",
+  "categories": [
+    "Inputs & Forms"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/multi-select",
   "dependencies": [
     "clsx",
     "lucide-react",

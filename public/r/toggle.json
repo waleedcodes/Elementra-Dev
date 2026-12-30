@@ -3,7 +3,11 @@
   "name": "toggle",
   "type": "registry:ui",
   "title": "Toggle",
-  "description": "Toggle component from Elementra UI.",
+  "description": "A two-state button that can be either on or off, ideal for formatting toolbars.",
+  "categories": [
+    "Inputs & Forms"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/toggle",
   "dependencies": [
     "clsx",
     "tailwind-merge"

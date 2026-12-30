@@ -3,7 +3,11 @@
   "name": "split-button",
   "type": "registry:ui",
   "title": "Split Button",
-  "description": "Split Button component from Elementra UI.",
+  "description": "Primary CTA button paired with an attached dropdown menu of secondary actions.",
+  "categories": [
+    "Inputs & Forms"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/split-button",
   "dependencies": [
     "clsx",
     "lucide-react",

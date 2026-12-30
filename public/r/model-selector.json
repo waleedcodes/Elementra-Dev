@@ -3,7 +3,11 @@
   "name": "model-selector",
   "type": "registry:ui",
   "title": "Model Selector",
-  "description": "Model Selector component from Elementra UI.",
+  "description": "Compact dropdown switcher for LLM models with provider metadata, context size, and capability badges.",
+  "categories": [
+    "AI & Agents"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/model-selector",
   "dependencies": [
     "clsx",
     "lucide-react",

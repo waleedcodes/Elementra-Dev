@@ -3,7 +3,11 @@
   "name": "feedback-bar",
   "type": "registry:ui",
   "title": "Feedback Bar",
-  "description": "Feedback Bar component from Elementra UI.",
+  "description": "Inline response evaluation strip with thumbs rating and expandable reason tags for AI quality tracking.",
+  "categories": [
+    "AI & Agents"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/feedback-bar",
   "dependencies": [
     "clsx",
     "lucide-react",

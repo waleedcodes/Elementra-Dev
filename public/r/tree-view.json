@@ -3,7 +3,11 @@
   "name": "tree-view",
   "type": "registry:ui",
   "title": "Tree View",
-  "description": "Tree View component from Elementra UI.",
+  "description": "Searchable hierarchical explorer for files, folders, and nested navigation trees.",
+  "categories": [
+    "Layout & Data"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/tree-view",
   "dependencies": [
     "clsx",
     "lucide-react",

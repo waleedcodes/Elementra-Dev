@@ -3,7 +3,11 @@
   "name": "separator",
   "type": "registry:ui",
   "title": "Separator",
-  "description": "Separator component from Elementra UI.",
+  "description": "Visually or semantically divides adjacent sections of content.",
+  "categories": [
+    "Layout & Data"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/separator",
   "dependencies": [
     "clsx",
     "tailwind-merge"

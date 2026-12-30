@@ -2,8 +2,12 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "memory-chip",
   "type": "registry:ui",
-  "title": "Memory Chip",
-  "description": "Memory Chip component from Elementra UI.",
+  "title": "Memory List",
+  "description": "Manageable panel of remembered user preferences and workspace facts with scope tags and delete controls.",
+  "categories": [
+    "AI & Agents"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/memory-chip",
   "dependencies": [
     "clsx",
     "lucide-react",

@@ -3,7 +3,11 @@
   "name": "menubar",
   "type": "registry:ui",
   "title": "Menubar",
-  "description": "Menubar component from Elementra UI.",
+  "description": "A persistent horizontal menu bar common in desktop applications and editors.",
+  "categories": [
+    "Navigation"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/menubar",
   "dependencies": [
     "clsx",
     "tailwind-merge"

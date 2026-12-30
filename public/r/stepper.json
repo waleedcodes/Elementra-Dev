@@ -3,7 +3,11 @@
   "name": "stepper",
   "type": "registry:ui",
   "title": "Stepper",
-  "description": "Stepper component from Elementra UI.",
+  "description": "Multi-step progress indicator for onboarding wizards, checkout flows, and setup pipelines.",
+  "categories": [
+    "Navigation"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/stepper",
   "dependencies": [
     "clsx",
     "lucide-react",

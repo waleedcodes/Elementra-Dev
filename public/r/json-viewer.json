@@ -2,8 +2,12 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "json-viewer",
   "type": "registry:ui",
-  "title": "Json Viewer",
-  "description": "Json Viewer component from Elementra UI.",
+  "title": "JSON Viewer",
+  "description": "Collapsible tree inspector for API responses and webhooks with type-colored primitives and one-click JSON copy.",
+  "categories": [
+    "Developer Tools"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/json-viewer",
   "dependencies": [
     "clsx",
     "lucide-react",

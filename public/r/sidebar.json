@@ -3,7 +3,11 @@
   "name": "sidebar",
   "type": "registry:ui",
   "title": "Sidebar",
-  "description": "Sidebar component from Elementra UI.",
+  "description": "A persistent, collapsible side navigation rail for applications and documentation.",
+  "categories": [
+    "Navigation"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/sidebar",
   "dependencies": [
     "clsx",
     "lucide-react",
