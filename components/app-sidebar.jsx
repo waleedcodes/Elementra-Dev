@@ -57,6 +57,8 @@ export function AppSidebar({ ...props }) {
       <div className="px-3 pt-3 pb-2">
         <div className="relative">
           <input
+            id="sidebar-nav-filter"
+            name="sidebar-filter"
             type="text"
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
