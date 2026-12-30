@@ -3,7 +3,11 @@
   "name": "notification-center",
   "type": "registry:ui",
   "title": "Notification Center",
-  "description": "Notification Center component from Elementra UI.",
+  "description": "SaaS header inbox bell with unread badge, All / Unread tabs, mark-as-read actions, dismiss controls, and empty states.",
+  "categories": [
+    "Overlays & Feedback"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/notification-center",
   "dependencies": [
     "clsx",
     "lucide-react",

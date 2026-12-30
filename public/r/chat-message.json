@@ -3,7 +3,11 @@
   "name": "chat-message",
   "type": "registry:ui",
   "title": "Chat Message",
-  "description": "Chat Message component from Elementra UI.",
+  "description": "Structured user and assistant conversation message with four layout variants, two sizes, copy, regenerate, and feedback controls.",
+  "categories": [
+    "AI & Agents"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/chat-message",
   "dependencies": [
     "clsx",
     "lucide-react",

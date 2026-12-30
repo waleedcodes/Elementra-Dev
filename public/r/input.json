@@ -3,7 +3,11 @@
   "name": "input",
   "type": "registry:ui",
   "title": "Input",
-  "description": "Input component from Elementra UI.",
+  "description": "A text input field supporting icon slots, validation intents, sizes, and password visibility toggles.",
+  "categories": [
+    "Inputs & Forms"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/input",
   "dependencies": [
     "clsx",
     "lucide-react",

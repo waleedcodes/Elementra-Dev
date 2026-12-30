@@ -3,7 +3,11 @@
   "name": "context-menu",
   "type": "registry:ui",
   "title": "Context Menu",
-  "description": "Context Menu component from Elementra UI.",
+  "description": "Displays a contextual menu anchored to the pointer on right-click.",
+  "categories": [
+    "Navigation"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/context-menu",
   "dependencies": [
     "clsx",
     "lucide-react",

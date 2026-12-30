@@ -7,7 +7,10 @@
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",
-      "description": "Accordion component from Elementra UI.",
+      "description": "A vertically stacked set of interactive headings that each reveal an associated section of content.",
+      "categories": [
+        "Layout & Data"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -24,7 +27,10 @@
       "name": "activity-feed",
       "type": "registry:ui",
       "title": "Activity Feed",
-      "description": "Activity Feed component from Elementra UI.",
+      "description": "Chronological event timeline for tracking workspace changes, reviews, and releases.",
+      "categories": [
+        "Collaboration & Workflow"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -40,7 +46,10 @@
       "name": "agent-steps",
       "type": "registry:ui",
       "title": "Agent Steps",
-      "description": "Agent Steps component from Elementra UI.",
+      "description": "Vertical or horizontal timeline displaying a multi-step plan or execution trace from an AI agent.",
+      "categories": [
+        "AI & Agents"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -57,7 +66,10 @@
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
-      "description": "Alert component from Elementra UI.",
+      "description": "Displays a prominent inline message to call attention to status updates, warnings, or errors.",
+      "categories": [
+        "Overlays & Feedback"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -73,7 +85,10 @@
       "name": "alert-dialog",
       "type": "registry:ui",
       "title": "Alert Dialog",
-      "description": "Alert Dialog component from Elementra UI.",
+      "description": "A modal confirmation dialog that interrupts the user with important content and expects a response.",
+      "categories": [
+        "Overlays & Feedback"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -88,8 +103,11 @@
     {
       "name": "api-endpoint",
       "type": "registry:ui",
-      "title": "Api Endpoint",
-      "description": "Api Endpoint component from Elementra UI.",
+      "title": "API Endpoint",
+      "description": "Compact HTTP route signature bar with color-coded method badge, auth flag, and copy button.",
+      "categories": [
+        "Developer Tools"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -106,7 +124,10 @@
       "name": "approval-card",
       "type": "registry:ui",
       "title": "Approval Card",
-      "description": "Approval Card component from Elementra UI.",
+      "description": "Human-in-the-loop confirmation card with default, compact, and inline variants.",
+      "categories": [
+        "AI & Agents"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -123,7 +144,10 @@
       "name": "artifact-card",
       "type": "registry:ui",
       "title": "Artifact Card",
-      "description": "Artifact Card component from Elementra UI.",
+      "description": "Compact preview card for AI-generated deliverables such as code files, markdown docs, and structured tables.",
+      "categories": [
+        "AI & Agents"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -140,7 +164,10 @@
       "name": "aspect-ratio",
       "type": "registry:ui",
       "title": "Aspect Ratio",
-      "description": "Aspect Ratio component from Elementra UI.",
+      "description": "Displays media and content within a fixed width-to-height proportion to prevent layout shift.",
+      "categories": [
+        "Layout & Data"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -156,7 +183,10 @@
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
-      "description": "Avatar component from Elementra UI.",
+      "description": "An image element with automatic fallback initials, presence status indicators, and group stacking.",
+      "categories": [
+        "Display & Media"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -172,7 +202,10 @@
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
-      "description": "Badge component from Elementra UI.",
+      "description": "A compact label used for status indicators, categories, and short numeric counts.",
+      "categories": [
+        "Display & Media"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -188,7 +221,10 @@
       "name": "banner",
       "type": "registry:ui",
       "title": "Banner",
-      "description": "Banner component from Elementra UI.",
+      "description": "Dismissible announcement, status, warning, and release banner bar with optional sticky positioning.",
+      "categories": [
+        "Overlays & Feedback"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -205,7 +241,10 @@
       "name": "branch-switcher",
       "type": "registry:ui",
       "title": "Branch Switcher",
-      "description": "Branch Switcher component from Elementra UI.",
+      "description": "Compact version navigator for cycling between regenerated assistant responses or edited prompt branches.",
+      "categories": [
+        "AI & Agents"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -222,7 +261,10 @@
       "name": "breadcrumb",
       "type": "registry:ui",
       "title": "Breadcrumb",
-      "description": "Breadcrumb component from Elementra UI.",
+      "description": "Displays the hierarchical path to the current resource using links and separators.",
+      "categories": [
+        "Navigation"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -239,7 +281,10 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Button component from Elementra UI.",
+      "description": "Triggers an action or event, with built-in style variants, sizing tokens, icon slots, and loading states.",
+      "categories": [
+        "Inputs & Forms"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -256,7 +301,10 @@
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
-      "description": "Calendar component from Elementra UI.",
+      "description": "Interactive month calendar supporting single, multiple, and date-range selection.",
+      "categories": [
+        "Layout & Data"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -273,7 +321,10 @@
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
-      "description": "Card component from Elementra UI.",
+      "description": "A flexible container for grouping related content, metadata, and actions.",
+      "categories": [
+        "Layout & Data"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -289,7 +340,10 @@
       "name": "carousel",
       "type": "registry:ui",
       "title": "Carousel",
-      "description": "Carousel component from Elementra UI.",
+      "description": "A slideshow component for cycling through images, cards, or content panels.",
+      "categories": [
+        "Display & Media"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -306,7 +360,10 @@
       "name": "chat-message",
       "type": "registry:ui",
       "title": "Chat Message",
-      "description": "Chat Message component from Elementra UI.",
+      "description": "Structured user and assistant conversation message with four layout variants, two sizes, copy, regenerate, and feedback controls.",
+      "categories": [
+        "AI & Agents"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -323,7 +380,10 @@
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
-      "description": "Checkbox component from Elementra UI.",
+      "description": "A control that allows the user to toggle between checked and unchecked states.",
+      "categories": [
+        "Inputs & Forms"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -340,7 +400,10 @@
       "name": "checkpoint-list",
       "type": "registry:ui",
       "title": "Checkpoint List",
-      "description": "Checkpoint List component from Elementra UI.",
+      "description": "Snapshot restore-point timeline for coding agents showing changed file counts and one-click rollback.",
+      "categories": [
+        "AI & Agents"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -357,7 +420,10 @@
       "name": "citation-pill",
       "type": "registry:ui",
       "title": "Citation Pill",
-      "description": "Citation Pill component from Elementra UI.",
+      "description": "Inline RAG source reference chips with click-to-preview excerpts and a compact source list footer.",
+      "categories": [
+        "AI & Agents"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -374,7 +440,10 @@
       "name": "code-block",
       "type": "registry:ui",
       "title": "Code Block",
-      "description": "Code Block component from Elementra UI.",
+      "description": "Copyable source code panel with optional filename header, line numbers, dark surface, and collapsible view.",
+      "categories": [
+        "Developer Tools"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -391,7 +460,10 @@
       "name": "code-execution",
       "type": "registry:ui",
       "title": "Code Execution",
-      "description": "Code Execution component from Elementra UI.",
+      "description": "Sandboxed code runner card with Run/Copy controls, console stdout/stderr, exit code, and timing.",
+      "categories": [
+        "AI & Agents"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -408,7 +480,10 @@
       "name": "collapsible",
       "type": "registry:ui",
       "title": "Collapsible",
-      "description": "Collapsible component from Elementra UI.",
+      "description": "An interactive disclosure component that expands and collapses a single panel of content.",
+      "categories": [
+        "Layout & Data"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -424,7 +499,10 @@
       "name": "color-picker",
       "type": "registry:ui",
       "title": "Color Picker",
-      "description": "Color Picker component from Elementra UI.",
+      "description": "Hex input synced with preset palette swatches, native color wheel, and one-click clipboard copy.",
+      "categories": [
+        "Inputs & Forms"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -441,7 +519,10 @@
       "name": "combobox",
       "type": "registry:ui",
       "title": "Combobox",
-      "description": "Combobox component from Elementra UI.",
+      "description": "Autocomplete input combined with a filterable dropdown list.",
+      "categories": [
+        "Inputs & Forms"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -458,7 +539,10 @@
       "name": "command",
       "type": "registry:ui",
       "title": "Command",
-      "description": "Command component from Elementra UI.",
+      "description": "A fast, composable command palette for search and keyboard-driven navigation.",
+      "categories": [
+        "Navigation"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -475,7 +559,10 @@
       "name": "command-snippet",
       "type": "registry:ui",
       "title": "Command Snippet",
-      "description": "Command Snippet component from Elementra UI.",
+      "description": "Terminal command box with default, dark, minimal, and inline variants plus tabbed commands.",
+      "categories": [
+        "Developer Tools"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -492,7 +579,10 @@
       "name": "comment-thread",
       "type": "registry:ui",
       "title": "Comment Thread",
-      "description": "Comment Thread component from Elementra UI.",
+      "description": "Nested discussion card with inline replies and thread resolution state.",
+      "categories": [
+        "Collaboration & Workflow"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -509,7 +599,10 @@
       "name": "confirm-input",
       "type": "registry:ui",
       "title": "Confirm Input",
-      "description": "Confirm Input component from Elementra UI.",
+      "description": "Phrase-matched dangerous action guard for deleting workspaces, revoking tokens, or transferring ownership.",
+      "categories": [
+        "Overlays & Feedback"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -526,7 +619,10 @@
       "name": "context-chips",
       "type": "registry:ui",
       "title": "Context Chips",
-      "description": "Context Chips component from Elementra UI.",
+      "description": "Manageable chip bar representing files, docs, URLs, and MCP servers attached to an AI session.",
+      "categories": [
+        "AI & Agents"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -543,7 +639,10 @@
       "name": "context-menu",
       "type": "registry:ui",
       "title": "Context Menu",
-      "description": "Context Menu component from Elementra UI.",
+      "description": "Displays a contextual menu anchored to the pointer on right-click.",
+      "categories": [
+        "Navigation"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -560,7 +659,10 @@
       "name": "copy-button",
       "type": "registry:ui",
       "title": "Copy Button",
-      "description": "Copy Button component from Elementra UI.",
+      "description": "Accessible clipboard button with animated Copy → Check feedback and legacy execCommand fallback.",
+      "categories": [
+        "Developer Tools"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -577,7 +679,10 @@
       "name": "data-table",
       "type": "registry:ui",
       "title": "Data Table",
-      "description": "Data Table component from Elementra UI.",
+      "description": "Structured table component for displaying, sorting, filtering, and paginating datasets.",
+      "categories": [
+        "Layout & Data"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -594,7 +699,10 @@
       "name": "date-picker",
       "type": "registry:ui",
       "title": "Date Picker",
-      "description": "Date Picker component from Elementra UI.",
+      "description": "A date input combining a trigger field with a calendar popover.",
+      "categories": [
+        "Inputs & Forms"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -611,7 +719,10 @@
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
-      "description": "Dialog component from Elementra UI.",
+      "description": "A window overlaid on the primary page that keeps focus inside until dismissed or submitted.",
+      "categories": [
+        "Overlays & Feedback"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -627,7 +738,10 @@
       "name": "diff-viewer",
       "type": "registry:ui",
       "title": "Diff Viewer",
-      "description": "Diff Viewer component from Elementra UI.",
+      "description": "Unified code diff view for reviewing AI-proposed edits with line numbers, change counts, and accept/reject controls.",
+      "categories": [
+        "AI & Agents"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -644,7 +758,10 @@
       "name": "drawer",
       "type": "registry:ui",
       "title": "Drawer",
-      "description": "Drawer component from Elementra UI.",
+      "description": "A sliding overlay panel anchored to any edge of the viewport.",
+      "categories": [
+        "Overlays & Feedback"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -660,7 +777,10 @@
       "name": "dropdown-menu",
       "type": "registry:ui",
       "title": "Dropdown Menu",
-      "description": "Dropdown Menu component from Elementra UI.",
+      "description": "Displays a list of actions or options revealed by clicking a trigger button.",
+      "categories": [
+        "Navigation"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -676,7 +796,10 @@
       "name": "empty-state",
       "type": "registry:ui",
       "title": "Empty State",
-      "description": "Empty State component from Elementra UI.",
+      "description": "Restrained zero-data placeholder with dashed, solid, and plain variants across three sizes.",
+      "categories": [
+        "Data & Analytics"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -692,8 +815,11 @@
     {
       "name": "fancy-testimonials-slider",
       "type": "registry:ui",
-      "title": "Fancy Testimonials Slider",
-      "description": "Fancy Testimonials Slider component from Elementra UI.",
+      "title": "Fancy Testimonial",
+      "description": "An animated testimonial rotator with portrait transitions and author selector buttons.",
+      "categories": [
+        "Display & Media"
+      ],
       "dependencies": [
         "@headlessui/react",
         "clsx",
@@ -710,7 +836,10 @@
       "name": "feedback-bar",
       "type": "registry:ui",
       "title": "Feedback Bar",
-      "description": "Feedback Bar component from Elementra UI.",
+      "description": "Inline response evaluation strip with thumbs rating and expandable reason tags for AI quality tracking.",
+      "categories": [
+        "AI & Agents"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -727,7 +856,10 @@
       "name": "file-upload",
       "type": "registry:ui",
       "title": "File Upload",
-      "description": "File Upload component from Elementra UI.",
+      "description": "A drag-and-drop file input with validation, file previews, and removal controls.",
+      "categories": [
+        "Inputs & Forms"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -744,7 +876,10 @@
       "name": "filter-bar",
       "type": "registry:ui",
       "title": "Filter Bar",
-      "description": "Filter Bar component from Elementra UI.",
+      "description": "Search input paired with multi-facet dropdowns, removable active chips, Clear all, and live result counts.",
+      "categories": [
+        "Layout & Data"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -761,7 +896,10 @@
       "name": "hover-card",
       "type": "registry:ui",
       "title": "Hover Card",
-      "description": "Hover Card component from Elementra UI.",
+      "description": "Shows a contextual preview card when a user hovers over or focuses a link or trigger.",
+      "categories": [
+        "Overlays & Feedback"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -777,7 +915,10 @@
       "name": "inline-edit",
       "type": "registry:ui",
       "title": "Inline Edit",
-      "description": "Inline Edit component from Elementra UI.",
+      "description": "Click-to-edit title and description control with Enter save, Escape cancel, and inline validation.",
+      "categories": [
+        "Inputs & Forms"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -794,7 +935,10 @@
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
-      "description": "Input component from Elementra UI.",
+      "description": "A text input field supporting icon slots, validation intents, sizes, and password visibility toggles.",
+      "categories": [
+        "Inputs & Forms"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -810,8 +954,11 @@
     {
       "name": "input-otp",
       "type": "registry:ui",
-      "title": "Input Otp",
-      "description": "Input Otp component from Elementra UI.",
+      "title": "Input OTP",
+      "description": "Accessible one-time passcode input with segmented character slots and keyboard focus progression.",
+      "categories": [
+        "Inputs & Forms"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -826,8 +973,11 @@
     {
       "name": "json-viewer",
       "type": "registry:ui",
-      "title": "Json Viewer",
-      "description": "Json Viewer component from Elementra UI.",
+      "title": "JSON Viewer",
+      "description": "Collapsible tree inspector for API responses and webhooks with type-colored primitives and one-click JSON copy.",
+      "categories": [
+        "Developer Tools"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -844,7 +994,10 @@
       "name": "kanban-board",
       "type": "registry:ui",
       "title": "Kanban Board",
-      "description": "Kanban Board component from Elementra UI.",
+      "description": "Interactive drag-and-drop task board with column counts, inline task creation, and priority dots.",
+      "categories": [
+        "Collaboration & Workflow"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -861,7 +1014,10 @@
       "name": "kanban-card",
       "type": "registry:ui",
       "title": "Kanban Card",
-      "description": "Kanban Card component from Elementra UI.",
+      "description": "Compact issue and task board card with key ID, priority indicator, tags, assignee, and due date.",
+      "categories": [
+        "Collaboration & Workflow"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -878,7 +1034,10 @@
       "name": "key-value-editor",
       "type": "registry:ui",
       "title": "Key Value Editor",
-      "description": "Key Value Editor component from Elementra UI.",
+      "description": "Structured editor for environment variables, HTTP headers, and metadata pairs with secret masking and .env bulk paste.",
+      "categories": [
+        "Developer Tools"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -895,7 +1054,10 @@
       "name": "label",
       "type": "registry:ui",
       "title": "Label",
-      "description": "Label component from Elementra UI.",
+      "description": "Renders an accessible label associated with a form control.",
+      "categories": [
+        "Inputs & Forms"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -911,7 +1073,10 @@
       "name": "log-viewer",
       "type": "registry:ui",
       "title": "Log Viewer",
-      "description": "Log Viewer component from Elementra UI.",
+      "description": "Console and build log panel with severity filter pills, timestamps, and copy-all support.",
+      "categories": [
+        "Developer Tools"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -927,8 +1092,11 @@
     {
       "name": "mcp-server-card",
       "type": "registry:ui",
-      "title": "Mcp Server Card",
-      "description": "Mcp Server Card component from Elementra UI.",
+      "title": "MCP Server Card",
+      "description": "Connection management card for Model Context Protocol servers with transport tags, tool counts, and toggle controls.",
+      "categories": [
+        "AI & Agents"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -944,8 +1112,11 @@
     {
       "name": "memory-chip",
       "type": "registry:ui",
-      "title": "Memory Chip",
-      "description": "Memory Chip component from Elementra UI.",
+      "title": "Memory List",
+      "description": "Manageable panel of remembered user preferences and workspace facts with scope tags and delete controls.",
+      "categories": [
+        "AI & Agents"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -962,7 +1133,10 @@
       "name": "menubar",
       "type": "registry:ui",
       "title": "Menubar",
-      "description": "Menubar component from Elementra UI.",
+      "description": "A persistent horizontal menu bar common in desktop applications and editors.",
+      "categories": [
+        "Navigation"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -978,7 +1152,10 @@
       "name": "metric-grid",
       "type": "registry:ui",
       "title": "Metric Grid",
-      "description": "Metric Grid component from Elementra UI.",
+      "description": "Hairline-bordered responsive strip for presenting multiple operational metrics side by side.",
+      "categories": [
+        "Data & Analytics"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -994,7 +1171,10 @@
       "name": "modal",
       "type": "registry:ui",
       "title": "Modal",
-      "description": "Modal component from Elementra UI.",
+      "description": "Context-managed modal dialog with header, body, and footer slots.",
+      "categories": [
+        "Overlays & Feedback"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -1011,7 +1191,10 @@
       "name": "model-selector",
       "type": "registry:ui",
       "title": "Model Selector",
-      "description": "Model Selector component from Elementra UI.",
+      "description": "Compact dropdown switcher for LLM models with provider metadata, context size, and capability badges.",
+      "categories": [
+        "AI & Agents"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -1028,7 +1211,10 @@
       "name": "multi-select",
       "type": "registry:ui",
       "title": "Multi Select",
-      "description": "Multi Select component from Elementra UI.",
+      "description": "Searchable multi-option dropdown with removable chips, select-all/clear controls, and optional selection limits.",
+      "categories": [
+        "Inputs & Forms"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -1045,7 +1231,10 @@
       "name": "navigation-menu",
       "type": "registry:ui",
       "title": "Navigation Menu",
-      "description": "Navigation Menu component from Elementra UI.",
+      "description": "A structured collection of links for primary site or application navigation.",
+      "categories": [
+        "Navigation"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -1061,7 +1250,10 @@
       "name": "notification-center",
       "type": "registry:ui",
       "title": "Notification Center",
-      "description": "Notification Center component from Elementra UI.",
+      "description": "SaaS header inbox bell with unread badge, All / Unread tabs, mark-as-read actions, dismiss controls, and empty states.",
+      "categories": [
+        "Overlays & Feedback"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -1078,7 +1270,10 @@
       "name": "pagination",
       "type": "registry:ui",
       "title": "Pagination",
-      "description": "Pagination component from Elementra UI.",
+      "description": "Page navigation controls with previous, next, and page index links.",
+      "categories": [
+        "Navigation"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -1095,7 +1290,10 @@
       "name": "password-strength",
       "type": "registry:ui",
       "title": "Password Strength",
-      "description": "Password Strength component from Elementra UI.",
+      "description": "Real-time password field with visibility toggle, 4-segment strength meter, and customizable rule checklist.",
+      "categories": [
+        "Inputs & Forms"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -1112,7 +1310,10 @@
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
-      "description": "Popover component from Elementra UI.",
+      "description": "Displays rich interactive content in a floating panel triggered on click.",
+      "categories": [
+        "Overlays & Feedback"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -1128,7 +1329,10 @@
       "name": "presence-stack",
       "type": "registry:ui",
       "title": "Presence Stack",
-      "description": "Presence Stack component from Elementra UI.",
+      "description": "Live collaborator avatar stack with status dots, overflow count, and active viewer label.",
+      "categories": [
+        "Collaboration & Workflow"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -1144,7 +1348,10 @@
       "name": "pricing-card",
       "type": "registry:ui",
       "title": "Pricing Card",
-      "description": "Pricing Card component from Elementra UI.",
+      "description": "SaaS subscription tier card with popular highlight, feature availability list, and action button.",
+      "categories": [
+        "Data & Analytics"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -1161,7 +1368,10 @@
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",
-      "description": "Progress component from Elementra UI.",
+      "description": "Displays an indicator showing the completion progress of a task or metric.",
+      "categories": [
+        "Overlays & Feedback"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -1177,7 +1387,10 @@
       "name": "prompt-input",
       "type": "registry:ui",
       "title": "Prompt Input",
-      "description": "Prompt Input component from Elementra UI.",
+      "description": "Auto-expanding prompt composer with four variants, three sizes, attachment chips, and streaming stop state.",
+      "categories": [
+        "AI & Agents"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -1194,7 +1407,10 @@
       "name": "queue-bar",
       "type": "registry:ui",
       "title": "Queue Bar",
-      "description": "Queue Bar component from Elementra UI.",
+      "description": "Compact follow-up queue strip displayed above an agent composer when a response is still running.",
+      "categories": [
+        "AI & Agents"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -1211,7 +1427,10 @@
       "name": "radio",
       "type": "registry:ui",
       "title": "Radio",
-      "description": "Radio component from Elementra UI.",
+      "description": "A set of mutually exclusive options where only one item can be selected at a time.",
+      "categories": [
+        "Inputs & Forms"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -1226,8 +1445,11 @@
     {
       "name": "react-signature",
       "type": "registry:ui",
-      "title": "React Signature",
-      "description": "React Signature component from Elementra UI.",
+      "title": "Signature",
+      "description": "A vector signature canvas with smooth stroke rendering and customizable ink color.",
+      "categories": [
+        "Inputs & Forms"
+      ],
       "dependencies": [
         "@uiw/react-signature",
         "clsx",
@@ -1245,7 +1467,10 @@
       "name": "reasoning-block",
       "type": "registry:ui",
       "title": "Reasoning Block",
-      "description": "Reasoning Block component from Elementra UI.",
+      "description": "Collapsible disclosure block for displaying model thinking traces across four restrained variants.",
+      "categories": [
+        "AI & Agents"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -1262,7 +1487,10 @@
       "name": "resizable",
       "type": "registry:ui",
       "title": "Resizable",
-      "description": "Resizable component from Elementra UI.",
+      "description": "Split-pane layout containers with draggable divider handles.",
+      "categories": [
+        "Layout & Data"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -1278,7 +1506,10 @@
       "name": "scratch-to-reveal",
       "type": "registry:ui",
       "title": "Scratch To Reveal",
-      "description": "Scratch To Reveal component from Elementra UI.",
+      "description": "An interactive canvas surface users can wipe away with pointer or touch input to reveal hidden content.",
+      "categories": [
+        "Display & Media"
+      ],
       "dependencies": [
         "clsx",
         "framer-motion",
@@ -1295,7 +1526,10 @@
       "name": "scroll-area",
       "type": "registry:ui",
       "title": "Scroll Area",
-      "description": "Scroll Area component from Elementra UI.",
+      "description": "Augments native scroll behavior with consistent, theme-aware scrollbars across browsers.",
+      "categories": [
+        "Layout & Data"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -1311,7 +1545,10 @@
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
-      "description": "Select component from Elementra UI.",
+      "description": "Displays a list of options in a dropdown menu triggered by a button.",
+      "categories": [
+        "Inputs & Forms"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -1328,7 +1565,10 @@
       "name": "separator",
       "type": "registry:ui",
       "title": "Separator",
-      "description": "Separator component from Elementra UI.",
+      "description": "Visually or semantically divides adjacent sections of content.",
+      "categories": [
+        "Layout & Data"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -1344,7 +1584,10 @@
       "name": "sheet",
       "type": "registry:ui",
       "title": "Sheet",
-      "description": "Sheet component from Elementra UI.",
+      "description": "A slide-over overlay panel that complements the main screen content.",
+      "categories": [
+        "Overlays & Feedback"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -1361,7 +1604,10 @@
       "name": "shortcut-key",
       "type": "registry:ui",
       "title": "Shortcut Key",
-      "description": "Shortcut Key component from Elementra UI.",
+      "description": "Inline keyboard key caps and structured keybinding cheat-sheet lists.",
+      "categories": [
+        "Developer Tools"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -1377,7 +1623,10 @@
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
-      "description": "Sidebar component from Elementra UI.",
+      "description": "A persistent, collapsible side navigation rail for applications and documentation.",
+      "categories": [
+        "Navigation"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -1394,7 +1643,10 @@
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",
-      "description": "Skeleton component from Elementra UI.",
+      "description": "Placeholder blocks displayed while content is loading to preserve layout stability.",
+      "categories": [
+        "Overlays & Feedback"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -1410,7 +1662,10 @@
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
-      "description": "Slider component from Elementra UI.",
+      "description": "An input where the user selects a numeric value from within a given range.",
+      "categories": [
+        "Inputs & Forms"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -1426,7 +1681,10 @@
       "name": "sortable-list",
       "type": "registry:ui",
       "title": "Sortable List",
-      "description": "Sortable List component from Elementra UI.",
+      "description": "Reorderable list supporting drag-and-drop plus accessible move-up and move-down keyboard controls.",
+      "categories": [
+        "Collaboration & Workflow"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -1443,7 +1701,10 @@
       "name": "source-preview",
       "type": "registry:ui",
       "title": "Source Preview",
-      "description": "Source Preview component from Elementra UI.",
+      "description": "Retrieved RAG document chunk card showing source metadata, similarity score, and excerpt.",
+      "categories": [
+        "AI & Agents"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -1460,7 +1721,10 @@
       "name": "split-button",
       "type": "registry:ui",
       "title": "Split Button",
-      "description": "Split Button component from Elementra UI.",
+      "description": "Primary CTA button paired with an attached dropdown menu of secondary actions.",
+      "categories": [
+        "Inputs & Forms"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -1477,7 +1741,10 @@
       "name": "stat-card",
       "type": "registry:ui",
       "title": "Stat Card",
-      "description": "Stat Card component from Elementra UI.",
+      "description": "Clean KPI card with four surface variants, three sizes, trend delta chips, and inline bar sparklines.",
+      "categories": [
+        "Data & Analytics"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -1494,7 +1761,10 @@
       "name": "stepper",
       "type": "registry:ui",
       "title": "Stepper",
-      "description": "Stepper component from Elementra UI.",
+      "description": "Multi-step progress indicator for onboarding wizards, checkout flows, and setup pipelines.",
+      "categories": [
+        "Navigation"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -1511,7 +1781,10 @@
       "name": "streaming-text",
       "type": "registry:ui",
       "title": "Streaming Text",
-      "description": "Streaming Text component from Elementra UI.",
+      "description": "Progressive token-by-token text reveal for assistant responses with configurable typography and cursor styles.",
+      "categories": [
+        "AI & Agents"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -1527,7 +1800,10 @@
       "name": "suggested-prompts",
       "type": "registry:ui",
       "title": "Suggested Prompts",
-      "description": "Suggested Prompts component from Elementra UI.",
+      "description": "Grid, pill strip, or list of starter prompt suggestions for empty AI chat and copilot screens.",
+      "categories": [
+        "AI & Agents"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -1544,7 +1820,10 @@
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
-      "description": "Switch component from Elementra UI.",
+      "description": "A toggle control for switching between two mutually exclusive states.",
+      "categories": [
+        "Inputs & Forms"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -1560,7 +1839,10 @@
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
-      "description": "Tabs component from Elementra UI.",
+      "description": "A set of layered content sections displayed one at a time.",
+      "categories": [
+        "Navigation"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -1576,7 +1858,10 @@
       "name": "tag-input",
       "type": "registry:ui",
       "title": "Tag Input",
-      "description": "Tag Input component from Elementra UI.",
+      "description": "Chip input supporting Enter/comma entry, Backspace deletion, comma/newline bulk paste, deduplication, and suggestions.",
+      "categories": [
+        "Inputs & Forms"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -1593,7 +1878,10 @@
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
-      "description": "Textarea component from Elementra UI.",
+      "description": "A multi-line text input field for longer notes, comments, and descriptions.",
+      "categories": [
+        "Inputs & Forms"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -1609,7 +1897,10 @@
       "name": "timeline",
       "type": "registry:ui",
       "title": "Timeline",
-      "description": "Timeline component from Elementra UI.",
+      "description": "Vertical or horizontal sequence for changelogs, release histories, and project milestones.",
+      "categories": [
+        "Data & Analytics"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -1625,7 +1916,10 @@
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
-      "description": "Toast component from Elementra UI.",
+      "description": "Non-blocking floating notification stack managed via ToastProvider and useToast().",
+      "categories": [
+        "Overlays & Feedback"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -1642,7 +1936,10 @@
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",
-      "description": "Toggle component from Elementra UI.",
+      "description": "A two-state button that can be either on or off, ideal for formatting toolbars.",
+      "categories": [
+        "Inputs & Forms"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -1658,7 +1955,10 @@
       "name": "token-meter",
       "type": "registry:ui",
       "title": "Token Meter",
-      "description": "Token Meter component from Elementra UI.",
+      "description": "Context window usage meter with segmented token breakdown, percentage fill, and optional cost readout.",
+      "categories": [
+        "AI & Agents"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -1674,7 +1974,10 @@
       "name": "tool-call",
       "type": "registry:ui",
       "title": "Tool Call",
-      "description": "Tool Call component from Elementra UI.",
+      "description": "Structured card for inspecting AI agent tool invocations with default, compact, and dark terminal variants.",
+      "categories": [
+        "AI & Agents"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -1691,7 +1994,10 @@
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
-      "description": "Tooltip component from Elementra UI.",
+      "description": "A brief informational label revealed when an element receives hover or keyboard focus.",
+      "categories": [
+        "Overlays & Feedback"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -1707,7 +2013,10 @@
       "name": "tree-view",
       "type": "registry:ui",
       "title": "Tree View",
-      "description": "Tree View component from Elementra UI.",
+      "description": "Searchable hierarchical explorer for files, folders, and nested navigation trees.",
+      "categories": [
+        "Layout & Data"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -1724,7 +2033,10 @@
       "name": "usage-chart",
       "type": "registry:ui",
       "title": "Usage Chart",
-      "description": "Usage Chart component from Elementra UI.",
+      "description": "Lightweight, dependency-free bar chart card for tracking token usage, request volume, or latency.",
+      "categories": [
+        "AI & Agents"
+      ],
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -1740,7 +2052,10 @@
       "name": "voice-waveform",
       "type": "registry:ui",
       "title": "Voice Waveform",
-      "description": "Voice Waveform component from Elementra UI.",
+      "description": "Compact audio visualizer strip for real-time voice assistants with mute and stop controls.",
+      "categories": [
+        "AI & Agents"
+      ],
       "dependencies": [
         "clsx",
         "lucide-react",

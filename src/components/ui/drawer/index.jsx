@@ -3,32 +3,31 @@ import React, { useState, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
 
-/**
- * Drawer — mobile-first bottom slide-up sheet component
- *
- * Props for Drawer:
- * - open: boolean (controlled)
- * - defaultOpen: boolean (uncontrolled)
- * - onOpenChange: (open: boolean) => void
- *
- * Sub-components: DrawerTrigger, DrawerContent, DrawerHandle,
- *   DrawerHeader, DrawerTitle, DrawerDescription, DrawerFooter, DrawerClose
- */
-
 const DrawerContext = React.createContext({});
 
-export function Drawer({ open: controlledOpen, defaultOpen = false, onOpenChange, children }) {
+export function Drawer({
+  open: controlledOpen,
+  defaultOpen = false,
+  onOpenChange,
+  position = "bottom",
+  children,
+}) {
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
   const open = controlledOpen !== undefined ? controlledOpen : internalOpen;
 
-  const setOpen = useCallback((next) => {
-    if (controlledOpen === undefined) setInternalOpen(next);
-    onOpenChange?.(next);
-  }, [controlledOpen, onOpenChange]);
+  const setOpen = useCallback(
+    (next) => {
+      if (controlledOpen === undefined) setInternalOpen(next);
+      onOpenChange?.(next);
+    },
+    [controlledOpen, onOpenChange]
+  );
 
   useEffect(() => {
     if (!open) return;
-    const handler = (e) => { if (e.key === "Escape") setOpen(false); };
+    const handler = (e) => {
+      if (e.key === "Escape") setOpen(false);
+    };
     document.addEventListener("keydown", handler);
     return () => document.removeEventListener("keydown", handler);
   }, [open, setOpen]);
@@ -37,11 +36,13 @@ export function Drawer({ open: controlledOpen, defaultOpen = false, onOpenChange
     if (typeof document === "undefined") return;
     if (open) document.body.style.overflow = "hidden";
     else document.body.style.overflow = "";
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [open]);
 
   return (
-    <DrawerContext.Provider value={{ open, setOpen }}>
+    <DrawerContext.Provider value={{ open, setOpen, position }}>
       {children}
     </DrawerContext.Provider>
   );
@@ -52,13 +53,19 @@ export function DrawerTrigger({ asChild, children, className, ...props }) {
   if (asChild && React.isValidElement(children)) {
     return React.cloneElement(children, {
       ...children.props,
-      onClick: (e) => { children.props.onClick?.(e); setOpen(true); },
+      onClick: (e) => {
+        children.props.onClick?.(e);
+        setOpen(true);
+      },
     });
   }
   return (
     <button
       type="button"
-      className={cn("inline-flex items-center justify-center", className)}
+      className={cn(
+        "inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+        className
+      )}
       onClick={() => setOpen(true)}
       {...props}
     >
@@ -67,23 +74,57 @@ export function DrawerTrigger({ asChild, children, className, ...props }) {
   );
 }
 
-export function DrawerContent({ className, children, ...props }) {
-  const { open, setOpen } = React.useContext(DrawerContext);
+export function DrawerContent({ position: positionProp, className, children, ...props }) {
+  const { open, setOpen, position: ctxPosition } = React.useContext(DrawerContext);
+  const position = positionProp || ctxPosition || "bottom";
   const [mounted, setMounted] = useState(false);
+  const panelRef = React.useRef(null);
+  const previousFocusRef = React.useRef(null);
+
   useEffect(() => setMounted(true), []);
 
+  useEffect(() => {
+    if (!mounted || typeof document === "undefined") return;
+    if (open) {
+      previousFocusRef.current = document.activeElement;
+      panelRef.current?.focus({ preventScroll: true });
+    } else if (previousFocusRef.current && typeof previousFocusRef.current.focus === "function") {
+      previousFocusRef.current.focus({ preventScroll: true });
+      previousFocusRef.current = null;
+    }
+  }, [open, mounted]);
+
   if (!mounted || typeof document === "undefined") return null;
+
+  const panelPosClasses = {
+    bottom: cn(
+      "bottom-0 left-0 right-0 max-h-[90dvh] rounded-t-2xl border-t",
+      open ? "translate-y-0" : "translate-y-full"
+    ),
+    top: cn(
+      "top-0 left-0 right-0 max-h-[90dvh] rounded-b-2xl border-b",
+      open ? "translate-y-0" : "-translate-y-full"
+    ),
+    right: cn(
+      "top-0 bottom-0 right-0 w-full max-w-md border-l",
+      open ? "translate-x-0" : "translate-x-full"
+    ),
+    left: cn(
+      "top-0 bottom-0 left-0 w-full max-w-md border-r",
+      open ? "translate-x-0" : "-translate-x-full"
+    ),
+  };
 
   return createPortal(
     <div
       aria-modal="true"
+      aria-hidden={!open}
       role="dialog"
       className={cn(
         "fixed inset-0 z-50",
-        open ? "pointer-events-auto" : "pointer-events-none"
+        open ? "pointer-events-auto visible" : "pointer-events-none invisible"
       )}
     >
-      {/* Backdrop */}
       <div
         className={cn(
           "absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300",
@@ -91,19 +132,18 @@ export function DrawerContent({ className, children, ...props }) {
         )}
         onClick={() => setOpen(false)}
       />
-      {/* Drawer panel */}
       <div
+        ref={panelRef}
+        tabIndex={-1}
         className={cn(
-          "absolute bottom-0 left-0 right-0 bg-background border-t border-border rounded-t-2xl shadow-2xl",
-          "transition-transform duration-300 ease-out",
-          "max-h-[90dvh] flex flex-col",
-          open ? "translate-y-0" : "translate-y-full",
+          "absolute flex flex-col border-border bg-card text-card-foreground shadow-2xl transition-transform duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+          panelPosClasses[position] || panelPosClasses.bottom,
           className
         )}
         {...props}
       >
-        <DrawerHandle />
-        <div className="overflow-y-auto flex-1">{children}</div>
+        {(position === "bottom" || position === "top") && <DrawerHandle />}
+        <div className="flex-1 overflow-y-auto">{children}</div>
       </div>
     </div>,
     document.body
@@ -113,45 +153,30 @@ export function DrawerContent({ className, children, ...props }) {
 export function DrawerHandle({ className, ...props }) {
   return (
     <div
-      className={cn("flex justify-center pt-3 pb-1 cursor-grab active:cursor-grabbing", className)}
+      className={cn("flex cursor-grab justify-center pb-1 pt-3 active:cursor-grabbing", className)}
       {...props}
     >
-      <div className="w-10 h-1 rounded-full bg-muted-foreground/30" />
+      <div className="h-1 w-10 rounded-full bg-muted-foreground/30" />
     </div>
   );
 }
 
 export function DrawerHeader({ className, children, ...props }) {
-  return (
-    <div className={cn("px-6 pt-4 pb-2", className)} {...props}>
-      {children}
-    </div>
-  );
+  return <div className={cn("px-6 pb-2 pt-4", className)} {...props}>{children}</div>;
 }
 
 export function DrawerTitle({ className, children, ...props }) {
-  return (
-    <h2 className={cn("text-lg font-semibold text-foreground", className)} {...props}>
-      {children}
-    </h2>
-  );
+  return <h2 className={cn("text-lg font-semibold text-foreground", className)} {...props}>{children}</h2>;
 }
 
 export function DrawerDescription({ className, children, ...props }) {
-  return (
-    <p className={cn("text-sm text-muted-foreground mt-1 leading-relaxed", className)} {...props}>
-      {children}
-    </p>
-  );
+  return <p className={cn("mt-1 text-sm leading-relaxed text-muted-foreground", className)} {...props}>{children}</p>;
 }
 
 export function DrawerFooter({ className, children, ...props }) {
   return (
     <div
-      className={cn(
-        "flex flex-col gap-3 px-6 py-4 border-t border-border mt-auto",
-        className
-      )}
+      className={cn("mt-auto flex flex-col gap-3 border-t border-border px-6 py-4", className)}
       {...props}
     >
       {children}
@@ -164,15 +189,17 @@ export function DrawerClose({ asChild, children, className, ...props }) {
   if (asChild && React.isValidElement(children)) {
     return React.cloneElement(children, {
       ...children.props,
-      onClick: (e) => { children.props.onClick?.(e); setOpen(false); },
+      onClick: (e) => {
+        children.props.onClick?.(e);
+        setOpen(false);
+      },
     });
   }
   return (
     <button
       type="button"
       className={cn(
-        "inline-flex items-center justify-center h-10 px-4 rounded-lg text-sm font-medium",
-        "border border-border bg-background hover:bg-muted text-foreground transition-colors",
+        "inline-flex h-9 items-center justify-center rounded-lg border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
         className
       )}
       onClick={() => setOpen(false)}

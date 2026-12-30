@@ -3,7 +3,11 @@
   "name": "label",
   "type": "registry:ui",
   "title": "Label",
-  "description": "Label component from Elementra UI.",
+  "description": "Renders an accessible label associated with a form control.",
+  "categories": [
+    "Inputs & Forms"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/label",
   "dependencies": [
     "clsx",
     "tailwind-merge"

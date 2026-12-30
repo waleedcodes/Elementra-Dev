@@ -3,7 +3,11 @@
   "name": "sheet",
   "type": "registry:ui",
   "title": "Sheet",
-  "description": "Sheet component from Elementra UI.",
+  "description": "A slide-over overlay panel that complements the main screen content.",
+  "categories": [
+    "Overlays & Feedback"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/sheet",
   "dependencies": [
     "clsx",
     "lucide-react",

@@ -3,7 +3,11 @@
   "name": "branch-switcher",
   "type": "registry:ui",
   "title": "Branch Switcher",
-  "description": "Branch Switcher component from Elementra UI.",
+  "description": "Compact version navigator for cycling between regenerated assistant responses or edited prompt branches.",
+  "categories": [
+    "AI & Agents"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/branch-switcher",
   "dependencies": [
     "clsx",
     "lucide-react",

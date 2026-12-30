@@ -3,7 +3,11 @@
   "name": "select",
   "type": "registry:ui",
   "title": "Select",
-  "description": "Select component from Elementra UI.",
+  "description": "Displays a list of options in a dropdown menu triggered by a button.",
+  "categories": [
+    "Inputs & Forms"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/select",
   "dependencies": [
     "clsx",
     "lucide-react",

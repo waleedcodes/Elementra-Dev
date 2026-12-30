@@ -3,7 +3,11 @@
   "name": "banner",
   "type": "registry:ui",
   "title": "Banner",
-  "description": "Banner component from Elementra UI.",
+  "description": "Dismissible announcement, status, warning, and release banner bar with optional sticky positioning.",
+  "categories": [
+    "Overlays & Feedback"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/banner",
   "dependencies": [
     "clsx",
     "lucide-react",

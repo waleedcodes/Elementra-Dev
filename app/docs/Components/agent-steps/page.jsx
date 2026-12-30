@@ -14,7 +14,7 @@ import {
 const steps = [
   {
     title: "Inspect repository structure",
-    description: "Mapped 89 components under src/components/ui.",
+    description: "Mapped 105 components under src/components/ui.",
     status: "completed",
     duration: "0.4s",
   },
@@ -46,7 +46,7 @@ const shortSteps = [
 const defaultCode = `import { AgentSteps } from "@/components/ui/agent-steps";
 
 const steps = [
-  { title: "Inspect repository", description: "Mapped 89 components.", status: "completed", duration: "0.4s" },
+  { title: "Inspect repository", description: "Mapped 105 components.", status: "completed", duration: "0.4s" },
   { title: "Update docs", description: "Generated API pages.", status: "completed", duration: "1.8s" },
   { title: "Run build", description: "Verifying static output.", status: "active" },
   { title: "Publish summary", description: "Prepare changelog.", status: "pending" },

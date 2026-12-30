@@ -3,7 +3,11 @@
   "name": "hover-card",
   "type": "registry:ui",
   "title": "Hover Card",
-  "description": "Hover Card component from Elementra UI.",
+  "description": "Shows a contextual preview card when a user hovers over or focuses a link or trigger.",
+  "categories": [
+    "Overlays & Feedback"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/hover-card",
   "dependencies": [
     "clsx",
     "tailwind-merge"

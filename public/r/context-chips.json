@@ -3,7 +3,11 @@
   "name": "context-chips",
   "type": "registry:ui",
   "title": "Context Chips",
-  "description": "Context Chips component from Elementra UI.",
+  "description": "Manageable chip bar representing files, docs, URLs, and MCP servers attached to an AI session.",
+  "categories": [
+    "AI & Agents"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/context-chips",
   "dependencies": [
     "clsx",
     "lucide-react",

@@ -3,7 +3,11 @@
   "name": "textarea",
   "type": "registry:ui",
   "title": "Textarea",
-  "description": "Textarea component from Elementra UI.",
+  "description": "A multi-line text input field for longer notes, comments, and descriptions.",
+  "categories": [
+    "Inputs & Forms"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/textarea",
   "dependencies": [
     "clsx",
     "tailwind-merge"

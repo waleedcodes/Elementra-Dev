@@ -3,7 +3,11 @@
   "name": "presence-stack",
   "type": "registry:ui",
   "title": "Presence Stack",
-  "description": "Presence Stack component from Elementra UI.",
+  "description": "Live collaborator avatar stack with status dots, overflow count, and active viewer label.",
+  "categories": [
+    "Collaboration & Workflow"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/presence-stack",
   "dependencies": [
     "clsx",
     "tailwind-merge"

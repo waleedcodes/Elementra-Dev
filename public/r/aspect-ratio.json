@@ -3,7 +3,11 @@
   "name": "aspect-ratio",
   "type": "registry:ui",
   "title": "Aspect Ratio",
-  "description": "Aspect Ratio component from Elementra UI.",
+  "description": "Displays media and content within a fixed width-to-height proportion to prevent layout shift.",
+  "categories": [
+    "Layout & Data"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/aspect-ratio",
   "dependencies": [
     "clsx",
     "tailwind-merge"

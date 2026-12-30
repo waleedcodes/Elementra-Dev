@@ -101,7 +101,7 @@ export function TeamOverviewBlock() {
         <UsageChart variant="default" title="Weekly installs" data={chartData} />
         <ActivityFeed variant="bordered" items={activity} />
       </div>
-      <KanbanCard variant="priority" id="EL-102" title="Publish v1.1.0 registry" priority="high" tags={["cli", "npm"]} assignee="AR" />
+      <KanbanCard variant="priority" id="EL-102" title="Publish v1.2.0 registry" priority="high" tags={["cli", "npm"]} assignee="AR" />
     </div>
   );
 }`;
@@ -126,9 +126,9 @@ const diffLines = [
 ];
 
 const logs = [
-  { timestamp: "02:04:11", level: "info", message: "Generated 89 registry items" },
+  { timestamp: "02:04:11", level: "info", message: "Generated 105 registry items" },
   { timestamp: "02:04:13", level: "info", message: "Compiled ESM + CJS bundles" },
-  { timestamp: "02:04:14", level: "success", message: "All 7 tests passed" },
+  { timestamp: "02:04:14", level: "success", message: "All 12 tests passed" },
 ];
 
 const models = [
@@ -144,10 +144,10 @@ const segments = [
 ];
 
 const metrics = [
-  { label: "Components", value: "89", hint: "9 categories" },
-  { label: "Registry items", value: "89", hint: "/r/*.json" },
-  { label: "CLI commands", value: "6", hint: "init → doctor" },
-  { label: "Tests passing", value: "7/7", hint: "Jest + CLI" },
+  { label: "Components", value: "105", hint: "9 categories" },
+  { label: "Registry items", value: "105", hint: "/r/*.json" },
+  { label: "CLI commands", value: "8", hint: "init → validate" },
+  { label: "Tests passing", value: "12/12", hint: "Jest + MCP" },
 ];
 
 const usageData = [
@@ -160,7 +160,7 @@ const usageData = [
 
 const activity = [
   { id: "1", actor: "Alex Rivera", initials: "AR", action: "built", target: "public/r/registry.json", timestamp: "2m ago", tag: "registry" },
-  { id: "2", actor: "Sana Khan", initials: "SK", action: "verified", target: "elementra-ui v1.1.0", timestamp: "18m ago" },
+  { id: "2", actor: "Sana Khan", initials: "SK", action: "verified", target: "elementra-ui v1.2.0", timestamp: "18m ago" },
   { id: "3", actor: "Maya Patel", initials: "MP", action: "added", target: "/llms.txt", timestamp: "42m ago", tag: "docs" },
 ];
 
@@ -232,14 +232,14 @@ export default function BlocksPage() {
             <ReasoningBlock
               variant="bordered"
               duration="1.9s"
-              content="Checking package.json exports against tsup output and scanning all 89 component templates."
+              content="Checking package.json exports against tsup output and scanning all 105 component templates."
             />
             <ToolCall
               variant="terminal"
               name="sync_templates"
               status="completed"
               duration="120ms"
-              args={{ count: 89 }}
+              args={{ count: 105 }}
               result={{ ok: true }}
             />
             <ApprovalCard
@@ -340,7 +340,7 @@ export default function BlocksPage() {
             <KanbanCard
               variant="priority"
               id="EL-102"
-              title="Publish elementra-ui v1.1.0 to npm"
+              title="Publish elementra-ui v1.2.0 to npm"
               priority="high"
               tags={["cli", "registry"]}
               assignee="AR"

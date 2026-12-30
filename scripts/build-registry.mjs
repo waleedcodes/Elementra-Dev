@@ -7,6 +7,21 @@ const __dirname = path.dirname(__filename);
 const appRoot = path.resolve(__dirname, "..");
 const uiDir = path.join(appRoot, "src", "components", "ui");
 const outDir = path.join(appRoot, "public", "r");
+const BASE_URL = "https://elementra-ui.vercel.app";
+
+const siblingCatalogPath = path.resolve(appRoot, "..", "elementra-ui", "templates", "catalog.json");
+const localCatalogPath = path.join(appRoot, "lib", "catalog.json");
+
+let catalog = null;
+if (fs.existsSync(siblingCatalogPath)) {
+  catalog = JSON.parse(fs.readFileSync(siblingCatalogPath, "utf8"));
+  if (fs.existsSync(path.dirname(localCatalogPath))) {
+    fs.writeFileSync(localCatalogPath, JSON.stringify(catalog, null, 2) + "\n", "utf8");
+  }
+} else if (fs.existsSync(localCatalogPath)) {
+  catalog = JSON.parse(fs.readFileSync(localCatalogPath, "utf8"));
+}
+const catalogBySlug = new Map((catalog?.components || []).map((c) => [c.slug, c]));
 
 const BUILTIN_DEPS = new Set([
   "react",
@@ -85,12 +100,20 @@ for (const name of entries) {
 
   if (files.length === 0) continue;
 
+  const meta = catalogBySlug.get(name);
+  const title = meta?.title || toTitle(name);
+  const description = meta?.description || `${title} component from Elementra UI.`;
+  const categories = meta?.category ? [meta.category] : undefined;
+  const docs = meta?.docsPath ? `View docs at ${BASE_URL}${meta.docsPath}` : undefined;
+
   const itemPayload = {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
     name,
     type: "registry:ui",
-    title: toTitle(name),
-    description: `${toTitle(name)} component from Elementra UI.`,
+    title,
+    description,
+    ...(categories ? { categories } : {}),
+    ...(docs ? { docs } : {}),
     dependencies: Array.from(allDeps).sort(),
     files,
   };
@@ -106,9 +129,18 @@ for (const name of entries) {
     type: "registry:ui",
     title: itemPayload.title,
     description: itemPayload.description,
+    ...(categories ? { categories } : {}),
     dependencies: itemPayload.dependencies,
     files: files.map(({ path: p, type }) => ({ path: p, type })),
   });
+}
+
+if (catalog) {
+  fs.writeFileSync(
+    path.join(outDir, "catalog.json"),
+    JSON.stringify(catalog, null, 2) + "\n",
+    "utf8"
+  );
 }
 
 const registryPayload = {

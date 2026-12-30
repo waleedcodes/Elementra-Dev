@@ -3,7 +3,11 @@
   "name": "key-value-editor",
   "type": "registry:ui",
   "title": "Key Value Editor",
-  "description": "Key Value Editor component from Elementra UI.",
+  "description": "Structured editor for environment variables, HTTP headers, and metadata pairs with secret masking and .env bulk paste.",
+  "categories": [
+    "Developer Tools"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/key-value-editor",
   "dependencies": [
     "clsx",
     "lucide-react",

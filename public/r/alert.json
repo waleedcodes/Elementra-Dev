@@ -3,7 +3,11 @@
   "name": "alert",
   "type": "registry:ui",
   "title": "Alert",
-  "description": "Alert component from Elementra UI.",
+  "description": "Displays a prominent inline message to call attention to status updates, warnings, or errors.",
+  "categories": [
+    "Overlays & Feedback"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/alert",
   "dependencies": [
     "clsx",
     "tailwind-merge"

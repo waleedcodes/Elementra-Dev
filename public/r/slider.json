@@ -3,7 +3,11 @@
   "name": "slider",
   "type": "registry:ui",
   "title": "Slider",
-  "description": "Slider component from Elementra UI.",
+  "description": "An input where the user selects a numeric value from within a given range.",
+  "categories": [
+    "Inputs & Forms"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/slider",
   "dependencies": [
     "clsx",
     "tailwind-merge"

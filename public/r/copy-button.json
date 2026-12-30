@@ -3,7 +3,11 @@
   "name": "copy-button",
   "type": "registry:ui",
   "title": "Copy Button",
-  "description": "Copy Button component from Elementra UI.",
+  "description": "Accessible clipboard button with animated Copy → Check feedback and legacy execCommand fallback.",
+  "categories": [
+    "Developer Tools"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/copy-button",
   "dependencies": [
     "clsx",
     "lucide-react",

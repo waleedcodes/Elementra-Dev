@@ -3,7 +3,11 @@
   "name": "citation-pill",
   "type": "registry:ui",
   "title": "Citation Pill",
-  "description": "Citation Pill component from Elementra UI.",
+  "description": "Inline RAG source reference chips with click-to-preview excerpts and a compact source list footer.",
+  "categories": [
+    "AI & Agents"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/citation-pill",
   "dependencies": [
     "clsx",
     "lucide-react",

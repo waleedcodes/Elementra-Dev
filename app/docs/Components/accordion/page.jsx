@@ -116,6 +116,9 @@ export default function AccordionDocPage() {
 
       <DocSection title="Installation">
         <InstallCommand command="npx elementra-ui add accordion" />
+        <p className="text-xs text-muted-foreground">
+          Dependencies: <code className="font-mono text-foreground">clsx</code>, <code className="font-mono text-foreground">tailwind-merge</code>, <code className="font-mono text-foreground">lucide-react</code>
+        </p>
       </DocSection>
 
       <DocSection title="Examples">

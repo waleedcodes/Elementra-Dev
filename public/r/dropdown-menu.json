@@ -3,7 +3,11 @@
   "name": "dropdown-menu",
   "type": "registry:ui",
   "title": "Dropdown Menu",
-  "description": "Dropdown Menu component from Elementra UI.",
+  "description": "Displays a list of actions or options revealed by clicking a trigger button.",
+  "categories": [
+    "Navigation"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/dropdown-menu",
   "dependencies": [
     "clsx",
     "tailwind-merge"

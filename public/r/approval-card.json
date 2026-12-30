@@ -3,7 +3,11 @@
   "name": "approval-card",
   "type": "registry:ui",
   "title": "Approval Card",
-  "description": "Approval Card component from Elementra UI.",
+  "description": "Human-in-the-loop confirmation card with default, compact, and inline variants.",
+  "categories": [
+    "AI & Agents"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/approval-card",
   "dependencies": [
     "clsx",
     "lucide-react",

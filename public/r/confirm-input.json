@@ -3,7 +3,11 @@
   "name": "confirm-input",
   "type": "registry:ui",
   "title": "Confirm Input",
-  "description": "Confirm Input component from Elementra UI.",
+  "description": "Phrase-matched dangerous action guard for deleting workspaces, revoking tokens, or transferring ownership.",
+  "categories": [
+    "Overlays & Feedback"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/confirm-input",
   "dependencies": [
     "clsx",
     "lucide-react",

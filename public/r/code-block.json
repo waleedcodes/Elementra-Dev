@@ -3,7 +3,11 @@
   "name": "code-block",
   "type": "registry:ui",
   "title": "Code Block",
-  "description": "Code Block component from Elementra UI.",
+  "description": "Copyable source code panel with optional filename header, line numbers, dark surface, and collapsible view.",
+  "categories": [
+    "Developer Tools"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/code-block",
   "dependencies": [
     "clsx",
     "lucide-react",

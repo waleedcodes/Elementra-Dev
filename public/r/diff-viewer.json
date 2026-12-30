@@ -3,7 +3,11 @@
   "name": "diff-viewer",
   "type": "registry:ui",
   "title": "Diff Viewer",
-  "description": "Diff Viewer component from Elementra UI.",
+  "description": "Unified code diff view for reviewing AI-proposed edits with line numbers, change counts, and accept/reject controls.",
+  "categories": [
+    "AI & Agents"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/diff-viewer",
   "dependencies": [
     "clsx",
     "lucide-react",

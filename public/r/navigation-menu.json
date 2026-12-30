@@ -3,7 +3,11 @@
   "name": "navigation-menu",
   "type": "registry:ui",
   "title": "Navigation Menu",
-  "description": "Navigation Menu component from Elementra UI.",
+  "description": "A structured collection of links for primary site or application navigation.",
+  "categories": [
+    "Navigation"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/navigation-menu",
   "dependencies": [
     "clsx",
     "tailwind-merge"

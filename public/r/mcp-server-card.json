@@ -2,8 +2,12 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "mcp-server-card",
   "type": "registry:ui",
-  "title": "Mcp Server Card",
-  "description": "Mcp Server Card component from Elementra UI.",
+  "title": "MCP Server Card",
+  "description": "Connection management card for Model Context Protocol servers with transport tags, tool counts, and toggle controls.",
+  "categories": [
+    "AI & Agents"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/mcp-server-card",
   "dependencies": [
     "clsx",
     "lucide-react",

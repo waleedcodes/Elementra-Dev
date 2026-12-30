@@ -3,7 +3,11 @@
   "name": "filter-bar",
   "type": "registry:ui",
   "title": "Filter Bar",
-  "description": "Filter Bar component from Elementra UI.",
+  "description": "Search input paired with multi-facet dropdowns, removable active chips, Clear all, and live result counts.",
+  "categories": [
+    "Layout & Data"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/filter-bar",
   "dependencies": [
     "clsx",
     "lucide-react",

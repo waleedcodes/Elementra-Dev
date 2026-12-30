@@ -88,7 +88,7 @@ export function PromptInput({
       onClick={onStop}
       aria-label="Stop generating"
       className={cn(
-        "inline-flex h-7 w-7 shrink-0 items-center justify-center bg-foreground text-background transition-opacity hover:opacity-85",
+        "inline-flex h-7 w-7 shrink-0 items-center justify-center bg-foreground text-background transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
         isPill ? "rounded-full" : "rounded-md"
       )}
     >
@@ -101,8 +101,8 @@ export function PromptInput({
       disabled={!canSend}
       aria-label="Send prompt"
       className={cn(
-        "inline-flex h-7 w-7 shrink-0 items-center justify-center transition-colors",
-        isPill ? "rounded-full" : "rounded-md",
+        "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+        isPill && "rounded-full",
         canSend
           ? "bg-primary text-primary-foreground hover:opacity-90"
           : "bg-muted text-muted-foreground cursor-not-allowed"
@@ -129,7 +129,7 @@ export function PromptInput({
             onClick={onAttachClick}
             disabled={disabled}
             aria-label="Attach file"
-            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           >
             <Paperclip className="h-3.5 w-3.5" />
           </button>

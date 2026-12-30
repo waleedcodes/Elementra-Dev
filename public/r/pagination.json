@@ -3,7 +3,11 @@
   "name": "pagination",
   "type": "registry:ui",
   "title": "Pagination",
-  "description": "Pagination component from Elementra UI.",
+  "description": "Page navigation controls with previous, next, and page index links.",
+  "categories": [
+    "Navigation"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/pagination",
   "dependencies": [
     "clsx",
     "lucide-react",

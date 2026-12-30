@@ -2,8 +2,12 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "input-otp",
   "type": "registry:ui",
-  "title": "Input Otp",
-  "description": "Input Otp component from Elementra UI.",
+  "title": "Input OTP",
+  "description": "Accessible one-time passcode input with segmented character slots and keyboard focus progression.",
+  "categories": [
+    "Inputs & Forms"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/input-otp",
   "dependencies": [
     "clsx",
     "tailwind-merge"

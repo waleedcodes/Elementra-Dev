@@ -3,7 +3,11 @@
   "name": "accordion",
   "type": "registry:ui",
   "title": "Accordion",
-  "description": "Accordion component from Elementra UI.",
+  "description": "A vertically stacked set of interactive headings that each reveal an associated section of content.",
+  "categories": [
+    "Layout & Data"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/accordion",
   "dependencies": [
     "clsx",
     "lucide-react",

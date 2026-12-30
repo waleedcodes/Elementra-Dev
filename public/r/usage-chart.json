@@ -3,7 +3,11 @@
   "name": "usage-chart",
   "type": "registry:ui",
   "title": "Usage Chart",
-  "description": "Usage Chart component from Elementra UI.",
+  "description": "Lightweight, dependency-free bar chart card for tracking token usage, request volume, or latency.",
+  "categories": [
+    "AI & Agents"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/usage-chart",
   "dependencies": [
     "clsx",
     "tailwind-merge"

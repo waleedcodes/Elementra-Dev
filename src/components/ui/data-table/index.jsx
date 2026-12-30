@@ -1,23 +1,56 @@
 "use client";
-import React, { useState, useMemo, useEffect } from "react";
-import { ArrowDown, ArrowUp, ArrowUpDown, ChevronLeft, ChevronRight } from "lucide-react";
+import React, { useState, useMemo, useEffect, useId } from "react";
+import { ArrowDown, ArrowUp, ArrowUpDown, ChevronLeft, ChevronRight, Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+
+function resolveColumnKey(col, index) {
+  return col?.key ?? col?.accessorKey ?? col?.id ?? String(index);
+}
+
+function resolveColumnTitle(col) {
+  return col?.title ?? col?.header ?? col?.key ?? col?.accessorKey ?? "";
+}
 
 export function DataTable({
   data = [],
   columns = [],
   pageSize = 10,
   sortable = true,
+  searchable = false,
+  searchPlaceholder = "Search table...",
   emptyMessage = "No records found.",
   className,
   ...props
 }) {
   const [sortConfig, setSortConfig] = useState({ key: null, direction: "asc" });
+  const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
+  const searchId = useId();
+
+  const normalizedCols = useMemo(
+    () =>
+      columns.map((col, index) => ({
+        ...col,
+        _key: resolveColumnKey(col, index),
+        _title: resolveColumnTitle(col),
+      })),
+    [columns]
+  );
+
+  const filteredData = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!searchable || !q) return data;
+    return data.filter((row) =>
+      normalizedCols.some((col) => {
+        const val = row?.[col._key];
+        return val != null && String(val).toLowerCase().includes(q);
+      })
+    );
+  }, [data, normalizedCols, searchable, searchQuery]);
 
   const sortedData = useMemo(() => {
-    if (!sortConfig.key) return data;
-    return [...data].sort((a, b) => {
+    if (!sortConfig.key) return filteredData;
+    return [...filteredData].sort((a, b) => {
       const aVal = a?.[sortConfig.key];
       const bVal = b?.[sortConfig.key];
       if (aVal == null && bVal == null) return 0;
@@ -29,7 +62,7 @@ export function DataTable({
       const cmp = String(aVal).localeCompare(String(bVal), undefined, { numeric: true });
       return sortConfig.direction === "asc" ? cmp : -cmp;
     });
-  }, [data, sortConfig]);
+  }, [filteredData, sortConfig]);
 
   const totalPages = Math.max(1, Math.ceil(sortedData.length / Math.max(1, pageSize)));
 
@@ -45,20 +78,49 @@ export function DataTable({
   const handleSort = (column) => {
     if (!sortable || column.sortable === false) return;
     setSortConfig((prev) => ({
-      key: column.key,
-      direction: prev.key === column.key && prev.direction === "asc" ? "desc" : "asc",
+      key: column._key,
+      direction: prev.key === column._key && prev.direction === "asc" ? "desc" : "asc",
     }));
   };
 
   return (
-    <div className={cn("space-y-4", className)} {...props}>
+    <div className={cn("space-y-3", className)} {...props}>
+      {searchable && (
+        <div className="relative max-w-xs">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <input
+            id={searchId}
+            name="data-table-search"
+            type="text"
+            value={searchQuery}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              setCurrentPage(1);
+            }}
+            placeholder={searchPlaceholder}
+            aria-label={searchPlaceholder}
+            className="h-9 w-full rounded-lg border border-input bg-background pl-9 pr-8 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              aria-label="Clear search"
+              onClick={() => setSearchQuery("")}
+              className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </div>
+      )}
+
       <div className="w-full overflow-x-auto rounded-xl border border-border bg-card">
         <table className="w-full border-collapse text-sm">
           <thead>
             <tr className="border-b border-border bg-muted/40">
-              {columns.map((column) => {
+              {normalizedCols.map((column) => {
                 const canSort = sortable && column.sortable !== false;
-                const isSorted = sortConfig.key === column.key;
+                const isSorted = sortConfig.key === column._key;
                 const ariaSort = !canSort
                   ? undefined
                   : isSorted
@@ -69,19 +131,22 @@ export function DataTable({
 
                 return (
                   <th
-                    key={column.key}
+                    key={column._key}
                     scope="col"
                     aria-sort={ariaSort}
                     className={cn(
                       "h-11 px-4 text-left align-middle text-xs font-medium uppercase tracking-wider text-muted-foreground first:pl-5 last:pr-5",
-                      canSort && "cursor-pointer select-none transition-colors hover:bg-muted/70 hover:text-foreground"
+                      canSort && "select-none transition-colors hover:bg-muted/70 hover:text-foreground"
                     )}
-                    onClick={() => handleSort(column)}
                   >
-                    <div className="flex items-center gap-1.5 whitespace-nowrap">
-                      <span>{column.title}</span>
-                      {canSort && (
-                        isSorted ? (
+                    {canSort ? (
+                      <button
+                        type="button"
+                        onClick={() => handleSort(column)}
+                        className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm uppercase tracking-wider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+                      >
+                        <span>{column._title}</span>
+                        {isSorted ? (
                           sortConfig.direction === "asc" ? (
                             <ArrowUp className="h-3.5 w-3.5 text-primary" />
                           ) : (
@@ -89,9 +154,13 @@ export function DataTable({
                           )
                         ) : (
                           <ArrowUpDown className="h-3.5 w-3.5 opacity-40" />
-                        )
-                      )}
-                    </div>
+                        )}
+                      </button>
+                    ) : (
+                      <div className="flex items-center gap-1.5 whitespace-nowrap">
+                        <span>{column._title}</span>
+                      </div>
+                    )}
                   </th>
                 );
               })}
@@ -101,7 +170,7 @@ export function DataTable({
             {paginatedData.length === 0 ? (
               <tr>
                 <td
-                  colSpan={Math.max(1, columns.length)}
+                  colSpan={Math.max(1, normalizedCols.length)}
                   className="px-5 py-10 text-center text-sm text-muted-foreground"
                 >
                   {emptyMessage}
@@ -113,12 +182,16 @@ export function DataTable({
                   key={row?.id ?? index}
                   className="transition-colors hover:bg-muted/35"
                 >
-                  {columns.map((column) => (
+                  {normalizedCols.map((column) => (
                     <td
-                      key={column.key}
+                      key={column._key}
                       className="px-4 py-3.5 align-middle text-foreground first:pl-5 last:pr-5"
                     >
-                      {column.render ? column.render(row?.[column.key], row) : row?.[column.key]}
+                      {column.cell
+                        ? column.cell({ row: { original: row }, getValue: () => row?.[column._key] })
+                        : column.render
+                        ? column.render(row?.[column._key], row)
+                        : row?.[column._key]}
                     </td>
                   ))}
                 </tr>

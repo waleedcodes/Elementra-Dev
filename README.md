@@ -4,7 +4,7 @@
   <img src="./public/icon2.png" alt="Elementra UI Logo" width="120" height="120" />
   
   <h3>Build Beautiful UIs Fast</h3>
-  <p>A comprehensive React component library with 89 components across 9 categories for modern web applications</p>
+  <p>A comprehensive React component library with 105 components across 9 categories — built for humans and AI coding agents</p>
 
   [![NPM Version](https://img.shields.io/npm/v/elementra-ui?style=for-the-badge&color=F97316)](https://www.npmjs.com/package/elementra-ui)
   [![Downloads](https://img.shields.io/npm/dm/elementra-ui?style=for-the-badge&color=FB923C)](https://www.npmjs.com/package/elementra-ui)
@@ -85,11 +85,17 @@ Elementra UI is a comprehensive React component library designed for modern web 
 ```
 Elementra-Dev/
 ├── app/
-│   ├── docs/                      # Documentation routes (89 component showcase pages)
-│   │   ├── Components/            # e.g., agent-steps, button, code-block, prompt-input, tree-view
+│   ├── docs/                      # Documentation routes (105 component showcase pages + Blocks + MCP)
+│   │   ├── Blocks/
+│   │   ├── Components/            # e.g., agent-steps, button, code-block, data-table, prompt-input, tree-view
 │   │   ├── Installation/
-│   │   └── Introduction/
+│   │   ├── Introduction/
+│   │   └── MCP/
+│   ├── llms.txt/                  # Compact LLM index endpoint
+│   ├── llms-full.txt/             # Full machine-readable catalog, MCP & Solar Edge reference
 │   └── page.jsx                   # Homepage (uses active marketing components)
+│
+├── public/r/                      # Generated shadcn-compatible registry (/r/*.json, registry.json, catalog.json)
 │
 ├── components/                    # Website Infrastructure
 │   ├── docs/                      # Shared docs primitives (preview, code block, props table, search)
@@ -105,7 +111,7 @@ Elementra-Dev/
 │
 └── src/
     └── components/
-        └── ui/                    # CANONICAL ELEMENTRA UI LIBRARY (89 Components, 9 Categories)
+        └── ui/                    # CANONICAL ELEMENTRA UI LIBRARY (105 Components, 9 Categories)
             ├── agent-steps/index.jsx
             ├── api-endpoint/index.jsx
             ├── button/index.jsx
@@ -118,7 +124,7 @@ Elementra-Dev/
             ├── stat-card/index.jsx
             ├── tool-call/index.jsx
             ├── tree-view/index.jsx
-            └── ... (89 components total)
+            └── ... (105 components total)
 ```
 
 ---
@@ -144,51 +150,45 @@ pnpm add elementra-ui
 npm install clsx tailwind-merge tailwindcss-animate
 ```
 
-### Tailwind CSS Configuration
+### Tailwind CSS v4 Configuration
 
-Add the following to your `tailwind.config.js`:
+Drop the CSS-first import and Solar Edge theme tokens into `app/globals.css` (or `src/index.css`):
 
-```javascript
-/** @type {import('tailwindcss').Config} */
-module.exports = {
-  content: [
-    "./src/**/*.{js,jsx,ts,tsx}",
-    "./node_modules/elementra-ui/**/*.{js,jsx,ts,tsx}",
-  ],
-  theme: {
-    extend: {
-      // Your custom theme extensions
-    },
-  },
-  plugins: [require("tailwindcss-animate")],
-};
+```css
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
 ```
+
+See `/docs/Installation` or `/docs/MCP` for the full Solar Edge CSS variables (`--primary`, `--background`, `--card`, `--border`, `--muted`, etc.).
 
 ---
 
 ## Quick Start
 
-### Using the CLI
-
-The fastest way to add components to your project:
+### Using the CLI & MCP Server
 
 ```bash
-# Interactive component selection
-npx elementra-ui add
+# Initialize project + AGENTS.md guide
+npx elementra-ui init -y --agents
 
-# Add specific components
-npx elementra-ui add button input dialog
+# Add specific components (auto-generates sibling index.d.ts when tsconfig.json exists)
+npx elementra-ui add button input data-table prompt-input
 
-# Add all components
-npx elementra-ui add --all
+# Connect Claude Code via stdio MCP
+claude mcp add elementra-ui -- npx -y elementra-ui mcp
+
+# Validate setup, client boundaries, deps, and semantic tokens
+npx elementra-ui validate
 ```
 
 The CLI automatically:
 
-- Installs components to `src/components/ui/`
-- Creates necessary utility files
-- Handles dependency management
-- Updates your project configuration
+- Installs components to `src/components/ui/` (or `components/ui/` when not using `src/`)
+- Creates `cn()` utility (`lib/utils.js` + `lib/utils.d.ts` for TypeScript) and sibling `index.d.ts`
+- Detects missing peer dependencies
+- Supports headless `--json` output on `init`, `add`, `list`, `doctor`, and `validate`
 
 ### Manual Usage
 

@@ -3,7 +3,11 @@
   "name": "shortcut-key",
   "type": "registry:ui",
   "title": "Shortcut Key",
-  "description": "Shortcut Key component from Elementra UI.",
+  "description": "Inline keyboard key caps and structured keybinding cheat-sheet lists.",
+  "categories": [
+    "Developer Tools"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/shortcut-key",
   "dependencies": [
     "clsx",
     "tailwind-merge"

@@ -3,7 +3,11 @@
   "name": "sortable-list",
   "type": "registry:ui",
   "title": "Sortable List",
-  "description": "Sortable List component from Elementra UI.",
+  "description": "Reorderable list supporting drag-and-drop plus accessible move-up and move-down keyboard controls.",
+  "categories": [
+    "Collaboration & Workflow"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/sortable-list",
   "dependencies": [
     "clsx",
     "lucide-react",

@@ -3,7 +3,11 @@
   "name": "badge",
   "type": "registry:ui",
   "title": "Badge",
-  "description": "Badge component from Elementra UI.",
+  "description": "A compact label used for status indicators, categories, and short numeric counts.",
+  "categories": [
+    "Display & Media"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/badge",
   "dependencies": [
     "clsx",
     "tailwind-merge"

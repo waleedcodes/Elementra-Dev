@@ -3,7 +3,11 @@
   "name": "resizable",
   "type": "registry:ui",
   "title": "Resizable",
-  "description": "Resizable component from Elementra UI.",
+  "description": "Split-pane layout containers with draggable divider handles.",
+  "categories": [
+    "Layout & Data"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/resizable",
   "dependencies": [
     "clsx",
     "tailwind-merge"
