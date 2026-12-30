@@ -13,6 +13,7 @@ const Button = React.forwardRef(
       children,
       isLoading,
       icon: Icon,
+      type = "button",
       ...props
     },
     ref
@@ -89,6 +90,7 @@ const Button = React.forwardRef(
     return (
       <button
         ref={ref}
+        type={type}
         className={cn(
           baseStyles,
           variants[variant] || variants.default,
