@@ -1,31 +1,8 @@
+"use client";
 import React, { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-/**
- * Context Menu component
- * 
- * Props:
- * - open: boolean (controlled)
- * - onOpenChange: (open: boolean) => void
- * - className: string
- */
-export function ContextMenu({ open, onOpenChange, className, children, ...props }) {
-  const [internalOpen, setInternalOpen] = useState(false);
-  const isOpen = open !== undefined ? open : internalOpen;
-  const setIsOpen = (value) => {
-    if (open === undefined) setInternalOpen(value);
-    onOpenChange?.(value);
-  };
-
-  return (
-    <ContextMenuContext.Provider value={{ isOpen, setIsOpen }}>
-      <div className={cn("relative", className)} {...props}>
-        {children}
-      </div>
-    </ContextMenuContext.Provider>
-  );
-}
 
 const ContextMenuContext = React.createContext(null);
 
@@ -35,72 +12,75 @@ export function useContextMenu() {
   return context;
 }
 
-/**
- * Context Menu Trigger component
- */
-export function ContextMenuTrigger({ asChild, children, className, ...props }) {
-  const { setIsOpen } = useContextMenu();
+export function ContextMenu({ open, onOpenChange, className, children, ...props }) {
+  const [internalOpen, setInternalOpen] = useState(false);
+  const [coords, setCoords] = useState({ top: 0, left: 0 });
   const triggerRef = useRef(null);
+  const isOpen = open !== undefined ? open : internalOpen;
 
-  const handleContextMenu = (e) => {
-    e.preventDefault();
-    setIsOpen(true);
+  const setIsOpen = (value) => {
+    if (open === undefined) setInternalOpen(value);
+    onOpenChange?.(value);
   };
 
-  const child = asChild && React.isValidElement(children)
-    ? React.cloneElement(children, {
-        ref: (node) => {
-          triggerRef.current = node;
-          if (children.ref) {
-            if (typeof children.ref === "function") children.ref(node);
-            else children.ref.current = node;
-          }
-        },
-        onContextMenu: (e) => {
-          children.props?.onContextMenu?.(e);
-          handleContextMenu(e);
-        },
-      })
-    : (
-      <div
-        ref={triggerRef}
-        onContextMenu={handleContextMenu}
-        className={cn("cursor-context-menu", className)}
-        {...props}
-      >
+  return (
+    <ContextMenuContext.Provider value={{ isOpen, setIsOpen, coords, setCoords, triggerRef }}>
+      <div className={cn("relative", className)} {...props}>
         {children}
       </div>
-    );
-
-  return (
-    <ContextMenuInternalRefsContext.Provider value={{ triggerRef }}>
-      {child}
-    </ContextMenuInternalRefsContext.Provider>
+    </ContextMenuContext.Provider>
   );
 }
 
-const ContextMenuInternalRefsContext = React.createContext({ triggerRef: { current: null } });
+export function ContextMenuTrigger({ asChild, children, className, ...props }) {
+  const { setIsOpen, setCoords, triggerRef } = useContextMenu();
 
-export function useContextMenuRefs() {
-  return React.useContext(ContextMenuInternalRefsContext);
+  const handleContextMenu = (e) => {
+    e.preventDefault();
+    const x = typeof window !== "undefined" ? Math.min(e.clientX, window.innerWidth - 200) : e.clientX;
+    const y = typeof window !== "undefined" ? Math.min(e.clientY, window.innerHeight - 180) : e.clientY;
+    setCoords({ top: Math.max(8, y), left: Math.max(8, x) });
+    setIsOpen(true);
+  };
+
+  if (asChild && React.isValidElement(children)) {
+    return React.cloneElement(children, {
+      ref: (node) => {
+        triggerRef.current = node;
+        if (typeof children.ref === "function") children.ref(node);
+        else if (children.ref) children.ref.current = node;
+      },
+      onContextMenu: (e) => {
+        children.props?.onContextMenu?.(e);
+        handleContextMenu(e);
+      },
+    });
+  }
+
+  return (
+    <div
+      ref={triggerRef}
+      onContextMenu={handleContextMenu}
+      className={cn("cursor-context-menu", className)}
+      {...props}
+    >
+      {children}
+    </div>
+  );
 }
 
-/**
- * Context Menu Content component
- */
 export function ContextMenuContent({ children, className, ...props }) {
-  const { isOpen, setIsOpen } = useContextMenu();
-  const { triggerRef } = useContextMenuRefs();
+  const { isOpen, setIsOpen, coords, triggerRef } = useContextMenu();
   const contentRef = useRef(null);
-  const [coords, setCoords] = useState({ top: 0, left: 0 });
   const id = useId();
 
   useEffect(() => {
+    if (!isOpen) return;
     function onDocKey(e) {
       if (e.key === "Escape") setIsOpen(false);
     }
     function onDocClick(e) {
-      if (!contentRef.current || !isOpen) return;
+      if (!contentRef.current) return;
       if (!contentRef.current.contains(e.target) && !triggerRef.current?.contains(e.target)) {
         setIsOpen(false);
       }
@@ -113,18 +93,7 @@ export function ContextMenuContent({ children, className, ...props }) {
     };
   }, [isOpen, setIsOpen, triggerRef]);
 
-  useEffect(() => {
-    if (!isOpen || !triggerRef.current) return;
-    
-    const handleContextMenu = (e) => {
-      setCoords({ top: e.clientY, left: e.clientX });
-    };
-    
-    document.addEventListener("contextmenu", handleContextMenu);
-    return () => document.removeEventListener("contextmenu", handleContextMenu);
-  }, [isOpen, triggerRef]);
-
-  if (!isOpen) return null;
+  if (!isOpen || typeof document === "undefined") return null;
 
   return createPortal(
     <div
@@ -133,16 +102,12 @@ export function ContextMenuContent({ children, className, ...props }) {
       role="menu"
       tabIndex={-1}
       className={cn(
-        "fixed z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md",
-        "data-[state=open]:animate-in data-[state=closed]:animate-out",
-        "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
-        "data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
-        "data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2",
-        "data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+        "fixed z-50 min-w-[11rem] overflow-hidden rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-xl",
+        "animate-in fade-in-0 zoom-in-95 duration-150",
         className
       )}
       style={{ top: coords.top, left: coords.left }}
-      data-state={isOpen ? "open" : "closed"}
+      data-state="open"
       {...props}
     >
       {children}
@@ -151,9 +116,6 @@ export function ContextMenuContent({ children, className, ...props }) {
   );
 }
 
-/**
- * Context Menu Item component
- */
 export function ContextMenuItem({
   onSelect,
   disabled = false,
@@ -162,18 +124,34 @@ export function ContextMenuItem({
   children,
   ...props
 }) {
+  const { setIsOpen } = useContextMenu();
+
   return (
     <div
       role="menuitem"
+      tabIndex={disabled ? -1 : 0}
+      aria-disabled={disabled}
       className={cn(
-        "relative flex cursor-pointer select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none",
-        "focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+        "relative flex cursor-pointer select-none items-center rounded-md px-2.5 py-1.5 text-sm text-popover-foreground outline-none transition-colors",
+        "hover:bg-muted focus-visible:bg-muted",
         inset && "pl-8",
         disabled && "pointer-events-none opacity-50",
         className
       )}
-      onClick={() => !disabled && onSelect?.()}
-      data-disabled={disabled}
+      onClick={() => {
+        if (disabled) return;
+        onSelect?.();
+        setIsOpen(false);
+      }}
+      onKeyDown={(e) => {
+        if (disabled) return;
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onSelect?.();
+          setIsOpen(false);
+        }
+      }}
+      data-disabled={disabled || undefined}
       {...props}
     >
       {children}
@@ -181,69 +159,50 @@ export function ContextMenuItem({
   );
 }
 
-/**
- * Context Menu Separator component
- */
 export function ContextMenuSeparator({ className, ...props }) {
-  return <div className={cn("-mx-1 my-1 h-px bg-border", className)} {...props} />;
+  return <div role="separator" className={cn("-mx-1 my-1 h-px bg-border", className)} {...props} />;
 }
 
-/**
- * Context Menu Label component
- */
 export function ContextMenuLabel({ inset = false, className, children, ...props }) {
   return (
     <div
-      className={cn("px-2 py-1.5 text-xs font-medium text-muted-foreground", inset && "pl-8", className)}
-      {...props}
-    >
-      {children}
-    </div>
-  );
-}
-
-/**
- * Context Menu Sub component
- */
-export function ContextMenuSub({ children, ...props }) {
-  return <div {...props}>{children}</div>;
-}
-
-/**
- * Context Menu Sub Trigger component
- */
-export function ContextMenuSubTrigger({ inset = false, className, children, ...props }) {
-  return (
-    <div
       className={cn(
-        "flex cursor-pointer select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none",
-        "focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
+        "px-2.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-muted-foreground",
         inset && "pl-8",
         className
       )}
       {...props}
     >
       {children}
-      <svg className="ml-auto h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-      </svg>
     </div>
   );
 }
 
-/**
- * Context Menu Sub Content component
- */
+export function ContextMenuSub({ children, ...props }) {
+  return <div {...props}>{children}</div>;
+}
+
+export function ContextMenuSubTrigger({ inset = false, className, children, ...props }) {
+  return (
+    <div
+      className={cn(
+        "flex cursor-pointer select-none items-center rounded-md px-2.5 py-1.5 text-sm outline-none hover:bg-muted",
+        inset && "pl-8",
+        className
+      )}
+      {...props}
+    >
+      {children}
+      <ChevronRight className="ml-auto h-4 w-4 text-muted-foreground" />
+    </div>
+  );
+}
+
 export function ContextMenuSubContent({ className, children, ...props }) {
   return (
     <div
       className={cn(
-        "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md",
-        "data-[state=open]:animate-in data-[state=closed]:animate-out",
-        "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
-        "data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
-        "data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2",
-        "data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+        "z-50 min-w-[10rem] overflow-hidden rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-xl",
         className
       )}
       {...props}
@@ -254,17 +213,3 @@ export function ContextMenuSubContent({ className, children, ...props }) {
 }
 
 export default ContextMenu;
-
-// Usage examples:
-// <ContextMenu>
-//   <ContextMenuTrigger>
-//     <div className="p-4 border rounded-md">Right click me</div>
-//   </ContextMenuTrigger>
-//   <ContextMenuContent>
-//     <ContextMenuItem onSelect={() => console.log("Copy")}>Copy</ContextMenuItem>
-//     <ContextMenuItem onSelect={() => console.log("Paste")}>Paste</ContextMenuItem>
-//     <ContextMenuSeparator />
-//     <ContextMenuItem onSelect={() => console.log("Delete")}>Delete</ContextMenuItem>
-//   </ContextMenuContent>
-// </ContextMenu>
-
