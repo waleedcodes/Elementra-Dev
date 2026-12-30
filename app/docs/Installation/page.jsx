@@ -62,13 +62,13 @@ export default function Installation() {
 
       <DocSection
         title="1. Quick Start (Elementra CLI)"
-        description="Auto-detects Next.js/Vite, src/ layout, Tailwind version, @/ alias, and your package manager."
+        description="Auto-detects Next.js/Vite, src/ layout, Tailwind version, @/ alias, tsconfig.json types, and your package manager."
       >
         <div className="space-y-3">
-          <InstallCommand command="npx elementra-ui init -y" />
+          <InstallCommand command="npx elementra-ui init -y --agents" />
           <InstallCommand command="npx elementra-ui add prompt-input reasoning-block tool-call" />
           <InstallCommand command="npx elementra-ui list --category AI" />
-          <InstallCommand command="npx elementra-ui doctor" />
+          <InstallCommand command="npx elementra-ui validate" />
         </div>
       </DocSection>
 
@@ -94,10 +94,19 @@ export default function Installation() {
       </DocSection>
 
       <DocSection
-        title="For AI coding tools"
-        description="Point Cursor, Claude Code, or other coding agents at our structured LLM index."
+        title="For AI coding tools (MCP + Registry)"
+        description="Connect Claude Code, Cursor, or Codex via stdio MCP or point agents at our structured endpoints."
       >
+        <div className="mb-3">
+          <InstallCommand command="claude mcp add elementra-ui -- npx -y elementra-ui mcp" />
+        </div>
         <div className="flex flex-wrap gap-3 text-sm">
+          <Link
+            href="/docs/MCP"
+            className="inline-flex items-center gap-1 rounded-md border border-border px-3 py-1.5 font-mono text-xs hover:bg-muted"
+          >
+            /docs/MCP
+          </Link>
           <Link
             href="/llms.txt"
             className="inline-flex items-center gap-1 rounded-md border border-border px-3 py-1.5 font-mono text-xs hover:bg-muted"
@@ -109,6 +118,12 @@ export default function Installation() {
             className="inline-flex items-center gap-1 rounded-md border border-border px-3 py-1.5 font-mono text-xs hover:bg-muted"
           >
             /llms-full.txt
+          </Link>
+          <Link
+            href="/r/catalog.json"
+            className="inline-flex items-center gap-1 rounded-md border border-border px-3 py-1.5 font-mono text-xs hover:bg-muted"
+          >
+            /r/catalog.json
           </Link>
           <Link
             href="/r/registry.json"
