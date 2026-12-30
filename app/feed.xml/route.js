@@ -18,7 +18,7 @@ export async function GET() {
     
     <item>
       <title>Introducing Elementra UI - Modern React Components</title>
-      <description>Discover how Elementra UI can accelerate your React development with 89 production-ready components across 9 categories.</description>
+      <description>Discover how Elementra UI can accelerate your React development with 105 production-ready components across 9 categories.</description>
       <link>${baseUrl}/docs/Introduction</link>
       <guid>${baseUrl}/docs/Introduction</guid>
       <pubDate>${new Date().toUTCString()}</pubDate>
