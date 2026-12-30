@@ -11,8 +11,8 @@ import { cn } from "@/lib/utils";
 
 const ToastContext = createContext({
   toasts: [],
-  addToast: () => {},
-  removeToast: () => {},
+  addToast: (_message, _options) => "",
+  removeToast: (_id) => {},
 });
 
 const ToastProvider = ({ children }) => {
@@ -146,7 +146,9 @@ const Toast = ({ toast, onClose }) => {
 
   return (
     <div
-      role="alert"
+      role={toast.variant === "destructive" ? "alert" : "status"}
+      aria-live={toast.variant === "destructive" ? "assertive" : "polite"}
+      aria-atomic="true"
       className={cn(
         "relative flex items-start overflow-hidden rounded-xl border p-4 shadow-xl backdrop-blur-md transition-all duration-200",
         variants[toast.variant] || variants.default,
