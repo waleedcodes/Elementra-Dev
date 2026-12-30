@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-button",
+  "type": "registry:ui",
+  "title": "Copy Button",
+  "description": "Copy Button component from Elementra UI.",
+  "dependencies": [
+    "clsx",
+    "lucide-react",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "components/ui/copy-button/index.jsx",
+      "content": "\"use client\";\n\nimport React, { useEffect, useRef, useState } from \"react\";\nimport { Check, Copy } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nasync function copyTextSafe(text) {\n  if (typeof navigator !== \"undefined\" && navigator.clipboard?.writeText) {\n    try {\n      await navigator.clipboard.writeText(text);\n      return true;\n    } catch {\n      // Fall through to legacy fallback\n    }\n  }\n  if (typeof document === \"undefined\") return false;\n  try {\n    const el = document.createElement(\"textarea\");\n    el.value = text;\n    el.setAttribute(\"readonly\", \"\");\n    el.style.position = \"fixed\";\n    el.style.opacity = \"0\";\n    document.body.appendChild(el);\n    el.select();\n    const ok = document.execCommand(\"copy\");\n    document.body.removeChild(el);\n    return ok;\n  } catch {\n    return false;\n  }\n}\n\nexport function CopyButton({\n  value = \"\",\n  label,\n  copiedLabel = \"Copied\",\n  variant = \"outline\",\n  size = \"md\",\n  resetDelay = 1800,\n  onCopy,\n  className,\n  ...props\n}) {\n  const [copied, setCopied] = useState(false);\n  const timerRef = useRef(null);\n\n  useEffect(() => () => clearTimeout(timerRef.current), []);\n\n  const handleClick = async (e) => {\n    e.stopPropagation();\n    const ok = await copyTextSafe(String(value));\n    if (!ok) return;\n    setCopied(true);\n    onCopy?.(value);\n    clearTimeout(timerRef.current);\n    timerRef.current = setTimeout(() => setCopied(false), resetDelay);\n  };\n\n  const variants = {\n    default: \"bg-primary text-primary-foreground shadow-xs hover:bg-primary/90\",\n    outline:\n      \"border border-border bg-card text-foreground hover:bg-muted hover:border-foreground/20\",\n    ghost: \"bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground\",\n    inline: \"bg-muted/70 text-foreground border border-border/70 font-mono hover:bg-muted\",\n  };\n\n  const sizes = {\n    sm: label ? \"h-7 px-2.5 text-xs rounded-md gap-1.5\" : \"h-7 w-7 rounded-md\",\n    md: label ? \"h-8 px-3 text-xs rounded-lg gap-1.5\" : \"h-8 w-8 rounded-lg\",\n    lg: label ? \"h-9 px-3.5 text-sm rounded-lg gap-2\" : \"h-9 w-9 rounded-lg\",\n  };\n\n  const iconSize = size === \"sm\" ? \"h-3.5 w-3.5\" : \"h-4 w-4\";\n\n  return (\n    <button\n      type=\"button\"\n      onClick={handleClick}\n      aria-label={copied ? copiedLabel : label || \"Copy to clipboard\"}\n      data-copied={copied || undefined}\n      className={cn(\n        \"inline-flex shrink-0 items-center justify-center font-medium transition-all duration-150\",\n        \"focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40\",\n        \"active:scale-[0.97]\",\n        variants[variant] || variants.outline,\n        sizes[size] || sizes.md,\n        copied && \"text-emerald-600 dark:text-emerald-400 border-emerald-500/35\",\n        className\n      )}\n      {...props}\n    >\n      {copied ? <Check className={iconSize} /> : <Copy className={iconSize} />}\n      {label ? <span>{copied ? copiedLabel : label}</span> : null}\n    </button>\n  );\n}\n\nexport default CopyButton;\n",
+      "type": "registry:ui"
+    }
+  ]
+}
