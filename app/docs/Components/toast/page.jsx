@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
+import { ToastProvider, useToast } from "@/src/components/ui/toast";
+import { Button } from "@/src/components/ui/button";
 import {
   DocPage,
   DocHeader,
@@ -12,186 +12,142 @@ import {
   PropsTable,
 } from "@/components/docs";
 
-const defaultCode = `import { toast } from "sonner";
+const defaultCode = `import { ToastProvider, useToast } from "@/components/ui/toast";
 import { Button } from "@/components/ui/button";
+
+function ToastButtons() {
+  const { addToast } = useToast();
+
+  return (
+    <div className="flex flex-wrap gap-2">
+      <Button variant="outline" onClick={() => addToast("Changes saved", { variant: "success", title: "Saved" })}>
+        Success
+      </Button>
+      <Button variant="outline" onClick={() => addToast("Request failed", { variant: "destructive", title: "Error" })}>
+        Error
+      </Button>
+      <Button variant="outline" onClick={() => addToast("Storage almost full", { variant: "warning", progress: true })}>
+        Warning
+      </Button>
+      <Button variant="outline" onClick={() => addToast("Update available", { variant: "info" })}>
+        Info
+      </Button>
+    </div>
+  );
+}
 
 export default function ToastDemo() {
   return (
-    <div className="flex flex-wrap gap-2">
+    <ToastProvider>
+      <ToastButtons />
+    </ToastProvider>
+  );
+}`;
+
+const propsRows = [
+  { prop: "variant", type: '"default" | "success" | "info" | "warning" | "destructive"', default: '"default"', description: "Color accent and status styling passed in addToast options." },
+  { prop: "title", type: "ReactNode", default: "undefined", description: "Optional heading rendered above the message." },
+  { prop: "position", type: '"top-right" | "top-left" | "bottom-right" | "bottom-left" | "top-center" | "bottom-center"', default: '"bottom-right"', description: "Screen corner anchor for stacked toasts." },
+  { prop: "duration", type: "number", default: "4500", description: "Auto-dismiss timeout in milliseconds (Infinity disables)." },
+  { prop: "progress", type: "boolean", default: "false", description: "Shows a countdown bar along the bottom edge." },
+  { prop: "dismissible", type: "boolean", default: "true", description: "Renders a close button inside the toast." },
+];
+
+function ToastShowcaseButtons() {
+  const { addToast } = useToast();
+
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-2">
       <Button
         variant="outline"
+        size="sm"
         onClick={() =>
-          toast("Event created", {
-            description: "Monday, December 29 at 9:00 AM",
+          addToast("Deployment queued for production.", {
+            title: "Default Toast",
           })
         }
       >
         Default
       </Button>
-      <Button variant="outline" onClick={() => toast.success("Changes saved")}>
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={() =>
+          addToast("All 105 templates synced cleanly.", {
+            title: "Saved",
+            variant: "success",
+            progress: true,
+          })
+        }
+      >
         Success
       </Button>
-      <Button variant="outline" onClick={() => toast.error("Request failed")}>
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={() =>
+          addToast("Could not connect to PostgreSQL.", {
+            title: "Error",
+            variant: "destructive",
+          })
+        }
+      >
         Error
       </Button>
-      <Button variant="outline" onClick={() => toast.warning("Storage almost full")}>
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={() =>
+          addToast("Token usage at 85% of daily cap.", {
+            title: "Warning",
+            variant: "warning",
+            progress: true,
+          })
+        }
+      >
         Warning
       </Button>
-      <Button variant="outline" onClick={() => toast.info("Update available")}>
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={() =>
+          addToast("Elementra UI v1.2.0 is ready.", {
+            title: "Info",
+            variant: "info",
+          })
+        }
+      >
         Info
       </Button>
     </div>
   );
-}`;
-
-const actionCode = `import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
-
-export default function ToastActions() {
-  return (
-    <div className="flex flex-wrap gap-2">
-      <Button
-        variant="outline"
-        onClick={() =>
-          toast("Message archived", {
-            action: {
-              label: "Undo",
-              onClick: () => toast.success("Restored to inbox"),
-            },
-          })
-        }
-      >
-        With undo action
-      </Button>
-      <Button
-        variant="outline"
-        onClick={() =>
-          toast.promise(
-            new Promise((resolve) => setTimeout(() => resolve("Done"), 1500)),
-            {
-              loading: "Saving...",
-              success: "Saved successfully",
-              error: "Could not save",
-            }
-          )
-        }
-      >
-        Promise lifecycle
-      </Button>
-    </div>
-  );
-}`;
-
-const propsRows = [
-  { prop: "toast.success()", type: "(message, options?) => id", default: "—", description: "Displays a confirmation toast." },
-  { prop: "toast.error()", type: "(message, options?) => id", default: "—", description: "Displays an error toast." },
-  { prop: "toast.warning()", type: "(message, options?) => id", default: "—", description: "Displays a warning toast." },
-  { prop: "toast.info()", type: "(message, options?) => id", default: "—", description: "Displays an informational toast." },
-  { prop: "toast.promise()", type: "(promise, messages) => id", default: "—", description: "Transitions from loading to success or error automatically." },
-  { prop: "action", type: "{ label: string; onClick: () => void }", default: "undefined", description: "Optional button rendered inside the toast." },
-];
+}
 
 export default function ToastDocPage() {
   return (
-    <DocPage>
-      <DocHeader
-        category="Overlays & Feedback"
-        title="Toast"
-        description="A brief, non-blocking notification displayed temporarily to confirm or explain an action."
-      />
+    <ToastProvider>
+      <DocPage>
+        <DocHeader
+          category="Overlays & Feedback"
+          title="Toast"
+          description="Non-blocking floating notification stack managed via ToastProvider and useToast()."
+        />
 
-      <ComponentPreview code={defaultCode}>
-        <div className="flex flex-wrap items-center justify-center gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() =>
-              toast("Event created", {
-                description: "Monday, December 29 at 9:00 AM",
-              })
-            }
-          >
-            Default
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => toast.success("Changes saved")}
-          >
-            Success
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => toast.error("Request failed")}
-          >
-            Error
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => toast.warning("Storage almost full")}
-          >
-            Warning
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => toast.info("Update available")}
-          >
-            Info
-          </Button>
-        </div>
-      </ComponentPreview>
-
-      <DocSection title="Installation">
-        <InstallCommand command="npm install sonner" />
-      </DocSection>
-
-      <DocSection title="Examples">
-        <ComponentPreview
-          title="Actions and promises"
-          description="Attach undo buttons or track async promises with loading, success, and error states."
-          code={actionCode}
-        >
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() =>
-                toast("Message archived", {
-                  action: {
-                    label: "Undo",
-                    onClick: () => toast.success("Restored to inbox"),
-                  },
-                })
-              }
-            >
-              With undo action
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() =>
-                toast.promise(
-                  new Promise((resolve) => setTimeout(() => resolve("Done"), 1500)),
-                  {
-                    loading: "Saving...",
-                    success: "Saved successfully",
-                    error: "Could not save",
-                  }
-                )
-              }
-            >
-              Promise lifecycle
-            </Button>
-          </div>
+        <ComponentPreview code={defaultCode}>
+          <ToastShowcaseButtons />
         </ComponentPreview>
-      </DocSection>
 
-      <DocSection title="API Reference">
-        <PropsTable rows={propsRows} />
-      </DocSection>
-    </DocPage>
+        <DocSection title="Installation">
+          <InstallCommand command="npx elementra-ui add toast" />
+          <p className="text-xs text-muted-foreground">
+            Dependencies: <code className="font-mono text-foreground">clsx</code>, <code className="font-mono text-foreground">tailwind-merge</code>, <code className="font-mono text-foreground">lucide-react</code>
+          </p>
+        </DocSection>
+
+        <DocSection title="API Reference">
+          <PropsTable rows={propsRows} />
+        </DocSection>
+      </DocPage>
+    </ToastProvider>
   );
 }
