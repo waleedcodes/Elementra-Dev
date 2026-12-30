@@ -1,28 +1,16 @@
 "use client";
-import React, { useState, useEffect, useCallback } from "react";
-import { cn } from "../../../lib/utils";
-
-/**
- * Carousel — Touch/swipe responsive slideshow slider
- *
- * Props:
- * - opts: { loop?: boolean, autoplay?: boolean, interval?: number }
- * - className: string
- *
- * Sub-components: CarouselContent, CarouselItem, CarouselPrevious, CarouselNext, CarouselIndicators
- */
+import React, { useState, useEffect, useCallback, useRef } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const CarouselContext = React.createContext({});
 
-export function Carousel({
-  opts = {},
-  className,
-  children,
-  ...props
-}) {
+export function Carousel({ opts = {}, className, children, ...props }) {
   const { loop = true, autoplay = false, interval = 4000 } = opts;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [count, setCount] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const touchStartX = useRef(null);
 
   const next = useCallback(() => {
     setCurrentIndex((prev) => {
@@ -38,19 +26,43 @@ export function Carousel({
     });
   }, [count, loop]);
 
-  const goTo = useCallback((index) => {
-    if (index >= 0 && index < count) {
-      setCurrentIndex(index);
-    }
-  }, [count]);
+  const goTo = useCallback(
+    (index) => {
+      if (index >= 0 && index < count) setCurrentIndex(index);
+    },
+    [count]
+  );
 
   useEffect(() => {
-    if (!autoplay || count <= 1) return;
-    const timer = setInterval(() => {
-      next();
-    }, interval);
+    if (!autoplay || paused || count <= 1) return;
+    const timer = setInterval(next, interval);
     return () => clearInterval(timer);
-  }, [autoplay, count, interval, next]);
+  }, [autoplay, paused, count, interval, next]);
+
+  const handleKeyDown = (e) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      next();
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      prev();
+    }
+  };
+
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const delta = touchStartX.current - endX;
+    if (Math.abs(delta) > 40) {
+      if (delta > 0) next();
+      else prev();
+    }
+    touchStartX.current = null;
+  };
 
   return (
     <CarouselContext.Provider
@@ -67,7 +79,18 @@ export function Carousel({
       }}
     >
       <div
-        className={cn("relative w-full overflow-hidden select-none", className)}
+        role="region"
+        aria-roledescription="carousel"
+        tabIndex={0}
+        onKeyDown={handleKeyDown}
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        className={cn(
+          "relative w-full select-none overflow-hidden rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+          className
+        )}
         {...props}
       >
         {children}
@@ -85,12 +108,9 @@ export function CarouselContent({ className, children, ...props }) {
   }, [itemsCount, setCount]);
 
   return (
-    <div className="overflow-hidden w-full">
+    <div className="w-full overflow-hidden">
       <div
-        className={cn(
-          "flex transition-transform duration-500 ease-out",
-          className
-        )}
+        className={cn("flex transition-transform duration-500 ease-out", className)}
         style={{ transform: `translateX(-${currentIndex * 100}%)` }}
         {...props}
       >
@@ -103,7 +123,9 @@ export function CarouselContent({ className, children, ...props }) {
 export function CarouselItem({ className, children, ...props }) {
   return (
     <div
-      className={cn("min-w-full flex-shrink-0 flex-grow-0", className)}
+      role="group"
+      aria-roledescription="slide"
+      className={cn("min-w-full shrink-0 grow-0", className)}
       {...props}
     >
       {children}
@@ -120,22 +142,14 @@ export function CarouselPrevious({ className, ...props }) {
       onClick={prev}
       aria-label="Previous slide"
       className={cn(
-        "absolute left-4 top-1/2 -translate-y-1/2 z-10 flex h-9 w-9 items-center justify-center rounded-full",
-        "bg-background/80 border border-border text-foreground backdrop-blur-sm shadow-md",
-        "hover:bg-accent hover:text-accent-foreground transition-all duration-200",
-        "disabled:opacity-40 disabled:cursor-not-allowed",
+        "absolute left-3 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full",
+        "border border-border bg-background/85 text-foreground shadow-sm backdrop-blur-sm transition-colors",
+        "hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40",
         className
       )}
       {...props}
     >
-      <svg
-        className="h-4 w-4"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
-      </svg>
+      <ChevronLeft className="h-4 w-4" />
     </button>
   );
 }
@@ -149,22 +163,14 @@ export function CarouselNext({ className, ...props }) {
       onClick={next}
       aria-label="Next slide"
       className={cn(
-        "absolute right-4 top-1/2 -translate-y-1/2 z-10 flex h-9 w-9 items-center justify-center rounded-full",
-        "bg-background/80 border border-border text-foreground backdrop-blur-sm shadow-md",
-        "hover:bg-accent hover:text-accent-foreground transition-all duration-200",
-        "disabled:opacity-40 disabled:cursor-not-allowed",
+        "absolute right-3 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full",
+        "border border-border bg-background/85 text-foreground shadow-sm backdrop-blur-sm transition-colors",
+        "hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40",
         className
       )}
       {...props}
     >
-      <svg
-        className="h-4 w-4"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
-      </svg>
+      <ChevronRight className="h-4 w-4" />
     </button>
   );
 }
@@ -175,10 +181,7 @@ export function CarouselIndicators({ className, ...props }) {
 
   return (
     <div
-      className={cn(
-        "absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2",
-        className
-      )}
+      className={cn("absolute bottom-3.5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5", className)}
       {...props}
     >
       {Array.from({ length: count }).map((_, idx) => (
@@ -186,12 +189,13 @@ export function CarouselIndicators({ className, ...props }) {
           key={idx}
           type="button"
           aria-label={`Go to slide ${idx + 1}`}
+          aria-current={idx === currentIndex ? "true" : undefined}
           onClick={() => goTo(idx)}
           className={cn(
-            "h-2 rounded-full transition-all duration-300",
+            "h-1.5 rounded-full transition-all duration-200",
             idx === currentIndex
-              ? "w-6 bg-primary"
-              : "w-2 bg-muted-foreground/40 hover:bg-muted-foreground/70"
+              ? "w-5 bg-primary"
+              : "w-1.5 bg-muted-foreground/40 hover:bg-muted-foreground/70"
           )}
         />
       ))}
