@@ -86,12 +86,37 @@ export const TabsTrigger = React.forwardRef(
         : "rounded-full border border-transparent px-3.5 py-1.5 text-muted-foreground hover:bg-muted hover:text-foreground",
     };
 
+    const handleKeyDown = (e) => {
+      if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key)) {
+        props.onKeyDown?.(e);
+        return;
+      }
+      const list = e.currentTarget.closest('[role="tablist"]');
+      if (!list) return;
+      const triggers = Array.from(
+        list.querySelectorAll('[role="tab"]:not([disabled])')
+      );
+      if (triggers.length === 0) return;
+      const idx = triggers.indexOf(e.currentTarget);
+      if (idx === -1) return;
+      let nextIdx = idx;
+      if (e.key === "ArrowRight") nextIdx = (idx + 1) % triggers.length;
+      else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + triggers.length) % triggers.length;
+      else if (e.key === "Home") nextIdx = 0;
+      else if (e.key === "End") nextIdx = triggers.length - 1;
+      e.preventDefault();
+      triggers[nextIdx]?.focus();
+      triggers[nextIdx]?.click();
+      props.onKeyDown?.(e);
+    };
+
     return (
       <button
         ref={ref}
         type="button"
         role="tab"
         aria-selected={isActive}
+        tabIndex={isActive ? 0 : -1}
         data-state={isActive ? "active" : "inactive"}
         className={cn(
           "inline-flex items-center justify-center whitespace-nowrap px-3 py-1.5 text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
@@ -99,6 +124,7 @@ export const TabsTrigger = React.forwardRef(
           className
         )}
         onClick={() => setActiveTab(value)}
+        onKeyDown={handleKeyDown}
         {...props}
       >
         {children}
