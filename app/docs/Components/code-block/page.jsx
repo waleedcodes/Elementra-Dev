@@ -70,6 +70,9 @@ export default function CodeBlockDocPage() {
 
       <DocSection title="Installation">
         <InstallCommand command="npx elementra-ui add code-block" />
+        <p className="text-xs text-muted-foreground">
+          Dependencies: <code className="font-mono text-foreground">clsx</code>, <code className="font-mono text-foreground">tailwind-merge</code>, <code className="font-mono text-foreground">lucide-react</code>
+        </p>
       </DocSection>
 
       <DocSection title="Variants">
