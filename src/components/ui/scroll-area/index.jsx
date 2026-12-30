@@ -1,44 +1,69 @@
 "use client";
-import React, { useRef, useState, useEffect } from "react";
-import { cn } from "../../../lib/utils";
+import React, { useRef, useState } from "react";
+import { cn } from "@/lib/utils";
 
-/**
- * ScrollArea — Custom styled scrollable container with native scrollbar hiding & custom thumb
- *
- * Props:
- * - orientation: "vertical" | "horizontal" | "both"
- * - className: string
- */
 export const ScrollArea = React.forwardRef(
   ({ orientation = "vertical", className, children, ...props }, ref) => {
     const viewportRef = useRef(null);
-    const [scrollProgress, setScrollProgress] = useState(0);
+    const [thumbTop, setThumbTop] = useState(0);
+    const [thumbHeight, setThumbHeight] = useState(0);
 
     const handleScroll = () => {
       const el = viewportRef.current;
-      if (!el) return;
-      const maxScroll = el.scrollHeight - el.clientHeight;
-      if (maxScroll > 0) {
-        setScrollProgress((el.scrollTop / maxScroll) * 100);
+      if (!el || el.scrollHeight <= el.clientHeight) {
+        setThumbHeight(0);
+        return;
       }
+      const ratio = el.clientHeight / el.scrollHeight;
+      const pct = el.scrollTop / (el.scrollHeight - el.clientHeight);
+      setThumbHeight(Math.max(16, ratio * 100));
+      setThumbTop(pct * (100 - Math.max(16, ratio * 100)));
     };
+
+    const overflowClass =
+      orientation === "horizontal"
+        ? "overflow-x-auto overflow-y-hidden"
+        : orientation === "both"
+        ? "overflow-auto"
+        : "overflow-y-auto overflow-x-hidden";
 
     return (
       <div
         ref={ref}
-        className={cn("relative overflow-hidden rounded-md border border-border bg-card", className)}
+        className={cn(
+          "group relative overflow-hidden rounded-xl border border-border bg-card",
+          className
+        )}
         {...props}
       >
         <div
           ref={viewportRef}
+          tabIndex={0}
+          role="region"
+          aria-label="Scrollable content"
           onScroll={handleScroll}
+          onMouseEnter={handleScroll}
           className={cn(
-            "h-full w-full overflow-auto scrollbar-none",
-            "[&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+            "h-full w-full [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-none",
+            overflowClass
           )}
         >
           {children}
         </div>
+        {orientation !== "horizontal" && thumbHeight > 0 && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute right-1 top-1 bottom-1 w-1.5 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+          >
+            <div
+              className="w-full rounded-full bg-muted-foreground/35"
+              style={{
+                height: `${thumbHeight}%`,
+                transform: `translateY(${(thumbTop / Math.max(1, thumbHeight)) * 100}%)`,
+              }}
+            />
+          </div>
+        )}
       </div>
     );
   }
