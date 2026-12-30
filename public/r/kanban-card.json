@@ -3,7 +3,11 @@
   "name": "kanban-card",
   "type": "registry:ui",
   "title": "Kanban Card",
-  "description": "Kanban Card component from Elementra UI.",
+  "description": "Compact issue and task board card with key ID, priority indicator, tags, assignee, and due date.",
+  "categories": [
+    "Collaboration & Workflow"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/kanban-card",
   "dependencies": [
     "clsx",
     "lucide-react",

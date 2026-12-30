@@ -3,7 +3,11 @@
   "name": "pricing-card",
   "type": "registry:ui",
   "title": "Pricing Card",
-  "description": "Pricing Card component from Elementra UI.",
+  "description": "SaaS subscription tier card with popular highlight, feature availability list, and action button.",
+  "categories": [
+    "Data & Analytics"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/pricing-card",
   "dependencies": [
     "clsx",
     "lucide-react",

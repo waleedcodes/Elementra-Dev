@@ -3,7 +3,11 @@
   "name": "timeline",
   "type": "registry:ui",
   "title": "Timeline",
-  "description": "Timeline component from Elementra UI.",
+  "description": "Vertical or horizontal sequence for changelogs, release histories, and project milestones.",
+  "categories": [
+    "Data & Analytics"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/timeline",
   "dependencies": [
     "clsx",
     "tailwind-merge"

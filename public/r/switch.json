@@ -3,7 +3,11 @@
   "name": "switch",
   "type": "registry:ui",
   "title": "Switch",
-  "description": "Switch component from Elementra UI.",
+  "description": "A toggle control for switching between two mutually exclusive states.",
+  "categories": [
+    "Inputs & Forms"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/switch",
   "dependencies": [
     "clsx",
     "tailwind-merge"

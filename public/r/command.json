@@ -3,7 +3,11 @@
   "name": "command",
   "type": "registry:ui",
   "title": "Command",
-  "description": "Command component from Elementra UI.",
+  "description": "A fast, composable command palette for search and keyboard-driven navigation.",
+  "categories": [
+    "Navigation"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/command",
   "dependencies": [
     "clsx",
     "lucide-react",

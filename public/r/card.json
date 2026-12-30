@@ -3,7 +3,11 @@
   "name": "card",
   "type": "registry:ui",
   "title": "Card",
-  "description": "Card component from Elementra UI.",
+  "description": "A flexible container for grouping related content, metadata, and actions.",
+  "categories": [
+    "Layout & Data"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/card",
   "dependencies": [
     "clsx",
     "tailwind-merge"

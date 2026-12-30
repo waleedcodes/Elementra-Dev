@@ -3,7 +3,11 @@
   "name": "file-upload",
   "type": "registry:ui",
   "title": "File Upload",
-  "description": "File Upload component from Elementra UI.",
+  "description": "A drag-and-drop file input with validation, file previews, and removal controls.",
+  "categories": [
+    "Inputs & Forms"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/file-upload",
   "dependencies": [
     "clsx",
     "lucide-react",

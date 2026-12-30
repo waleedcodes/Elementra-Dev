@@ -3,7 +3,11 @@
   "name": "tag-input",
   "type": "registry:ui",
   "title": "Tag Input",
-  "description": "Tag Input component from Elementra UI.",
+  "description": "Chip input supporting Enter/comma entry, Backspace deletion, comma/newline bulk paste, deduplication, and suggestions.",
+  "categories": [
+    "Inputs & Forms"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/tag-input",
   "dependencies": [
     "clsx",
     "lucide-react",

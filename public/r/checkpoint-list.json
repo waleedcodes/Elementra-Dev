@@ -3,7 +3,11 @@
   "name": "checkpoint-list",
   "type": "registry:ui",
   "title": "Checkpoint List",
-  "description": "Checkpoint List component from Elementra UI.",
+  "description": "Snapshot restore-point timeline for coding agents showing changed file counts and one-click rollback.",
+  "categories": [
+    "AI & Agents"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/checkpoint-list",
   "dependencies": [
     "clsx",
     "lucide-react",

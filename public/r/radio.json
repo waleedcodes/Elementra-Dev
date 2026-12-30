@@ -3,7 +3,11 @@
   "name": "radio",
   "type": "registry:ui",
   "title": "Radio",
-  "description": "Radio component from Elementra UI.",
+  "description": "A set of mutually exclusive options where only one item can be selected at a time.",
+  "categories": [
+    "Inputs & Forms"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/radio",
   "dependencies": [
     "clsx",
     "tailwind-merge"

@@ -3,7 +3,11 @@
   "name": "activity-feed",
   "type": "registry:ui",
   "title": "Activity Feed",
-  "description": "Activity Feed component from Elementra UI.",
+  "description": "Chronological event timeline for tracking workspace changes, reviews, and releases.",
+  "categories": [
+    "Collaboration & Workflow"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/activity-feed",
   "dependencies": [
     "clsx",
     "tailwind-merge"

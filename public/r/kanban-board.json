@@ -3,7 +3,11 @@
   "name": "kanban-board",
   "type": "registry:ui",
   "title": "Kanban Board",
-  "description": "Kanban Board component from Elementra UI.",
+  "description": "Interactive drag-and-drop task board with column counts, inline task creation, and priority dots.",
+  "categories": [
+    "Collaboration & Workflow"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/kanban-board",
   "dependencies": [
     "clsx",
     "lucide-react",

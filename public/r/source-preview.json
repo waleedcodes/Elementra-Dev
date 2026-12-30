@@ -3,7 +3,11 @@
   "name": "source-preview",
   "type": "registry:ui",
   "title": "Source Preview",
-  "description": "Source Preview component from Elementra UI.",
+  "description": "Retrieved RAG document chunk card showing source metadata, similarity score, and excerpt.",
+  "categories": [
+    "AI & Agents"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/source-preview",
   "dependencies": [
     "clsx",
     "lucide-react",

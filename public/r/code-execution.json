@@ -3,7 +3,11 @@
   "name": "code-execution",
   "type": "registry:ui",
   "title": "Code Execution",
-  "description": "Code Execution component from Elementra UI.",
+  "description": "Sandboxed code runner card with Run/Copy controls, console stdout/stderr, exit code, and timing.",
+  "categories": [
+    "AI & Agents"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/code-execution",
   "dependencies": [
     "clsx",
     "lucide-react",

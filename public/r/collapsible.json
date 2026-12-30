@@ -3,7 +3,11 @@
   "name": "collapsible",
   "type": "registry:ui",
   "title": "Collapsible",
-  "description": "Collapsible component from Elementra UI.",
+  "description": "An interactive disclosure component that expands and collapses a single panel of content.",
+  "categories": [
+    "Layout & Data"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/collapsible",
   "dependencies": [
     "clsx",
     "tailwind-merge"

@@ -3,7 +3,11 @@
   "name": "command-snippet",
   "type": "registry:ui",
   "title": "Command Snippet",
-  "description": "Command Snippet component from Elementra UI.",
+  "description": "Terminal command box with default, dark, minimal, and inline variants plus tabbed commands.",
+  "categories": [
+    "Developer Tools"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/command-snippet",
   "dependencies": [
     "clsx",
     "lucide-react",

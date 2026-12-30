@@ -3,7 +3,11 @@
   "name": "suggested-prompts",
   "type": "registry:ui",
   "title": "Suggested Prompts",
-  "description": "Suggested Prompts component from Elementra UI.",
+  "description": "Grid, pill strip, or list of starter prompt suggestions for empty AI chat and copilot screens.",
+  "categories": [
+    "AI & Agents"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/suggested-prompts",
   "dependencies": [
     "clsx",
     "lucide-react",

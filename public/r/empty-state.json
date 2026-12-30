@@ -3,7 +3,11 @@
   "name": "empty-state",
   "type": "registry:ui",
   "title": "Empty State",
-  "description": "Empty State component from Elementra UI.",
+  "description": "Restrained zero-data placeholder with dashed, solid, and plain variants across three sizes.",
+  "categories": [
+    "Data & Analytics"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/empty-state",
   "dependencies": [
     "clsx",
     "lucide-react",

@@ -3,7 +3,11 @@
   "name": "breadcrumb",
   "type": "registry:ui",
   "title": "Breadcrumb",
-  "description": "Breadcrumb component from Elementra UI.",
+  "description": "Displays the hierarchical path to the current resource using links and separators.",
+  "categories": [
+    "Navigation"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/breadcrumb",
   "dependencies": [
     "clsx",
     "lucide-react",

@@ -3,7 +3,11 @@
   "name": "popover",
   "type": "registry:ui",
   "title": "Popover",
-  "description": "Popover component from Elementra UI.",
+  "description": "Displays rich interactive content in a floating panel triggered on click.",
+  "categories": [
+    "Overlays & Feedback"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/popover",
   "dependencies": [
     "clsx",
     "tailwind-merge"

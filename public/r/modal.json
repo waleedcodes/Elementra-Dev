@@ -3,7 +3,11 @@
   "name": "modal",
   "type": "registry:ui",
   "title": "Modal",
-  "description": "Modal component from Elementra UI.",
+  "description": "Context-managed modal dialog with header, body, and footer slots.",
+  "categories": [
+    "Overlays & Feedback"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/modal",
   "dependencies": [
     "clsx",
     "lucide-react",

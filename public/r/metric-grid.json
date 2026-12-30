@@ -3,7 +3,11 @@
   "name": "metric-grid",
   "type": "registry:ui",
   "title": "Metric Grid",
-  "description": "Metric Grid component from Elementra UI.",
+  "description": "Hairline-bordered responsive strip for presenting multiple operational metrics side by side.",
+  "categories": [
+    "Data & Analytics"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/metric-grid",
   "dependencies": [
     "clsx",
     "tailwind-merge"

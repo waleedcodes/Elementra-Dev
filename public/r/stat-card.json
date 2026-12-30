@@ -3,7 +3,11 @@
   "name": "stat-card",
   "type": "registry:ui",
   "title": "Stat Card",
-  "description": "Stat Card component from Elementra UI.",
+  "description": "Clean KPI card with four surface variants, three sizes, trend delta chips, and inline bar sparklines.",
+  "categories": [
+    "Data & Analytics"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/stat-card",
   "dependencies": [
     "clsx",
     "lucide-react",

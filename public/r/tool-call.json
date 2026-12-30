@@ -3,7 +3,11 @@
   "name": "tool-call",
   "type": "registry:ui",
   "title": "Tool Call",
-  "description": "Tool Call component from Elementra UI.",
+  "description": "Structured card for inspecting AI agent tool invocations with default, compact, and dark terminal variants.",
+  "categories": [
+    "AI & Agents"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/tool-call",
   "dependencies": [
     "clsx",
     "lucide-react",

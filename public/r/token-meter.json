@@ -3,7 +3,11 @@
   "name": "token-meter",
   "type": "registry:ui",
   "title": "Token Meter",
-  "description": "Token Meter component from Elementra UI.",
+  "description": "Context window usage meter with segmented token breakdown, percentage fill, and optional cost readout.",
+  "categories": [
+    "AI & Agents"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/token-meter",
   "dependencies": [
     "clsx",
     "tailwind-merge"

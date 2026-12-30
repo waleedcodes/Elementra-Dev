@@ -3,7 +3,11 @@
   "name": "inline-edit",
   "type": "registry:ui",
   "title": "Inline Edit",
-  "description": "Inline Edit component from Elementra UI.",
+  "description": "Click-to-edit title and description control with Enter save, Escape cancel, and inline validation.",
+  "categories": [
+    "Inputs & Forms"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/inline-edit",
   "dependencies": [
     "clsx",
     "lucide-react",

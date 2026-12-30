@@ -3,7 +3,11 @@
   "name": "agent-steps",
   "type": "registry:ui",
   "title": "Agent Steps",
-  "description": "Agent Steps component from Elementra UI.",
+  "description": "Vertical or horizontal timeline displaying a multi-step plan or execution trace from an AI agent.",
+  "categories": [
+    "AI & Agents"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/agent-steps",
   "dependencies": [
     "clsx",
     "lucide-react",

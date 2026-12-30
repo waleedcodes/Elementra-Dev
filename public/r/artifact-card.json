@@ -3,7 +3,11 @@
   "name": "artifact-card",
   "type": "registry:ui",
   "title": "Artifact Card",
-  "description": "Artifact Card component from Elementra UI.",
+  "description": "Compact preview card for AI-generated deliverables such as code files, markdown docs, and structured tables.",
+  "categories": [
+    "AI & Agents"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/artifact-card",
   "dependencies": [
     "clsx",
     "lucide-react",

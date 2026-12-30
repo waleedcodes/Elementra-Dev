@@ -3,7 +3,11 @@
   "name": "combobox",
   "type": "registry:ui",
   "title": "Combobox",
-  "description": "Combobox component from Elementra UI.",
+  "description": "Autocomplete input combined with a filterable dropdown list.",
+  "categories": [
+    "Inputs & Forms"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/combobox",
   "dependencies": [
     "clsx",
     "lucide-react",

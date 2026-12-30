@@ -3,7 +3,11 @@
   "name": "log-viewer",
   "type": "registry:ui",
   "title": "Log Viewer",
-  "description": "Log Viewer component from Elementra UI.",
+  "description": "Console and build log panel with severity filter pills, timestamps, and copy-all support.",
+  "categories": [
+    "Developer Tools"
+  ],
+  "docs": "View docs at https://elementra-ui.vercel.app/docs/Components/log-viewer",
   "dependencies": [
     "clsx",
     "lucide-react",
