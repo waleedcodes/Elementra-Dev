@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
-import { cn } from "../../../lib/utils";
+import { cn } from "@/lib/utils";
 
 /**
  * AlertDialog — a modal dialog for critical confirmation actions
@@ -73,7 +73,7 @@ export function AlertDialogContent({ className, children, ...props }) {
   const { open, setOpen } = React.useContext(AlertDialogContext);
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
-  if (!mounted || !open) return null;
+  if (!mounted || !open || typeof document === "undefined") return null;
 
   return createPortal(
     <div

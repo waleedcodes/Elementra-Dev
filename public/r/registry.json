@@ -185,6 +185,23 @@
       ]
     },
     {
+      "name": "banner",
+      "type": "registry:ui",
+      "title": "Banner",
+      "description": "Banner component from Elementra UI.",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/ui/banner/index.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "branch-switcher",
       "type": "registry:ui",
       "title": "Branch Switcher",
@@ -242,6 +259,7 @@
       "description": "Calendar component from Elementra UI.",
       "dependencies": [
         "clsx",
+        "lucide-react",
         "tailwind-merge"
       ],
       "files": [
@@ -274,6 +292,7 @@
       "description": "Carousel component from Elementra UI.",
       "dependencies": [
         "clsx",
+        "lucide-react",
         "tailwind-merge"
       ],
       "files": [
@@ -402,6 +421,23 @@
       ]
     },
     {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color Picker",
+      "description": "Color Picker component from Elementra UI.",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/ui/color-picker/index.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "combobox",
       "type": "registry:ui",
       "title": "Combobox",
@@ -425,6 +461,7 @@
       "description": "Command component from Elementra UI.",
       "dependencies": [
         "clsx",
+        "lucide-react",
         "tailwind-merge"
       ],
       "files": [
@@ -469,6 +506,23 @@
       ]
     },
     {
+      "name": "confirm-input",
+      "type": "registry:ui",
+      "title": "Confirm Input",
+      "description": "Confirm Input component from Elementra UI.",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/ui/confirm-input/index.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "context-chips",
       "type": "registry:ui",
       "title": "Context Chips",
@@ -492,11 +546,29 @@
       "description": "Context Menu component from Elementra UI.",
       "dependencies": [
         "clsx",
+        "lucide-react",
         "tailwind-merge"
       ],
       "files": [
         {
           "path": "components/ui/context-menu/index.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy Button",
+      "description": "Copy Button component from Elementra UI.",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/ui/copy-button/index.jsx",
           "type": "registry:ui"
         }
       ]
@@ -508,6 +580,7 @@
       "description": "Data Table component from Elementra UI.",
       "dependencies": [
         "clsx",
+        "lucide-react",
         "tailwind-merge"
       ],
       "files": [
@@ -657,11 +730,29 @@
       "description": "File Upload component from Elementra UI.",
       "dependencies": [
         "clsx",
+        "lucide-react",
         "tailwind-merge"
       ],
       "files": [
         {
           "path": "components/ui/file-upload/index.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "filter-bar",
+      "type": "registry:ui",
+      "title": "Filter Bar",
+      "description": "Filter Bar component from Elementra UI.",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/ui/filter-bar/index.jsx",
           "type": "registry:ui"
         }
       ]
@@ -678,6 +769,23 @@
       "files": [
         {
           "path": "components/ui/hover-card/index.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "Inline Edit",
+      "description": "Inline Edit component from Elementra UI.",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/ui/inline-edit/index.jsx",
           "type": "registry:ui"
         }
       ]
@@ -716,6 +824,23 @@
       ]
     },
     {
+      "name": "json-viewer",
+      "type": "registry:ui",
+      "title": "Json Viewer",
+      "description": "Json Viewer component from Elementra UI.",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/ui/json-viewer/index.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "kanban-board",
       "type": "registry:ui",
       "title": "Kanban Board",
@@ -745,6 +870,23 @@
       "files": [
         {
           "path": "components/ui/kanban-card/index.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "key-value-editor",
+      "type": "registry:ui",
+      "title": "Key Value Editor",
+      "description": "Key Value Editor component from Elementra UI.",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/ui/key-value-editor/index.jsx",
           "type": "registry:ui"
         }
       ]
@@ -883,6 +1025,23 @@
       ]
     },
     {
+      "name": "multi-select",
+      "type": "registry:ui",
+      "title": "Multi Select",
+      "description": "Multi Select component from Elementra UI.",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/ui/multi-select/index.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "navigation-menu",
       "type": "registry:ui",
       "title": "Navigation Menu",
@@ -894,6 +1053,23 @@
       "files": [
         {
           "path": "components/ui/navigation-menu/index.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "notification-center",
+      "type": "registry:ui",
+      "title": "Notification Center",
+      "description": "Notification Center component from Elementra UI.",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/ui/notification-center/index.jsx",
           "type": "registry:ui"
         }
       ]
@@ -911,6 +1087,23 @@
       "files": [
         {
           "path": "components/ui/pagination/index.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "password-strength",
+      "type": "registry:ui",
+      "title": "Password Strength",
+      "description": "Password Strength component from Elementra UI.",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/ui/password-strength/index.jsx",
           "type": "registry:ui"
         }
       ]
@@ -943,6 +1136,23 @@
       "files": [
         {
           "path": "components/ui/presence-stack/index.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pricing-card",
+      "type": "registry:ui",
+      "title": "Pricing Card",
+      "description": "Pricing Card component from Elementra UI.",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/ui/pricing-card/index.jsx",
           "type": "registry:ui"
         }
       ]
@@ -1137,6 +1347,7 @@
       "description": "Sheet component from Elementra UI.",
       "dependencies": [
         "clsx",
+        "lucide-react",
         "tailwind-merge"
       ],
       "files": [
@@ -1169,6 +1380,7 @@
       "description": "Sidebar component from Elementra UI.",
       "dependencies": [
         "clsx",
+        "lucide-react",
         "tailwind-merge"
       ],
       "files": [
@@ -1211,6 +1423,23 @@
       ]
     },
     {
+      "name": "sortable-list",
+      "type": "registry:ui",
+      "title": "Sortable List",
+      "description": "Sortable List component from Elementra UI.",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sortable-list/index.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "source-preview",
       "type": "registry:ui",
       "title": "Source Preview",
@@ -1228,6 +1457,23 @@
       ]
     },
     {
+      "name": "split-button",
+      "type": "registry:ui",
+      "title": "Split Button",
+      "description": "Split Button component from Elementra UI.",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/ui/split-button/index.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "stat-card",
       "type": "registry:ui",
       "title": "Stat Card",
@@ -1240,6 +1486,23 @@
       "files": [
         {
           "path": "components/ui/stat-card/index.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "Stepper component from Elementra UI.",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/ui/stepper/index.jsx",
           "type": "registry:ui"
         }
       ]
@@ -1305,6 +1568,23 @@
       "files": [
         {
           "path": "components/ui/tabs/index.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:ui",
+      "title": "Tag Input",
+      "description": "Tag Input component from Elementra UI.",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tag-input/index.jsx",
           "type": "registry:ui"
         }
       ]

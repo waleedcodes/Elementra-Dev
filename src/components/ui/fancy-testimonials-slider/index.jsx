@@ -7,49 +7,49 @@ import { cn } from "@/lib/utils";
 // Available color theme options
 const colorVariants = {
   purple: {
-    gradient: "from-fuchsia-500/25 via-fuchsia-500/5 to-fuchsia-500/0",
-    ring: "ring-fuchsia-300 dark:ring-fuchsia-600",
-    text: "text-fuchsia-900",
-    activeButton: "bg-fuchsia-500 text-white shadow-fuchsia-950/10",
-    inactiveButton: "bg-white text-fuchsia-900 hover:bg-fuchsia-100",
+    gradient: "from-fuchsia-500/25 via-fuchsia-500/5 to-transparent",
+    ring: "ring-fuchsia-500/30",
+    text: "text-foreground",
+    activeButton: "bg-fuchsia-600 text-white shadow-sm",
+    inactiveButton: "border border-border bg-card text-foreground hover:bg-fuchsia-500/10",
     activeDivider: "text-fuchsia-200",
-    inactiveDivider: "text-fuchsia-300",
+    inactiveDivider: "text-muted-foreground",
   },
   blue: {
-    gradient: "from-blue-500/25 via-blue-500/5 to-blue-500/0",
-    ring: "ring-blue-300 dark:ring-blue-600",
-    text: "text-blue-900",
-    activeButton: "bg-blue-500 text-white shadow-blue-950/10",
-    inactiveButton: "bg-white text-blue-900 hover:bg-blue-100",
+    gradient: "from-blue-500/25 via-blue-500/5 to-transparent",
+    ring: "ring-blue-500/30",
+    text: "text-foreground",
+    activeButton: "bg-blue-600 text-white shadow-sm",
+    inactiveButton: "border border-border bg-card text-foreground hover:bg-blue-500/10",
     activeDivider: "text-blue-200",
-    inactiveDivider: "text-blue-300",
+    inactiveDivider: "text-muted-foreground",
   },
   green: {
-    gradient: "from-emerald-500/25 via-emerald-500/5 to-emerald-500/0",
-    ring: "ring-emerald-300 dark:ring-emerald-600",
-    text: "text-emerald-900",
-    activeButton: "bg-emerald-500 text-white shadow-emerald-950/10",
-    inactiveButton: "bg-white text-emerald-900 hover:bg-emerald-100",
+    gradient: "from-emerald-500/25 via-emerald-500/5 to-transparent",
+    ring: "ring-emerald-500/30",
+    text: "text-foreground",
+    activeButton: "bg-emerald-600 text-white shadow-sm",
+    inactiveButton: "border border-border bg-card text-foreground hover:bg-emerald-500/10",
     activeDivider: "text-emerald-200",
-    inactiveDivider: "text-emerald-300",
+    inactiveDivider: "text-muted-foreground",
   },
   amber: {
-    gradient: "from-amber-500/25 via-amber-500/5 to-amber-500/0",
-    ring: "ring-amber-300 dark:ring-amber-600",
-    text: "text-amber-900",
-    activeButton: "bg-amber-500 text-white shadow-amber-950/10",
-    inactiveButton: "bg-white text-amber-900 hover:bg-amber-100",
+    gradient: "from-amber-500/25 via-amber-500/5 to-transparent",
+    ring: "ring-amber-500/30",
+    text: "text-foreground",
+    activeButton: "bg-amber-600 text-white shadow-sm",
+    inactiveButton: "border border-border bg-card text-foreground hover:bg-amber-500/10",
     activeDivider: "text-amber-200",
-    inactiveDivider: "text-amber-300",
+    inactiveDivider: "text-muted-foreground",
   },
   red: {
-    gradient: "from-red-500/25 via-red-500/5 to-red-500/0",
-    ring: "ring-red-300 dark:ring-red-600",
-    text: "text-red-900",
-    activeButton: "bg-red-500 text-white shadow-red-950/10",
-    inactiveButton: "bg-white text-red-900 hover:bg-red-100",
+    gradient: "from-red-500/25 via-red-500/5 to-transparent",
+    ring: "ring-red-500/30",
+    text: "text-foreground",
+    activeButton: "bg-red-600 text-white shadow-sm",
+    inactiveButton: "border border-border bg-card text-foreground hover:bg-red-500/10",
     activeDivider: "text-red-200",
-    inactiveDivider: "text-red-300",
+    inactiveDivider: "text-muted-foreground",
   },
   gray: {
     gradient: "from-muted-foreground/20 via-muted-foreground/5 to-transparent",
@@ -530,6 +530,7 @@ const FancyTestimonialsSlider = React.forwardRef(
         <div className="-m-1.5 flex flex-wrap justify-center">
           {testimonials.map((testimonial, index) => (
             <button
+              type="button"
               key={index}
               className={cn(
                 "m-1.5 inline-flex justify-center whitespace-nowrap rounded-full shadow-sm transition-colors duration-150",
@@ -589,3 +590,4 @@ FancyTestimonialsSlider.displayName = "FancyTestimonialsSlider";
 TestimonialItem.displayName = "TestimonialItem";
 
 export { FancyTestimonialsSlider, TestimonialItem };
+export default FancyTestimonialsSlider;

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "banner",
+  "type": "registry:ui",
+  "title": "Banner",
+  "description": "Banner component from Elementra UI.",
+  "dependencies": [
+    "clsx",
+    "lucide-react",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "components/ui/banner/index.jsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { AlertCircle, CheckCircle2, Info, Sparkles, TriangleAlert, X } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nconst VARIANT_STYLES = {\n  default: {\n    box: \"border-border bg-card text-foreground\",\n    icon: Info,\n    iconColor: \"text-muted-foreground\",\n  },\n  info: {\n    box: \"border-sky-500/30 bg-sky-500/10 text-sky-950 dark:text-sky-100\",\n    icon: Info,\n    iconColor: \"text-sky-500\",\n  },\n  success: {\n    box: \"border-emerald-500/30 bg-emerald-500/10 text-emerald-950 dark:text-emerald-100\",\n    icon: CheckCircle2,\n    iconColor: \"text-emerald-500\",\n  },\n  warning: {\n    box: \"border-amber-500/30 bg-amber-500/10 text-amber-950 dark:text-amber-100\",\n    icon: TriangleAlert,\n    iconColor: \"text-amber-500\",\n  },\n  destructive: {\n    box: \"border-destructive/35 bg-destructive/10 text-destructive dark:text-red-200\",\n    icon: AlertCircle,\n    iconColor: \"text-destructive\",\n  },\n  promo: {\n    box: \"border-primary/30 bg-primary/10 text-foreground\",\n    icon: Sparkles,\n    iconColor: \"text-primary\",\n  },\n};\n\nexport function Banner({\n  title,\n  description,\n  variant = \"default\",\n  badge,\n  action,\n  dismissible = true,\n  onDismiss,\n  sticky = false,\n  className,\n  ...props\n}) {\n  const [dismissed, setDismissed] = useState(false);\n\n  if (dismissed) return null;\n\n  const cfg = VARIANT_STYLES[variant] || VARIANT_STYLES.default;\n  const Icon = cfg.icon;\n\n  return (\n    <div\n      role=\"status\"\n      className={cn(\n        \"flex w-full flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-2.5 text-sm\",\n        sticky && \"sticky top-0 z-40 rounded-none border-x-0 border-t-0 backdrop-blur-md\",\n        cfg.box,\n        className\n      )}\n      {...props}\n    >\n      <div className=\"flex min-w-0 flex-1 items-center gap-2.5\">\n        <Icon className={cn(\"h-4 w-4 shrink-0\", cfg.iconColor)} />\n        <div className=\"flex min-w-0 flex-wrap items-center gap-2\">\n          {badge && (\n            <span className=\"rounded-full border border-primary/30 bg-primary/15 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-primary\">\n              {badge}\n            </span>\n          )}\n          {title && <span className=\"font-medium text-foreground\">{title}</span>}\n          {description && (\n            <span className=\"text-xs text-muted-foreground sm:text-sm\">\n              {description}\n            </span>\n          )}\n        </div>\n      </div>\n\n      <div className=\"flex shrink-0 items-center gap-2\">\n        {action}\n        {dismissible && (\n          <button\n            type=\"button\"\n            aria-label=\"Dismiss banner\"\n            onClick={() => {\n              setDismissed(true);\n              onDismiss?.();\n            }}\n            className=\"inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted/80 hover:text-foreground\"\n          >\n            <X className=\"h-3.5 w-3.5\" />\n          </button>\n        )}\n      </div>\n    </div>\n  );\n}\n\nexport default Banner;\n",
+      "type": "registry:ui"
+    }
+  ]
+}

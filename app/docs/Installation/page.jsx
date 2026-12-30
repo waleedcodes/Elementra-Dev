@@ -57,7 +57,7 @@ export default function Installation() {
       <DocHeader
         category="Getting Started"
         title="Installation"
-        description="Set up Elementra UI with our CLI, the shadcn registry, or direct npm install across 89 components."
+        description="Set up Elementra UI with our CLI, the shadcn registry, or direct npm install across 105 components."
       />
 
       <DocSection
