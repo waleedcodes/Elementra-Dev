@@ -1,6 +1,15 @@
-import React, { useEffect, useId, useMemo, useRef, useState } from "react";
+"use client";
+import React, { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
+
+const DropdownMenuContext = React.createContext(null);
+
+export function useDropdownMenu() {
+  const ctx = React.useContext(DropdownMenuContext);
+  if (!ctx) throw new Error("DropdownMenu components must be used within <DropdownMenu>");
+  return ctx;
+}
 
 export function DropdownMenu({
   open: openProp,
@@ -11,89 +20,72 @@ export function DropdownMenu({
   children,
   className,
 }) {
-  const [open, setOpen] = useState(Boolean(openProp));
-  useEffect(() => {
-    if (typeof openProp === "boolean") setOpen(openProp);
-  }, [openProp]);
+  const [internalOpen, setInternalOpen] = useState(false);
+  const triggerRef = useRef(null);
+  const open = openProp !== undefined ? openProp : internalOpen;
 
-  const setOpenSafe = (v) => {
-    setOpen(v);
+  const setOpen = (v) => {
+    if (openProp === undefined) setInternalOpen(v);
     onOpenChange?.(v);
   };
 
   return (
-    <DropdownMenuContext.Provider value={{ open, setOpen: setOpenSafe, align, side, offset }}>
+    <DropdownMenuContext.Provider value={{ open, setOpen, align, side, offset, triggerRef }}>
       <div className={cn("relative inline-flex", className)}>{children}</div>
     </DropdownMenuContext.Provider>
   );
 }
 
-const DropdownMenuContext = React.createContext(null);
-export function useDropdownMenu() {
-  const ctx = React.useContext(DropdownMenuContext);
-  if (!ctx) throw new Error("DropdownMenu components must be used within <DropdownMenu>");
-  return ctx;
-}
-
 export function DropdownMenuTrigger({ asChild, children, className, ...props }) {
-  const { open, setOpen } = useDropdownMenu();
-  const triggerRef = useRef(null);
+  const { open, setOpen, triggerRef } = useDropdownMenu();
 
-  const child = asChild && React.isValidElement(children)
-    ? React.cloneElement(children, {
-        ref: (node) => {
-          triggerRef.current = node;
-          if (children.ref) {
-            if (typeof children.ref === "function") children.ref(node);
-            else children.ref.current = node;
-          }
-        },
-        onClick: (e) => {
-          children.props?.onClick?.(e);
-          setOpen(!open);
-        },
-        "aria-expanded": open,
-        "aria-haspopup": "menu",
-      })
-    : (
-      <button
-        type="button"
-        ref={triggerRef}
-        onClick={() => setOpen(!open)}
-        aria-expanded={open}
-        aria-haspopup="menu"
-        className={cn("inline-flex items-center gap-2 rounded-md border bg-background px-3 py-2 text-sm shadow-sm hover:bg-accent", className)}
-        {...props}
-      >
-        {children || "Open"}
-      </button>
-    );
+  if (asChild && React.isValidElement(children)) {
+    return React.cloneElement(children, {
+      ref: (node) => {
+        triggerRef.current = node;
+        if (typeof children.ref === "function") children.ref(node);
+        else if (children.ref) children.ref.current = node;
+      },
+      onClick: (e) => {
+        children.props?.onClick?.(e);
+        setOpen(!open);
+      },
+      "aria-expanded": open,
+      "aria-haspopup": "menu",
+    });
+  }
 
   return (
-    <DropdownMenuInternalRefsContext.Provider value={{ triggerRef }}>
-      {child}
-    </DropdownMenuInternalRefsContext.Provider>
+    <button
+      type="button"
+      ref={triggerRef}
+      onClick={() => setOpen(!open)}
+      aria-expanded={open}
+      aria-haspopup="menu"
+      className={cn(
+        "inline-flex h-9 items-center gap-2 rounded-lg border border-border bg-card px-3 text-sm font-medium text-foreground shadow-xs transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+        className
+      )}
+      {...props}
+    >
+      {children || "Open"}
+    </button>
   );
 }
 
-const DropdownMenuInternalRefsContext = React.createContext({ triggerRef: { current: null } });
-export function useDropdownRefs() {
-  return React.useContext(DropdownMenuInternalRefsContext);
-}
-
 export function DropdownMenuContent({ children, className, style }) {
-  const { open, setOpen, align, side, offset } = useDropdownMenu();
-  const { triggerRef } = useDropdownRefs();
+  const { open, setOpen, align, side, offset, triggerRef } = useDropdownMenu();
   const menuRef = useRef(null);
-  const [coords, setCoords] = useState({ top: 0, left: 0, minWidth: 0 });
+  const [coords, setCoords] = useState({ top: 0, left: 0, minWidth: 180 });
   const id = useId();
 
   useEffect(() => {
+    if (!open) return;
     function onDocKey(e) {
       if (e.key === "Escape") setOpen(false);
     }
     function onDocClick(e) {
-      if (!menuRef.current || !open) return;
+      if (!menuRef.current) return;
       if (!menuRef.current.contains(e.target) && !triggerRef.current?.contains(e.target)) {
         setOpen(false);
       }
@@ -107,17 +99,17 @@ export function DropdownMenuContent({ children, className, style }) {
   }, [open, setOpen, triggerRef]);
 
   useEffect(() => {
-    if (!open || !triggerRef.current) return;
+    if (!open || !triggerRef.current || typeof window === "undefined") return;
     const r = triggerRef.current.getBoundingClientRect();
     const minWidth = Math.max(180, r.width);
-    let top = r.bottom + offset;
-    let left = r.left;
-    if (side === "top") top = r.top - offset;
-    if (align === "end") left = r.right - minWidth;
+    const top = side === "top" ? r.top - offset : r.bottom + offset;
+    let left = align === "end" ? r.right - minWidth : r.left;
+    left = Math.max(8, Math.min(left, window.innerWidth - minWidth - 8));
     setCoords({ top, left, minWidth });
   }, [open, align, side, offset, triggerRef]);
 
-  if (!open) return null;
+  if (!open || typeof document === "undefined") return null;
+
   return createPortal(
     <div
       role="menu"
@@ -125,8 +117,9 @@ export function DropdownMenuContent({ children, className, style }) {
       ref={menuRef}
       tabIndex={-1}
       className={cn(
-        "fixed z-50 rounded-md border bg-popover p-1 shadow-xl outline-none",
-        "animate-in fade-in-0 zoom-in-95",
+        "fixed z-50 rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-xl outline-none",
+        "animate-in fade-in-0 zoom-in-95 duration-150",
+        side === "top" && "-translate-y-full",
         className
       )}
       style={{ top: coords.top, left: coords.left, minWidth: coords.minWidth, ...style }}
@@ -137,28 +130,39 @@ export function DropdownMenuContent({ children, className, style }) {
   );
 }
 
-export function DropdownMenuItem({ children, inset, disabled = false, onSelect, className, ...props }) {
-  const ref = useRef(null);
-  const [focused, setFocused] = useState(false);
+export function DropdownMenuItem({
+  children,
+  inset,
+  disabled = false,
+  onSelect,
+  className,
+  ...props
+}) {
+  const { setOpen } = useDropdownMenu();
+
   return (
     <div
       role="menuitem"
-      ref={ref}
       tabIndex={disabled ? -1 : 0}
       aria-disabled={disabled}
-      onClick={(e) => { if (!disabled) onSelect?.(e); }}
+      onClick={(e) => {
+        if (disabled) return;
+        onSelect?.(e);
+        setOpen(false);
+      }}
       onKeyDown={(e) => {
         if (disabled) return;
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect?.(e); }
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onSelect?.(e);
+          setOpen(false);
+        }
       }}
-      onFocus={() => setFocused(true)}
-      onBlur={() => setFocused(false)}
       className={cn(
-        "flex cursor-pointer select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none",
-        "text-popover-foreground hover:bg-accent hover:text-accent-foreground",
+        "flex cursor-pointer select-none items-center rounded-md px-2.5 py-1.5 text-sm text-popover-foreground outline-none transition-colors",
+        "hover:bg-muted focus-visible:bg-muted",
         disabled && "pointer-events-none opacity-50",
         inset && "pl-8",
-        focused && "bg-accent",
         className
       )}
       {...props}
@@ -169,27 +173,21 @@ export function DropdownMenuItem({ children, inset, disabled = false, onSelect, 
 }
 
 export function DropdownMenuSeparator() {
-  return <div className="my-1 h-px bg-border" />;
+  return <div role="separator" className="my-1 h-px bg-border" />;
 }
 
 export function DropdownMenuLabel({ inset, className, children }) {
   return (
-    <div className={cn("px-2 py-1.5 text-xs font-medium text-muted-foreground", inset && "pl-8", className)}>
+    <div
+      className={cn(
+        "px-2.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-muted-foreground",
+        inset && "pl-8",
+        className
+      )}
+    >
       {children}
     </div>
   );
 }
 
 export default DropdownMenu;
-
-// Usage example:
-// <DropdownMenu>
-//   <DropdownMenuTrigger>Open</DropdownMenuTrigger>
-//   <DropdownMenuContent>
-//     <DropdownMenuLabel>My Menu</DropdownMenuLabel>
-//     <DropdownMenuItem onSelect={() => alert('Item 1')}>Item 1</DropdownMenuItem>
-//     <DropdownMenuItem inset onSelect={() => alert('Item 2')}>Item 2</DropdownMenuItem>
-//     <DropdownMenuSeparator />
-//     <DropdownMenuItem disabled>Disabled</DropdownMenuItem>
-//   </DropdownMenuContent>
-// </DropdownMenu>
