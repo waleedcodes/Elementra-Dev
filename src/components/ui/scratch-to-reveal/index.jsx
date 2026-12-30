@@ -279,4 +279,5 @@ const ScratchToReveal = ({
   );
 };
 
+export { ScratchToReveal };
 export default ScratchToReveal;
