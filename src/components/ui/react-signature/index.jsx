@@ -11,7 +11,14 @@ import {
   CircleIcon,
   PaintbrushIcon,
 } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from "react";
 
 // Utility function to combine classNames
 const cn = (...classes) => classes.filter(Boolean).join(" ");
@@ -176,49 +183,83 @@ function ClearButton({ onClick }) {
 }
 
 // Default Signature Component
-export function ReactSignature({ className, ...props }) {
+export const ReactSignature = forwardRef(function ReactSignature(
+  {
+    className,
+    penColor,
+    strokeWidth = 2,
+    width,
+    height,
+    options,
+    style,
+    ...props
+  },
+  ref
+) {
   const [readonly, setReadonly] = useState(false);
   const $svg = useRef(null);
 
-  const handleClear = () => {
+  const handleClear = useCallback(() => {
     if ($svg.current) {
       $svg.current.clear();
     }
-  };
+  }, []);
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      get svg() {
+        return $svg.current?.svg ?? null;
+      },
+      clear: handleClear,
+      dispatch: (...args) => $svg.current?.dispatch?.(...args),
+    }),
+    [handleClear]
+  );
 
   const handleValidate = () => {
     if (readonly) {
-      if ($svg.current) {
-        $svg.current.clear();
-      }
+      handleClear();
       setReadonly(false);
     } else {
       setReadonly(true);
     }
   };
 
+  const mergedStyle = {
+    backgroundColor: "transparent",
+    ...(width !== undefined ? { width } : {}),
+    ...(height !== undefined ? { height } : {}),
+    ...(penColor && !readonly ? { fill: penColor } : {}),
+    ...style,
+  };
+
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-sm tracking-tight text-neutral-500">Just sign here</p>
+      <p className="text-sm tracking-tight text-muted-foreground">Just sign here</p>
       <Signature
         className={cn(
-          "h-28 w-80 rounded-lg border border-neutral-500/20 bg-neutral-500/10",
+          "rounded-lg border border-border bg-muted/40",
+          height === undefined && "h-28",
+          width === undefined && "w-80",
           readonly
-            ? "cursor-not-allowed fill-neutral-500"
-            : "fill-neutral-800 dark:fill-neutral-200",
+            ? "cursor-not-allowed fill-muted-foreground"
+            : !penColor && "fill-foreground",
           className
         )}
+        style={mergedStyle}
         options={{
           smoothing: 0,
           streamline: 0.8,
           thinning: 0.7,
-          color: "#000000",
+          size: strokeWidth * 2.5,
+          ...options,
         }}
         readonly={readonly}
         {...props}
         ref={$svg}
       />
-      <div className="flex justify-end gap-1 text-neutral-700 dark:text-neutral-200">
+      <div className="flex justify-end gap-1 text-muted-foreground">
         <ValidateButton onClick={handleValidate} readonly={readonly} />
         {readonly && (
           <>
@@ -230,7 +271,7 @@ export function ReactSignature({ className, ...props }) {
       </div>
     </div>
   );
-}
+});
 
 // Compact Signature Component
 export function CompactSignature({ className, label = "Sign here", ...props }) {
