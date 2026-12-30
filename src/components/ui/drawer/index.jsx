@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
-import { cn } from "../../../lib/utils";
+import { cn } from "@/lib/utils";
 
 /**
  * Drawer — mobile-first bottom slide-up sheet component
@@ -34,6 +34,7 @@ export function Drawer({ open: controlledOpen, defaultOpen = false, onOpenChange
   }, [open, setOpen]);
 
   useEffect(() => {
+    if (typeof document === "undefined") return;
     if (open) document.body.style.overflow = "hidden";
     else document.body.style.overflow = "";
     return () => { document.body.style.overflow = ""; };
@@ -71,7 +72,7 @@ export function DrawerContent({ className, children, ...props }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
-  if (!mounted) return null;
+  if (!mounted || typeof document === "undefined") return null;
 
   return createPortal(
     <div
