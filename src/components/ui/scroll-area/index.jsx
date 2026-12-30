@@ -3,7 +3,7 @@ import React, { useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 export const ScrollArea = React.forwardRef(
-  ({ orientation = "vertical", className, children, ...props }, ref) => {
+  ({ orientation = "vertical", type = "hover", className, children, ...props }, ref) => {
     const viewportRef = useRef(null);
     const [thumbTop, setThumbTop] = useState(0);
     const [thumbHeight, setThumbHeight] = useState(0);
@@ -53,7 +53,10 @@ export const ScrollArea = React.forwardRef(
         {orientation !== "horizontal" && thumbHeight > 0 && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-1 top-1 bottom-1 w-1.5 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+            className={cn(
+              "pointer-events-none absolute right-1 top-1 bottom-1 w-1.5 transition-opacity duration-200",
+              type === "always" ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+            )}
           >
             <div
               className="w-full rounded-full bg-muted-foreground/35"
