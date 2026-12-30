@@ -7,6 +7,7 @@ export function DatePicker({
   date: controlledDate,
   onDateChange,
   placeholder = "Pick a date",
+  disabled = false,
   className,
   ...props
 }) {
@@ -67,11 +68,13 @@ export function DatePicker({
     >
       <button
         type="button"
+        disabled={disabled}
         aria-expanded={open}
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => !disabled && setOpen((v) => !v)}
         className={cn(
           "flex h-9 w-full items-center justify-start rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground shadow-xs transition-colors",
           "hover:border-foreground/25 focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/25",
+          "disabled:cursor-not-allowed disabled:opacity-50",
           !selectedDate && "text-muted-foreground"
         )}
       >
