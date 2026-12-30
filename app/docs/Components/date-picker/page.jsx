@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Calendar as CalendarIcon } from "lucide-react";
+import { DatePicker } from "@/src/components/ui/date-picker";
 import {
   DocPage,
   DocHeader,
@@ -34,7 +34,7 @@ const propsRows = [
 ];
 
 export default function DatePickerDocPage() {
-  const [value, setValue] = useState("");
+  const [date, setDate] = useState(null);
 
   return (
     <DocPage>
@@ -44,16 +44,8 @@ export default function DatePickerDocPage() {
         description="A date input combining a trigger field with a calendar popover."
       />
 
-      <ComponentPreview code={defaultCode}>
-        <label className="relative flex w-full max-w-xs items-center">
-          <CalendarIcon className="pointer-events-none absolute left-3 h-4 w-4 text-muted-foreground" />
-          <input
-            type="date"
-            value={value}
-            onChange={(e) => setValue(e.target.value)}
-            className="h-9 w-full rounded-md border border-border bg-background pl-9 pr-3 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
-          />
-        </label>
+      <ComponentPreview code={defaultCode} minHeight="min-h-[260px]">
+        <DatePicker date={date} onDateChange={setDate} placeholder="Pick a date" />
       </ComponentPreview>
 
       <DocSection title="Installation">
