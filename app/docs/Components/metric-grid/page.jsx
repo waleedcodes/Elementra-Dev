@@ -12,8 +12,8 @@ import {
 } from "@/components/docs";
 
 const items = [
-  { label: "Components", value: "89", hint: "9 categories" },
-  { label: "Static pages", value: "103", hint: "Prerendered" },
+  { label: "Components", value: "105", hint: "9 categories" },
+  { label: "Static pages", value: "123", hint: "Prerendered" },
   { label: "P95 latency", value: "212ms", hint: "Last 7 days" },
   { label: "Error rate", value: "0.08%", hint: "HTTP 5xx" },
 ];
@@ -21,8 +21,8 @@ const items = [
 const defaultCode = `import { MetricGrid } from "@/components/ui/metric-grid";
 
 const items = [
-  { label: "Components", value: "89", hint: "9 categories" },
-  { label: "Static pages", value: "103", hint: "Prerendered" },
+  { label: "Components", value: "105", hint: "9 categories" },
+  { label: "Static pages", value: "123", hint: "Prerendered" },
   { label: "P95 latency", value: "212ms", hint: "Last 7 days" },
   { label: "Error rate", value: "0.08%", hint: "HTTP 5xx" },
 ];
