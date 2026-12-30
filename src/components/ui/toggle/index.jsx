@@ -1,20 +1,10 @@
-import React from "react";
+"use client";
+import React, { useState } from "react";
 import { cn } from "@/lib/utils";
 
-/**
- * Toggle component with variants
- * 
- * Props:
- * - pressed: boolean
- * - onPressedChange: (pressed: boolean) => void
- * - variant: default | outline | ghost | destructive
- * - size: sm | md | lg
- * - disabled: boolean
- * - asChild: boolean
- * - className: string
- */
 export function Toggle({
-  pressed = false,
+  pressed: controlledPressed,
+  defaultPressed = false,
   onPressedChange,
   variant = "default",
   size = "md",
@@ -24,85 +14,76 @@ export function Toggle({
   children,
   ...props
 }) {
+  const [internalPressed, setInternalPressed] = useState(defaultPressed);
+  const isControlled = controlledPressed !== undefined;
+  const pressed = isControlled ? controlledPressed : internalPressed;
+
   const sizeClasses = {
-    sm: "h-8 px-2 text-xs",
+    sm: "h-8 px-2.5 text-xs",
     md: "h-9 px-3 text-sm",
     lg: "h-10 px-4 text-base",
   };
 
   const variantClasses = {
-    default: cn(
-      "bg-transparent hover:bg-accent hover:text-accent-foreground",
-      "data-[state=on]:bg-accent data-[state=on]:text-accent-foreground"
-    ),
-    outline: cn(
-      "border border-input bg-transparent hover:bg-accent hover:text-accent-foreground",
-      "data-[state=on]:bg-accent data-[state=on]:text-accent-foreground"
-    ),
-    ghost: cn(
-      "hover:bg-accent hover:text-accent-foreground",
-      "data-[state=on]:bg-accent data-[state=on]:text-accent-foreground"
-    ),
-    destructive: cn(
-      "bg-transparent hover:bg-destructive hover:text-destructive-foreground",
-      "data-[state=on]:bg-destructive data-[state=on]:text-destructive-foreground"
-    ),
+    default:
+      "bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground data-[state=on]:bg-muted data-[state=on]:text-foreground",
+    outline:
+      "border border-border bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground data-[state=on]:border-primary/40 data-[state=on]:bg-primary/10 data-[state=on]:text-primary",
+    ghost:
+      "text-muted-foreground hover:bg-muted hover:text-foreground data-[state=on]:bg-muted data-[state=on]:text-foreground",
+    destructive:
+      "bg-transparent text-muted-foreground hover:bg-destructive/15 hover:text-destructive data-[state=on]:bg-destructive data-[state=on]:text-destructive-foreground",
   };
 
   const handleClick = () => {
     if (disabled) return;
-    onPressedChange?.(!pressed);
+    const next = !pressed;
+    if (!isControlled) setInternalPressed(next);
+    onPressedChange?.(next);
   };
 
-  const child = asChild && React.isValidElement(children)
-    ? React.cloneElement(children, {
-        onClick: (e) => {
-          children.props?.onClick?.(e);
-          handleClick();
-        },
-        "data-state": pressed ? "on" : "off",
-        "aria-pressed": pressed,
-        disabled,
-        className: cn(
-          "inline-flex items-center justify-center rounded-md font-medium ring-offset-background transition-colors",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-          "disabled:pointer-events-none disabled:opacity-50",
-          sizeClasses[size],
-          variantClasses[variant],
-          className
-        ),
-        ...props
-      })
-    : (
-      <button
-        type="button"
-        onClick={handleClick}
-        disabled={disabled}
-        data-state={pressed ? "on" : "off"}
-        aria-pressed={pressed}
-        className={cn(
-          "inline-flex items-center justify-center rounded-md font-medium ring-offset-background transition-colors",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-          "disabled:pointer-events-none disabled:opacity-50",
-          sizeClasses[size],
-          variantClasses[variant],
-          className
-        )}
-        {...props}
-      >
-        {children}
-      </button>
-    );
+  const sharedClasses = cn(
+    "inline-flex items-center justify-center gap-1.5 rounded-lg font-medium transition-colors",
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+    "disabled:pointer-events-none disabled:opacity-50",
+    sizeClasses[size] || sizeClasses.md,
+    variantClasses[variant] || variantClasses.default,
+    className
+  );
 
-  return child;
+  if (asChild && React.isValidElement(children)) {
+    return React.cloneElement(children, {
+      onClick: (e) => {
+        children.props?.onClick?.(e);
+        handleClick();
+      },
+      "data-state": pressed ? "on" : "off",
+      "aria-pressed": pressed,
+      disabled,
+      className: cn(sharedClasses, children.props?.className),
+      ...props,
+    });
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={handleClick}
+      disabled={disabled}
+      data-state={pressed ? "on" : "off"}
+      aria-pressed={pressed}
+      className={sharedClasses}
+      {...props}
+    >
+      {children}
+    </button>
+  );
 }
 
-/**
- * Toggle Group component for managing multiple toggles
- */
 export function ToggleGroup({
   type = "single",
-  value,
+  value: controlledValue,
+  defaultValue,
   onValueChange,
   variant = "default",
   size = "md",
@@ -111,22 +92,31 @@ export function ToggleGroup({
   children,
   ...props
 }) {
+  const [internalVal, setInternalVal] = useState(
+    defaultValue ?? (type === "single" ? "" : [])
+  );
+  const isControlled = controlledValue !== undefined;
+  const value = isControlled ? controlledValue : internalVal;
+
   const handleValueChange = (newValue) => {
+    let next;
     if (type === "single") {
-      onValueChange?.(newValue === value ? "" : newValue);
+      next = newValue === value ? "" : newValue;
     } else {
-      const currentValue = Array.isArray(value) ? value : [];
-      const newArray = currentValue.includes(newValue)
-        ? currentValue.filter(v => v !== newValue)
-        : [...currentValue, newValue];
-      onValueChange?.(newArray);
+      const current = Array.isArray(value) ? value : [];
+      next = current.includes(newValue)
+        ? current.filter((v) => v !== newValue)
+        : [...current, newValue];
     }
+    if (!isControlled) setInternalVal(next);
+    onValueChange?.(next);
   };
 
   return (
     <div
+      role="group"
       className={cn(
-        "inline-flex items-center justify-center rounded-md bg-muted p-1 text-muted-foreground",
+        "inline-flex items-center justify-center gap-0.5 rounded-lg border border-border bg-muted/60 p-1 text-muted-foreground",
         className
       )}
       {...props}
@@ -134,9 +124,10 @@ export function ToggleGroup({
       {React.Children.map(children, (child) => {
         if (React.isValidElement(child)) {
           const childValue = child.props.value;
-          const isPressed = type === "single" 
-            ? value === childValue 
-            : Array.isArray(value) && value.includes(childValue);
+          const isPressed =
+            type === "single"
+              ? value === childValue
+              : Array.isArray(value) && value.includes(childValue);
 
           return React.cloneElement(child, {
             pressed: isPressed,
@@ -152,14 +143,14 @@ export function ToggleGroup({
   );
 }
 
-/**
- * Toggle Group Item component
- */
 export function ToggleGroupItem({ value, className, children, ...props }) {
   return (
     <Toggle
       value={value}
-      className={cn("data-[state=on]:bg-background data-[state=on]:text-foreground data-[state=on]:shadow-sm", className)}
+      className={cn(
+        "rounded-md data-[state=on]:bg-background data-[state=on]:text-foreground data-[state=on]:shadow-xs",
+        className
+      )}
       {...props}
     >
       {children}
@@ -168,18 +159,3 @@ export function ToggleGroupItem({ value, className, children, ...props }) {
 }
 
 export default Toggle;
-
-// Usage examples:
-// <Toggle pressed={isBold} onPressedChange={setIsBold} variant="outline">
-//   <Bold className="h-4 w-4" />
-// </Toggle>
-//
-// <ToggleGroup type="multiple" value={selected} onValueChange={setSelected}>
-//   <ToggleGroupItem value="bold">
-//     <Bold className="h-4 w-4" />
-//   </ToggleGroupItem>
-//   <ToggleGroupItem value="italic">
-//     <Italic className="h-4 w-4" />
-//   </ToggleGroupItem>
-// </ToggleGroup>
-
