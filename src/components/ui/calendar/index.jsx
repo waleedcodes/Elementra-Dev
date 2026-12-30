@@ -1,16 +1,8 @@
+"use client";
 import React, { useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/**
- * Calendar component with date picking
- * 
- * Props:
- * - value: Date | Date[] (for range)
- * - onValueChange: (value: Date | Date[]) => void
- * - mode: single | multiple | range
- * - disabled: (date: Date) => boolean
- * - className: string
- */
 export function Calendar({
   value,
   onValueChange,
@@ -19,166 +11,157 @@ export function Calendar({
   className,
   ...props
 }) {
-  const [currentMonth, setCurrentMonth] = useState(new Date());
-  
+  const [currentMonth, setCurrentMonth] = useState(() => {
+    const initial = Array.isArray(value) ? value[0] : value;
+    return initial instanceof Date ? new Date(initial.getFullYear(), initial.getMonth(), 1) : new Date();
+  });
+
   const today = new Date();
   const year = currentMonth.getFullYear();
   const month = currentMonth.getMonth();
-  
+
   const firstDay = new Date(year, month, 1);
   const lastDay = new Date(year, month + 1, 0);
   const daysInMonth = lastDay.getDate();
   const startingDayOfWeek = firstDay.getDay();
-  
+
   const days = [];
-  
-  // Previous month's trailing days
   for (let i = startingDayOfWeek - 1; i >= 0; i--) {
-    const date = new Date(year, month, -i);
-    days.push({ date, isCurrentMonth: false });
+    days.push({ date: new Date(year, month, -i), isCurrentMonth: false });
   }
-  
-  // Current month's days
   for (let day = 1; day <= daysInMonth; day++) {
-    const date = new Date(year, month, day);
-    days.push({ date, isCurrentMonth: true });
+    days.push({ date: new Date(year, month, day), isCurrentMonth: true });
   }
-  
-  // Next month's leading days
-  const remainingDays = 42 - days.length; // 6 weeks * 7 days
+  const remainingDays = 42 - days.length;
   for (let day = 1; day <= remainingDays; day++) {
-    const date = new Date(year, month + 1, day);
-    days.push({ date, isCurrentMonth: false });
+    days.push({ date: new Date(year, month + 1, day), isCurrentMonth: false });
   }
+
+  const sameDay = (a, b) =>
+    a instanceof Date && b instanceof Date && a.toDateString() === b.toDateString();
 
   const isSelected = (date) => {
     if (!value) return false;
-    if (Array.isArray(value)) {
-      return value.some(d => d && d.toDateString() === date.toDateString());
-    }
-    return value && value.toDateString() === date.toDateString();
+    if (Array.isArray(value)) return value.some((d) => sameDay(d, date));
+    return sameDay(value, date);
   };
 
   const isInRange = (date) => {
-    if (!Array.isArray(value) || value.length !== 2) return false;
+    if (!Array.isArray(value) || value.length !== 2 || !value[0] || !value[1]) return false;
     const [start, end] = value;
-    return date >= start && date <= end;
+    const t = new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+    const s = new Date(start.getFullYear(), start.getMonth(), start.getDate()).getTime();
+    const e = new Date(end.getFullYear(), end.getMonth(), end.getDate()).getTime();
+    return t >= Math.min(s, e) && t <= Math.max(s, e);
   };
 
-  const isToday = (date) => {
-    return date.toDateString() === today.toDateString();
-  };
+  const isToday = (date) => sameDay(date, today);
 
   const handleDateClick = (date) => {
-    if (disabled && disabled(date)) return;
-    
+    if (disabled?.(date)) return;
     if (mode === "single") {
       onValueChange?.(date);
     } else if (mode === "multiple") {
       const currentValue = Array.isArray(value) ? value : [];
-      const isAlreadySelected = currentValue.some(d => d && d.toDateString() === date.toDateString());
-      
-      if (isAlreadySelected) {
-        onValueChange?.(currentValue.filter(d => d && d.toDateString() !== date.toDateString()));
-      } else {
-        onValueChange?.([...currentValue, date]);
-      }
+      const exists = currentValue.some((d) => sameDay(d, date));
+      onValueChange?.(
+        exists ? currentValue.filter((d) => !sameDay(d, date)) : [...currentValue, date]
+      );
     } else if (mode === "range") {
       const currentValue = Array.isArray(value) ? value : [];
-      
       if (currentValue.length === 0 || currentValue.length === 2) {
         onValueChange?.([date]);
-      } else if (currentValue.length === 1) {
+      } else {
         const [start] = currentValue;
-        if (date < start) {
-          onValueChange?.([date, start]);
-        } else {
-          onValueChange?.([start, date]);
-        }
+        onValueChange?.(date < start ? [date, start] : [start, date]);
       }
     }
   };
 
-  const goToPreviousMonth = () => {
-    setCurrentMonth(new Date(year, month - 1));
-  };
-
-  const goToNextMonth = () => {
-    setCurrentMonth(new Date(year, month + 1));
-  };
-
   const monthNames = [
     "January", "February", "March", "April", "May", "June",
-    "July", "August", "September", "October", "November", "December"
+    "July", "August", "September", "October", "November", "December",
   ];
-
   const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
   return (
-    <div className={cn("w-full max-w-sm", className)} {...props}>
-      {/* Header */}
-      <div className="flex items-center justify-between py-4">
+    <div
+      role="application"
+      aria-label={`${monthNames[month]} ${year} calendar`}
+      className={cn(
+        "w-full max-w-xs rounded-xl border border-border bg-card p-4 text-card-foreground",
+        className
+      )}
+      {...props}
+    >
+      <div className="mb-3 flex items-center justify-between">
         <button
-          onClick={goToPreviousMonth}
-          className="inline-flex items-center justify-center rounded-md p-2 hover:bg-accent hover:text-accent-foreground"
+          type="button"
+          aria-label="Previous month"
+          onClick={() => setCurrentMonth(new Date(year, month - 1, 1))}
+          className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
         >
-          <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-          </svg>
+          <ChevronLeft className="h-4 w-4" />
         </button>
-        
-        <h2 className="text-sm font-semibold">
+
+        <h2 className="text-sm font-semibold tracking-tight text-foreground" aria-live="polite">
           {monthNames[month]} {year}
         </h2>
-        
+
         <button
-          onClick={goToNextMonth}
-          className="inline-flex items-center justify-center rounded-md p-2 hover:bg-accent hover:text-accent-foreground"
+          type="button"
+          aria-label="Next month"
+          onClick={() => setCurrentMonth(new Date(year, month + 1, 1))}
+          className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
         >
-          <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-          </svg>
+          <ChevronRight className="h-4 w-4" />
         </button>
       </div>
 
-      {/* Day names */}
-      <div className="grid grid-cols-7 gap-1 mb-2">
+      <div className="mb-1.5 grid grid-cols-7 gap-1" role="row">
         {dayNames.map((day) => (
-          <div key={day} className="text-center text-xs font-medium text-muted-foreground py-2">
-            {day}
+          <div
+            key={day}
+            role="columnheader"
+            className="py-1 text-center font-mono text-[11px] font-medium text-muted-foreground"
+          >
+            {day.slice(0, 2)}
           </div>
         ))}
       </div>
 
-      {/* Calendar grid */}
-      <div className="grid grid-cols-7 gap-1">
-        {days.map(({ date, isCurrentMonth }, index) => (
-          <button
-            key={index}
-            onClick={() => handleDateClick(date)}
-            disabled={disabled && disabled(date)}
-            className={cn(
-              "inline-flex items-center justify-center rounded-md text-sm font-normal",
-              "hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
-              "disabled:pointer-events-none disabled:opacity-50",
-              !isCurrentMonth && "text-muted-foreground",
-              isSelected(date) && "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground",
-              isInRange(date) && !isSelected(date) && "bg-accent text-accent-foreground",
-              isToday(date) && !isSelected(date) && "bg-accent text-accent-foreground font-semibold",
-              "h-9 w-9"
-            )}
-          >
-            {date.getDate()}
-          </button>
-        ))}
+      <div className="grid grid-cols-7 gap-1" role="grid">
+        {days.map(({ date, isCurrentMonth }, index) => {
+          const selected = isSelected(date);
+          const inRange = isInRange(date) && !selected;
+          const isDisabled = Boolean(disabled?.(date));
+
+          return (
+            <button
+              key={index}
+              type="button"
+              onClick={() => handleDateClick(date)}
+              disabled={isDisabled}
+              aria-pressed={selected}
+              aria-label={date.toDateString()}
+              className={cn(
+                "inline-flex h-9 w-9 items-center justify-center rounded-md text-sm transition-colors",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+                "disabled:pointer-events-none disabled:opacity-40",
+                isCurrentMonth ? "text-foreground" : "text-muted-foreground/50",
+                !selected && "hover:bg-muted",
+                inRange && "bg-primary/10 text-foreground",
+                isToday(date) && !selected && "border border-primary/40 font-semibold text-primary",
+                selected && "bg-primary font-medium text-primary-foreground hover:bg-primary/90"
+              )}
+            >
+              {date.getDate()}
+            </button>
+          );
+        })}
       </div>
     </div>
   );
 }
 
 export default Calendar;
-
-// Usage examples:
-// <Calendar value={selectedDate} onValueChange={setSelectedDate} />
-// <Calendar mode="range" value={dateRange} onValueChange={setDateRange} />
-// <Calendar mode="multiple" value={selectedDates} onValueChange={setSelectedDates} />
