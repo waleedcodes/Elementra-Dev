@@ -1,70 +1,8 @@
-import React, { useEffect, useId, useRef, useState } from "react";
+"use client";
+import React, { useEffect, useRef, useState, useCallback } from "react";
 import { createPortal } from "react-dom";
+import { Search } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-/**
- * Command Palette component for search and actions
- * 
- * Props:
- * - open: boolean (controlled)
- * - onOpenChange: (open: boolean) => void
- * - placeholder: string
- * - className: string
- */
-export function Command({ open, onOpenChange, placeholder = "Type a command or search...", className, children, ...props }) {
-  const [internalOpen, setInternalOpen] = useState(false);
-  const isOpen = open !== undefined ? open : internalOpen;
-  const setIsOpen = (value) => {
-    if (open === undefined) setInternalOpen(value);
-    onOpenChange?.(value);
-  };
-
-  useEffect(() => {
-    function onKeyDown(e) {
-      if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
-        e.preventDefault();
-        setIsOpen(true);
-      }
-      if (e.key === "Escape" && isOpen) {
-        setIsOpen(false);
-      }
-    }
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [isOpen, setIsOpen]);
-
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
-    return () => {
-      document.body.style.overflow = "unset";
-    };
-  }, [isOpen]);
-
-  if (!isOpen) return null;
-
-  return createPortal(
-    <div className="fixed inset-0 z-50 bg-black/80" onClick={() => setIsOpen(false)}>
-      <div
-        className={cn(
-          "fixed left-1/2 top-1/2 z-50 w-full max-w-lg -translate-x-1/2 -translate-y-1/2",
-          "rounded-lg border bg-popover shadow-lg",
-          className
-        )}
-        onClick={(e) => e.stopPropagation()}
-        {...props}
-      >
-        <CommandContext.Provider value={{ isOpen, setIsOpen, placeholder }}>
-          {children}
-        </CommandContext.Provider>
-      </div>
-    </div>,
-    document.body
-  );
-}
 
 const CommandContext = React.createContext(null);
 
@@ -74,44 +12,108 @@ export function useCommand() {
   return context;
 }
 
-/**
- * Command Input component
- */
-export function CommandInput({ className, ...props }) {
-  const { placeholder } = useCommand();
-  const [value, setValue] = useState("");
+export function Command({
+  open,
+  onOpenChange,
+  placeholder = "Type a command or search...",
+  closeOnSelect = true,
+  className,
+  children,
+  ...props
+}) {
+  const [internalOpen, setInternalOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const isOpen = open !== undefined ? open : internalOpen;
+
+  const setIsOpen = useCallback(
+    (value) => {
+      const next = typeof value === "function" ? value(isOpen) : value;
+      if (open === undefined) setInternalOpen(next);
+      if (!next) setQuery("");
+      onOpenChange?.(next);
+    },
+    [open, isOpen, onOpenChange]
+  );
+
+  useEffect(() => {
+    function onKeyDown(e) {
+      if (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        setIsOpen((prev) => !prev);
+      } else if (e.key === "Escape" && isOpen) {
+        setIsOpen(false);
+      }
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, setIsOpen]);
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    if (!isOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [isOpen]);
+
+  if (!isOpen || typeof document === "undefined") return null;
+
+  return createPortal(
+    <div
+      className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm animate-in fade-in-0 duration-150"
+      onClick={() => setIsOpen(false)}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Command palette"
+        className={cn(
+          "fixed left-1/2 top-[22%] z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2",
+          "overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-2xl",
+          "animate-in fade-in-0 zoom-in-95 duration-150",
+          className
+        )}
+        onClick={(e) => e.stopPropagation()}
+        {...props}
+      >
+        <CommandContext.Provider
+          value={{ isOpen, setIsOpen, placeholder, query, setQuery, closeOnSelect }}
+        >
+          {children}
+        </CommandContext.Provider>
+      </div>
+    </div>,
+    document.body
+  );
+}
+
+export function CommandInput({ className, onChange, value: valueProp, ...props }) {
+  const { placeholder, query, setQuery } = useCommand();
   const inputRef = useRef(null);
 
   useEffect(() => {
-    if (inputRef.current) {
-      inputRef.current.focus();
-    }
+    inputRef.current?.focus();
   }, []);
 
+  const currentValue = valueProp !== undefined ? valueProp : query;
+
   return (
-    <div className="flex items-center border-b px-3">
-      <svg
-        className="mr-2 h-4 w-4 shrink-0 opacity-50"
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <circle cx="11" cy="11" r="8" />
-        <path d="m21 21-4.35-4.35" />
-      </svg>
+    <div className="flex items-center border-b border-border px-3.5">
+      <Search className="mr-2.5 h-4 w-4 shrink-0 text-muted-foreground" />
       <input
         ref={inputRef}
-        value={value}
-        onChange={(e) => setValue(e.target.value)}
+        type="text"
+        value={currentValue}
+        onChange={(e) => {
+          setQuery(e.target.value);
+          onChange?.(e);
+        }}
         placeholder={placeholder}
+        aria-label={placeholder}
         className={cn(
-          "flex h-11 w-full rounded-md bg-transparent py-3 text-sm outline-none",
+          "flex h-11 w-full bg-transparent py-3 text-sm text-foreground outline-none",
           "placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
           className
         )}
@@ -121,13 +123,11 @@ export function CommandInput({ className, ...props }) {
   );
 }
 
-/**
- * Command List component
- */
 export function CommandList({ className, children, ...props }) {
   return (
     <div
-      className={cn("max-h-[300px] overflow-y-auto overflow-x-hidden", className)}
+      role="listbox"
+      className={cn("max-h-[320px] overflow-y-auto overflow-x-hidden p-1.5", className)}
       {...props}
     >
       {children}
@@ -135,13 +135,10 @@ export function CommandList({ className, children, ...props }) {
   );
 }
 
-/**
- * Command Empty component
- */
 export function CommandEmpty({ className, children = "No results found.", ...props }) {
   return (
     <div
-      className={cn("py-6 text-center text-sm text-muted-foreground", className)}
+      className={cn("py-8 text-center text-sm text-muted-foreground", className)}
       {...props}
     >
       {children}
@@ -149,49 +146,68 @@ export function CommandEmpty({ className, children = "No results found.", ...pro
   );
 }
 
-/**
- * Command Group component
- */
 export function CommandGroup({ heading, className, children, ...props }) {
   return (
-    <div className={cn("p-1", className)} {...props}>
+    <div className={cn("p-1", className)} role="group" {...props}>
       {heading && (
-        <div className="px-2 py-1.5 text-xs font-medium text-muted-foreground">
+        <div className="px-2 py-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
           {heading}
         </div>
       )}
-      <div className="space-y-1">{children}</div>
+      <div className="space-y-0.5">{children}</div>
     </div>
   );
 }
 
-/**
- * Command Item component
- */
+function extractText(node) {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(extractText).join(" ");
+  if (React.isValidElement(node)) return extractText(node.props?.children);
+  return "";
+}
+
 export function CommandItem({
   value,
+  keywords = "",
   onSelect,
   disabled = false,
   className,
   children,
   ...props
 }) {
-  const [selected, setSelected] = useState(false);
+  const { query, setIsOpen, closeOnSelect } = useCommand();
+  const normalizedQuery = query.trim().toLowerCase();
+
+  if (normalizedQuery) {
+    const haystack = `${value ?? ""} ${keywords} ${extractText(children)}`.toLowerCase();
+    if (!haystack.includes(normalizedQuery)) return null;
+  }
 
   return (
     <div
+      role="option"
+      tabIndex={disabled ? -1 : 0}
+      aria-disabled={disabled}
+      onClick={() => {
+        if (disabled) return;
+        onSelect?.(value);
+        if (closeOnSelect) setIsOpen(false);
+      }}
+      onKeyDown={(e) => {
+        if (disabled) return;
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onSelect?.(value);
+          if (closeOnSelect) setIsOpen(false);
+        }
+      }}
       className={cn(
-        "relative flex cursor-pointer select-none items-center rounded-sm px-2 py-1.5 text-sm",
-        "outline-none aria-selected:bg-accent aria-selected:text-accent-foreground",
-        "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-        selected && "bg-accent text-accent-foreground",
+        "relative flex cursor-pointer select-none items-center gap-2 rounded-lg px-2.5 py-2 text-sm text-foreground outline-none transition-colors",
+        "hover:bg-muted focus-visible:bg-muted",
         disabled && "pointer-events-none opacity-50",
         className
       )}
-      onMouseEnter={() => setSelected(true)}
-      onMouseLeave={() => setSelected(false)}
-      onClick={() => !disabled && onSelect?.(value)}
-      data-disabled={disabled}
+      data-disabled={disabled || undefined}
       {...props}
     >
       {children}
@@ -199,45 +215,17 @@ export function CommandItem({
   );
 }
 
-/**
- * Command Separator component
- */
 export function CommandSeparator({ className, ...props }) {
-  return <div className={cn("-mx-1 h-px bg-border", className)} {...props} />;
+  return <div className={cn("-mx-1 my-1 h-px bg-border", className)} {...props} />;
 }
 
-/**
- * Command Shortcut component
- */
 export function CommandShortcut({ className, ...props }) {
   return (
     <span
-      className={cn(
-        "ml-auto text-xs tracking-widest text-muted-foreground",
-        className
-      )}
+      className={cn("ml-auto font-mono text-[11px] tracking-wider text-muted-foreground", className)}
       {...props}
     />
   );
 }
 
 export default Command;
-
-// Usage examples:
-// <Command>
-//   <CommandInput placeholder="Type a command or search..." />
-//   <CommandList>
-//     <CommandEmpty>No results found.</CommandEmpty>
-//     <CommandGroup heading="Suggestions">
-//       <CommandItem onSelect={() => console.log("Calendar")}>
-//         <Calendar className="mr-2 h-4 w-4" />
-//         <span>Calendar</span>
-//       </CommandItem>
-//       <CommandItem onSelect={() => console.log("Search")}>
-//         <Search className="mr-2 h-4 w-4" />
-//         <span>Search</span>
-//         <CommandShortcut>⌘K</CommandShortcut>
-//       </CommandItem>
-//     </CommandGroup>
-//   </CommandList>
-// </Command>
