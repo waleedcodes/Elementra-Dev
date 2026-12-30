@@ -5,8 +5,19 @@ import { cn } from "@/lib/utils";
 
 const CarouselContext = React.createContext({});
 
-export function Carousel({ opts = {}, className, children, ...props }) {
-  const { loop = true, autoplay = false, interval = 4000 } = opts;
+export function Carousel({
+  opts = {},
+  loop: loopProp,
+  autoplay: autoplayProp,
+  autoplayInterval,
+  orientation = "horizontal",
+  className,
+  children,
+  ...props
+}) {
+  const loop = loopProp ?? opts.loop ?? true;
+  const autoplay = autoplayProp ?? opts.autoplay ?? false;
+  const interval = autoplayInterval ?? opts.interval ?? 4000;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [count, setCount] = useState(0);
   const [paused, setPaused] = useState(false);
