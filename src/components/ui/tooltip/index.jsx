@@ -20,6 +20,18 @@ export function Tooltip({
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
+  useEffect(() => {
+    if (!open || typeof document === "undefined") return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        clearTimeout(timer.current);
+        setOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   function show() {
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setOpen(true), delay);
